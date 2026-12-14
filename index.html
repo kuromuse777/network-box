@@ -2806,7 +2806,7 @@ interface GigabitEthernet0/0.20
     ex: [['Loopback0', 'Interface virtuelle toujours up, idéale pour l’identifiant du routeur.'], ['encapsulation dot1Q 10', 'Associe la sous-interface au VLAN 10 (le port en face doit être en trunk).'], ['no shutdown', 'S’active sur l’interface physique ; les sous-interfaces suivent.']],
     verify: 'show ip interface brief\nshow vlans',
     seeAlso: { page: 'switch', label: 'L’autre moitié du lien : le port trunk du switch, page Switch Config, section « Configuration Trunk »' } },
-  { t: 'Configuration DHCP', s: 'Serveur DHCP et relais', d: 'Le routeur distribue automatiquement les adresses aux postes du LAN.',
+  { t: 'Configuration DHCP & relais (helper-address)', s: 'Serveur DHCP et relais', d: 'Le routeur distribue automatiquement les adresses aux postes du LAN.',
     code: `ip dhcp excluded-address 192.168.10.1 192.168.10.10
 ip dhcp pool LAN-PLAGE
  network 192.168.10.0 255.255.255.0
@@ -2840,7 +2840,7 @@ ip route 0.0.0.0 0.0.0.0 10.0.0.6 10`,
  exit`,
     ex: [['router-id', 'Identifiant unique du routeur dans OSPF.'], ['0.0.0.3', 'Wildcard d’un /30 (inverse de 255.255.255.252).'], ['passive-interface', 'Pas de Hello vers le LAN, mais le réseau reste annoncé.'], ['default-information originate', 'Propage la route par défaut aux autres routeurs OSPF.']],
     verify: 'show ip ospf neighbor\nshow ip route ospf\nshow ip protocols' },
-  { t: 'Configuration NAT', s: 'PAT et NAT statique', d: 'Permet aux adresses privées d’accéder à Internet et publie un serveur interne.',
+  { t: 'NAT/PAT & NAT statique', s: 'PAT et NAT statique', d: 'Permet aux adresses privées d’accéder à Internet et publie un serveur interne.',
     code: `interface GigabitEthernet0/0
  ip nat inside
  exit
@@ -2954,14 +2954,12 @@ interface FastEthernet0/21
     ex: [['native vlan 99', 'Les trames non étiquetées vont dans le VLAN 99 (identique des deux côtés).'], ['allowed vlan', 'Limite les VLAN transportés.'], ['nonegotiate', 'Désactive DTP pour éviter les négociations non désirées.']],
     verify: 'show interfaces trunk',
     seeAlso: { page: 'router', label: 'L’autre moitié du lien : les sous-interfaces du routeur, page Router Configuration, section « Adresses IP & router-on-a-stick (trunk routeur) »' } },
-  { t: 'Configuration Access', s: 'Ports utilisateurs sécurisés', d: 'Bonnes pratiques pour les ports où se branchent les postes.',
+  { t: 'Ports access & ports inutilisés (parking)', s: 'Postes finaux et ports libres sécurisés', d: 'Bonnes pratiques pour les ports où se branchent les postes, et pour ceux qui restent libres.',
     code: `interface FastEthernet0/5
  description Poste accueil
  switchport mode access
  switchport access vlan 10
  switchport nonegotiate
- spanning-tree portfast
- spanning-tree bpduguard enable
  no shutdown
  exit
 ! Ports inutilises : VLAN parking et desactivation
@@ -2970,8 +2968,8 @@ interface range FastEthernet0/22 - 24
  switchport access vlan 999
  shutdown
  exit`,
-    ex: [['portfast', 'Le port passe immédiatement en forwarding (réservé aux postes finaux).'], ['bpduguard', 'Bloque le port si un switch y est branché.'], ['shutdown', 'Un port inutilisé doit être désactivé.']],
-    verify: 'show interfaces status\nshow spanning-tree interface FastEthernet0/5 detail' },
+    ex: [['switchport nonegotiate', 'Empêche le port de négocier un trunk (DTP) avec un poste.'], ['vlan 999', 'VLAN parking : les ports libres ne sont dans aucun VLAN utile.'], ['shutdown', 'Un port inutilisé doit être désactivé.']],
+    verify: 'show interfaces status\nshow interfaces FastEthernet0/5 switchport' },
   { t: 'Spanning Tree Protocol', s: 'Éviter les boucles', d: 'STP bloque les liens redondants et les réactive en cas de panne.',
     code: `spanning-tree mode rapid-pvst
 ! SW1 racine pour les VLAN 10 et 20
