@@ -610,6 +610,9 @@ input[type=range]{flex:1;accent-color:var(--sunset);padding:0!important;border:0
 .verify{margin-top:16px}
 .tip{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.3);font-size:.88rem;color:#ffe2b8;margin-top:14px}
 .tip svg{width:18px;height:18px;flex:none;color:var(--gold);margin-top:2px}
+.see-also{margin-top:14px;font-size:.92rem}
+.see-also a{color:var(--turquoise);text-decoration:none}
+.see-also a:hover{text-decoration:underline}
 
 /* ---------- 11b. L3 / TERRAIN (fiches cheat-code) ---------- */
 .l3-list{display:grid;gap:18px}
@@ -2783,7 +2786,7 @@ interface Serial0/0/0
  exit`,
     ex: [['description', 'Documente le rôle du lien.'], ['255.255.255.252', 'Un /30 suffit pour un lien point à point (2 hôtes).'], ['clock rate', 'Uniquement côté DCE d’un câble série (visible avec show controllers serial0/0/0).']],
     verify: 'show ip interface brief\nshow interfaces GigabitEthernet0/0' },
-  { t: 'Configuration des adresses IP', s: 'Loopback et sous-interfaces (router-on-a-stick)', d: 'Une loopback stable sert de router-id ; les sous-interfaces permettent le routage inter-VLAN sur un seul câble.',
+  { t: 'Adresses IP & router-on-a-stick (trunk routeur)', s: 'Loopback et sous-interfaces (router-on-a-stick)', d: 'Une loopback stable sert de router-id ; les sous-interfaces permettent le routage inter-VLAN sur un seul câble.',
     code: `interface Loopback0
  ip address 1.1.1.1 255.255.255.255
  exit
@@ -2801,7 +2804,8 @@ interface GigabitEthernet0/0.20
  ip address 192.168.20.1 255.255.255.0
  exit`,
     ex: [['Loopback0', 'Interface virtuelle toujours up, idéale pour l’identifiant du routeur.'], ['encapsulation dot1Q 10', 'Associe la sous-interface au VLAN 10 (le port en face doit être en trunk).'], ['no shutdown', 'S’active sur l’interface physique ; les sous-interfaces suivent.']],
-    verify: 'show ip interface brief\nshow vlans' },
+    verify: 'show ip interface brief\nshow vlans',
+    seeAlso: { page: 'switch', label: 'L’autre moitié du lien : le port trunk du switch, page Switch Config, section « Configuration Trunk »' } },
   { t: 'Configuration DHCP', s: 'Serveur DHCP et relais', d: 'Le routeur distribue automatiquement les adresses aux postes du LAN.',
     code: `ip dhcp excluded-address 192.168.10.1 192.168.10.10
 ip dhcp pool LAN-PLAGE
@@ -2948,7 +2952,8 @@ interface FastEthernet0/21
 ! Sur un switch multicouche (3560/3650), avant le mode trunk :
 ! switchport trunk encapsulation dot1q`,
     ex: [['native vlan 99', 'Les trames non étiquetées vont dans le VLAN 99 (identique des deux côtés).'], ['allowed vlan', 'Limite les VLAN transportés.'], ['nonegotiate', 'Désactive DTP pour éviter les négociations non désirées.']],
-    verify: 'show interfaces trunk' },
+    verify: 'show interfaces trunk',
+    seeAlso: { page: 'router', label: 'L’autre moitié du lien : les sous-interfaces du routeur, page Router Configuration, section « Adresses IP & router-on-a-stick (trunk routeur) »' } },
   { t: 'Configuration Access', s: 'Ports utilisateurs sécurisés', d: 'Bonnes pratiques pour les ports où se branchent les postes.',
     code: `interface FastEthernet0/5
  description Poste accueil
@@ -4354,6 +4359,7 @@ function configArticle(c, i, prefix, device) {
       <div class="explain">${c.ex.map(([k, v]) => `<div class="explain-item"><code>${esc(k)}</code><p>${esc(v)}</p></div>`).join('')}</div></div>
     <div class="verify"><div class="lbl" style="margin-bottom:8px">Vérification</div>${codeBlock(c.verify, 'mode privilégié (#)')}</div>
     ${c.tip ? `<div class="tip">${icon('i-bulb')}<span>${esc(c.tip)}</span></div>` : ''}
+    ${c.seeAlso ? `<p class="see-also"><a href="#${c.seeAlso.page}">${esc(c.seeAlso.label)} →</a></p>` : ''}
   </article>`;
 }
 
