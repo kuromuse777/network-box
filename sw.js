@@ -3,11 +3,15 @@
    Cache du shell statique uniquement (index, manifest, icônes).
    Aucune donnée utilisateur n'est mise en cache : ni progression,
    ni sites, ni brouillons — tout ça reste en localStorage.
-   Stratégie : stale-while-revalidate (on sert le cache, on
-   rafraîchit en arrière-plan). Nouvelle version = activation
-   immédiate (skipWaiting + clients.claim).
+   Stratégie : réseau d'abord pour la page (index.html) — toujours la
+   dernière version en ligne, cache en secours hors-ligne ;
+   stale-while-revalidate pour le manifest et les icônes.
+   Le nom du cache porte le md5 du HTML (tamponné par build.js) :
+   chaque mise à jour du site = nouveau cache, l'ancien est supprimé
+   à l'activation. Nouvelle version = activation immédiate
+   (skipWaiting + clients.claim).
    ========================================================= */
-const CACHE_NAME = 'network-box-v1';
+const CACHE_NAME = 'network-box-164e017a';
 const PRECACHE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -44,6 +48,21 @@ self.addEventListener('fetch', (event) => {
   const SHELL = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
   const isShell = rel !== null && (rel === '' || SHELL.indexOf(rel) !== -1);
   if (!isShell) return; // le reste (rien d'autre n'existe) passe par le réseau
+  const isPage = rel === '' || rel === 'index.html';
+  if (isPage) {
+    // Réseau d'abord : la dernière version dès qu'on est en ligne,
+    // le cache uniquement en secours (hors-ligne).
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+        }
+        return res;
+      }).catch(() => caches.match(new URL('./index.html', self.location)))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       // Mise à jour en arrière-plan : on rafraîchit le cache sans attendre.
