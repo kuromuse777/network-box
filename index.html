@@ -2998,20 +2998,22 @@ interface FastEthernet0/2
  exit`,
     ex: [['maximum 2', 'Au plus deux adresses MAC sur ce port.'], ['sticky', 'Les adresses apprises sont ajoutées à la configuration.'], ['violation', 'protect (ignore), restrict (ignore et journalise) ou shutdown (err-disabled, par défaut).']],
     verify: 'show port-security\nshow port-security interface FastEthernet0/2\nshow port-security address' },
-  { t: 'Vérification des VLAN', s: 'Contrôles et gestion à distance', d: 'Commandes de contrôle, plus une SVI pour administrer le switch.',
+  { t: 'SVI — interface virtuelle de gestion', s: 'Adresse IP du switch pour l’administrer', d: 'La SVI (Switch Virtual Interface) donne une adresse IP au switch : c’est par elle qu’on l’administre en SSH. Sur un switch L2, une seule SVI est active à la fois, celle du VLAN de gestion ; la passerelle par défaut sert à joindre le switch depuis un autre réseau.',
     code: `interface Vlan99
  ip address 192.168.99.2 255.255.255.0
  no shutdown
  exit
-ip default-gateway 192.168.99.1
-end
-show vlan brief
+ip default-gateway 192.168.99.1`,
+    ex: [['interface Vlan99', 'SVI : adresse IP de gestion du switch, dans le VLAN 99.'], ['no shutdown', 'Sans lui, la SVI reste down même si le VLAN existe.'], ['ip default-gateway', 'Permet d’administrer le switch depuis un autre réseau.']],
+    verify: 'show ip interface brief\nping 192.168.99.1' },
+  { t: 'Vérification des VLAN', s: 'Contrôles VLAN, trunk et MAC', d: 'Les commandes de contrôle pour vérifier VLAN, trunks et table MAC.',
+    code: `show vlan brief
 show interfaces trunk
 show interfaces FastEthernet0/1 switchport
 show mac address-table
 show spanning-tree vlan 10`,
-    ex: [['interface Vlan99', 'SVI : adresse IP de gestion du switch.'], ['ip default-gateway', 'Permet d’administrer le switch depuis un autre réseau.'], ['show mac address-table', 'Quelles adresses MAC sont apprises sur quels ports.']],
-    verify: 'ping 192.168.99.1' },
+    ex: [['show vlan brief', 'Liste les VLAN et leurs ports access.'], ['show mac address-table', 'Quelles adresses MAC sont apprises sur quels ports.']],
+    verify: 'show interfaces trunk' },
   { t: 'STP : PortFast et BPDU Guard', s: 'Ports d’accès rapides et protégés', d: 'PortFast fait passer un port d’accès directement en forwarding ; BPDU Guard le bloque si un switch y est branché.',
     code: `! Sur chaque port d'acces (poste final uniquement)
 interface FastEthernet0/5
