@@ -3006,6 +3006,26 @@ interface FastEthernet0/2
 ip default-gateway 192.168.99.1`,
     ex: [['interface Vlan99', 'SVI : adresse IP de gestion du switch, dans le VLAN 99.'], ['no shutdown', 'Sans lui, la SVI reste down même si le VLAN existe.'], ['ip default-gateway', 'Permet d’administrer le switch depuis un autre réseau.']],
     verify: 'show ip interface brief\nping 192.168.99.1' },
+  { t: 'Switch multilayer (L3) : ip routing + SVI passerelles', s: 'Routage inter-VLAN sans routeur', d: 'Sur un switch L3, ip routing active le routage : chaque SVI devient la passerelle de son VLAN et le switch route entre VLAN sans passer par un routeur, contrairement au router-on-a-stick. Un port peut aussi devenir un port routé avec no switchport, comme une interface de routeur.',
+    code: `ip routing
+interface Vlan10
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+interface Vlan20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+ exit
+! Port routé vers le routeur / Internet
+interface GigabitEthernet0/1
+ no switchport
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+ exit
+ip route 0.0.0.0 0.0.0.0 10.0.0.1`,
+    ex: [['ip routing', 'Active le routage sur le switch L3 : sans lui, les SVI ne servent qu’à la gestion.'], ['interface Vlan10', 'Passerelle du VLAN 10 : les postes pointent vers 192.168.10.1.'], ['no switchport', 'Transforme le port en interface routée, comme sur un routeur.']],
+    verify: 'show ip route\nshow ip interface brief',
+    seeAlso: { page: 'router', label: 'L’alternative sans switch L3 : le router-on-a-stick, page Router Configuration, section « Adresses IP & router-on-a-stick (trunk routeur) »' } },
   { t: 'Vérification des VLAN', s: 'Contrôles VLAN, trunk et MAC', d: 'Les commandes de contrôle pour vérifier VLAN, trunks et table MAC.',
     code: `show vlan brief
 show interfaces trunk
