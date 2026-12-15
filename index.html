@@ -2941,17 +2941,24 @@ interface FastEthernet0/21
  exit`,
     ex: [['interface range', 'Applique la configuration à toute la plage.'], ['switchport access vlan', 'Le port appartient à ce VLAN.']],
     verify: 'show vlan brief\nshow interfaces FastEthernet0/1 switchport' },
-  { t: 'Configuration Trunk', s: 'Transporter plusieurs VLAN', d: 'Liaison entre switches ou vers le routeur (router-on-a-stick).',
-    code: `interface GigabitEthernet0/1
+  { t: 'Configuration Trunk', s: 'Transporter plusieurs VLAN', d: 'Liaison entre switches ou vers le routeur (router-on-a-stick). Sur un switch L3 (3560/3650), il faut déclarer l’encapsulation dot1q avant le mode trunk, sinon le port refuse de passer en trunk.',
+    code: `! Switch L2 (2960) : dot1q est le seul choix, rien à déclarer
+interface GigabitEthernet0/1
  description TRUNK vers SW2
  switchport mode trunk
  switchport trunk native vlan 99
  switchport trunk allowed vlan 10,20,30,99
  switchport nonegotiate
  exit
-! Sur un switch multicouche (3560/3650), avant le mode trunk :
-! switchport trunk encapsulation dot1q`,
-    ex: [['native vlan 99', 'Les trames non étiquetées vont dans le VLAN 99 (identique des deux côtés).'], ['allowed vlan', 'Limite les VLAN transportés.'], ['nonegotiate', 'Désactive DTP pour éviter les négociations non désirées.']],
+! Switch L3 (3560/3650) : encapsulation dot1q AVANT le mode trunk
+interface GigabitEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,99
+ switchport nonegotiate
+ exit`,
+    ex: [['encapsulation dot1q', 'Obligatoire sur 3560/3650 avant switchport mode trunk ; inutile sur 2960.'], ['native vlan 99', 'Les trames non étiquetées vont dans le VLAN 99 (identique des deux côtés).'], ['allowed vlan', 'Limite les VLAN transportés.'], ['nonegotiate', 'Désactive DTP pour éviter les négociations non désirées.']],
     verify: 'show interfaces trunk',
     seeAlso: { page: 'router', label: 'L’autre moitié du lien : les sous-interfaces du routeur, page Router Configuration, section « Adresses IP & router-on-a-stick (trunk routeur) »' } },
   { t: 'Ports access & ports inutilisés (parking)', s: 'Postes finaux et ports libres sécurisés', d: 'Bonnes pratiques pour les ports où se branchent les postes, et pour ceux qui restent libres.',
