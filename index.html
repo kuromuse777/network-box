@@ -3024,6 +3024,23 @@ ip route 0.0.0.0 0.0.0.0 10.0.0.1`,
     ex: [['ip routing', 'Active le routage sur le switch L3 : sans lui, les SVI ne servent qu’à la gestion.'], ['interface Vlan10', 'Passerelle du VLAN 10 : les postes pointent vers 192.168.10.1.'], ['no switchport', 'Transforme le port en interface routée, comme sur un routeur.']],
     verify: 'show ip route\nshow ip interface brief',
     seeAlso: { page: 'router', label: 'L’alternative sans switch L3 : le router-on-a-stick, page Router Configuration, section « Adresses IP & router-on-a-stick (trunk routeur) »' } },
+  { t: 'DHCP via switch L3 : relais sur les SVI', s: 'Serveur DHCP externe, un pool par VLAN', d: 'Quand le serveur DHCP est une machine à part branchée sur le cœur L3, les demandes des PC ne traversent pas les VLAN toutes seules : on relaie avec ip helper-address sur la SVI de chaque VLAN clients, vers l’IP fixe du serveur. Les SVI passerelles et ip routing viennent de la section précédente ; côté serveur, un pool par VLAN, avec comme passerelle l’IP de la SVI du VLAN.',
+    code: `! Serveur DHCP externe : port access dans son VLAN
+interface FastEthernet0/24
+ switchport mode access
+ switchport access vlan 99
+ no shutdown
+ exit
+! Relais sur la SVI de chaque VLAN clients
+interface Vlan10
+ ip helper-address 192.168.99.10
+ exit
+interface Vlan20
+ ip helper-address 192.168.99.10
+ exit`,
+    ex: [['ip helper-address', 'À placer sur la SVI du VLAN clients, jamais sur celle du serveur.'], ['192.168.99.10', 'IP fixe du serveur DHCP, dans le VLAN 99.'], ['Un pool par VLAN', 'Côté serveur : réseau du VLAN, passerelle = IP de sa SVI.']],
+    verify: 'show ip interface Vlan10\nshow running-config | include helper',
+    seeAlso: { page: 'router', label: 'Le cas routeur serveur DHCP intégré : page Router Configuration, section « Configuration DHCP & relais (helper-address) »' } },
   { t: 'Vérification des VLAN', s: 'Contrôles VLAN, trunk et MAC', d: 'Les commandes de contrôle pour vérifier VLAN, trunks et table MAC.',
     code: `show vlan brief
 show interfaces trunk
