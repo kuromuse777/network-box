@@ -3048,6 +3048,17 @@ interface Vlan20
     ex: [['ip helper-address', 'À placer sur la SVI du VLAN clients, jamais sur celle du serveur.'], ['192.168.99.10', 'IP fixe du serveur DHCP, dans le VLAN 99.'], ['Un pool par VLAN', 'Côté serveur : réseau du VLAN, passerelle = IP de sa SVI.']],
     verify: 'show ip interface Vlan10\nshow running-config | include helper',
     seeAlso: { page: 'router', label: 'Le cas routeur serveur DHCP intégré : page Router Configuration, section « Configuration DHCP & relais (helper-address) »' } },
+  { t: 'ACL sur switch L3 : filtrer entre VLAN', s: 'Mêmes ACL que le routeur, appliquées sur la SVI', d: 'Le 3560/3650 accepte les ACL standard, étendues et nommées comme un routeur. La différence : on applique l’ACL sur la SVI du VLAN (interface VlanX), puisque c’est elle qui route. Le sens in filtre le trafic qui entre dans le switch depuis ce VLAN : c’est le bon endroit pour une ACL étendue, au plus près de la source. Exemple : le VLAN 30 ne doit pas atteindre le serveur RH en 192.168.40.30, tout le reste passe.',
+    code: `ip access-list extended PROTEGE-RH
+ deny ip 192.168.30.0 0.0.0.255 host 192.168.40.30
+ permit ip any any
+ exit
+interface Vlan30
+ ip access-group PROTEGE-RH in
+ exit`,
+    ex: [['ip access-group … in', 'Sur la SVI : filtre le trafic entrant depuis ce VLAN.'], ['deny puis permit any', 'Sans le permit final, le refus implicite bloque tout le reste.'], ['host 192.168.40.30', 'Une seule machine visée ; le reste du VLAN serveurs reste joignable.']],
+    verify: 'show ip access-lists\nshow ip interface Vlan30 | include access list',
+    seeAlso: { page: 'router', label: 'La théorie ACL complète (standard, étendue, placement) : page Router Configuration, section « Configuration ACL »' } },
   { t: 'Vérification des VLAN', s: 'Contrôles VLAN, trunk et MAC', d: 'Les commandes de contrôle pour vérifier VLAN, trunks et table MAC.',
     code: `show vlan brief
 show interfaces trunk
