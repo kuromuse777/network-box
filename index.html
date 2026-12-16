@@ -1543,6 +1543,21 @@ html[data-theme="light"] .hero-title{text-shadow:none}
         <h2>Protocoles <span class="grad">pas à pas</span></h2>
         <p>Choisissez un protocole et suivez l’échange message par message : qui parle à qui, dans quel ordre, avec quelles adresses et quels ports. Lecture automatique ou étape par étape.</p>
       </div>
+      <div class="glass card reveal" id="modelesOsi" style="margin-bottom:18px">
+        <div class="card-head"><h3>Modèles OSI et TCP/IP</h3><span class="badge">La base de tout le reste</span></div>
+        <p style="margin-bottom:14px">Deux découpages du même travail. <b>OSI</b> (7 couches) est le modèle de référence pour apprendre et dépanner ; <b>TCP/IP</b> (4 couches) est celui qui tourne réellement sur Internet. Chaque couche ne parle qu’à ses voisines : elle reçoit les données du dessus, ajoute son en-tête (l’<b>encapsulation</b>), et passe le tout en dessous. À l’arrivée, on remonte en enlevant les en-têtes un par un.</p>
+        <div class="table-wrap" style="margin-bottom:14px"><table class="table">
+          <tr><th>OSI</th><th>Rôle</th><th>TCP/IP</th><th>Dans ton lab</th></tr>
+          <tr><td>7 · Application</td><td>Services à l’utilisateur</td><td>Application</td><td>HTTP, DNS, DHCP</td></tr>
+          <tr><td>6 · Présentation</td><td>Format, chiffrement</td><td>Application</td><td>TLS (HTTPS)</td></tr>
+          <tr><td>5 · Session</td><td>Ouvrir et fermer les dialogues</td><td>Application</td><td>RPC, NetBIOS</td></tr>
+          <tr><td>4 · Transport</td><td>Bout en bout, numéros de port</td><td>Transport</td><td>TCP, UDP, ACL eq 80</td></tr>
+          <tr><td>3 · Réseau</td><td>Adressage IP et routage</td><td>Internet</td><td>IP, ICMP, SVI, helper-address</td></tr>
+          <tr><td>2 · Liaison</td><td>Trames, adresses MAC, VLAN</td><td>Accès réseau</td><td>Ethernet, 802.1Q, trunk</td></tr>
+          <tr><td>1 · Physique</td><td>Signaux et câbles</td><td>Accès réseau</td><td>Cuivre, fibre, radio Wi-Fi</td></tr>
+        </table></div>
+        <p><b>Dépanner par couche :</b> on remonte du bas. Câble et voyant (1), VLAN et trunk (2), IP et passerelle (3), port et ACL (4), puis le service (7). Ton lab DHCP en est l’exemple : le serveur dans le mauvais VLAN, c’est une panne de couche 2 qui casse un service de couche 7. Un switch travaille en couche 2, un routeur et ton MLS-CORE en couche 3, un pare-feu inspecte jusqu’à la couche 7.</p>
+      </div>
       <div class="proto-layout">
         <div class="glass card reveal">
           <div class="card-head"><h3>Protocoles</h3><span class="muted small" id="protoCount"></span></div>
