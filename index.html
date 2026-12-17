@@ -2141,6 +2141,50 @@ html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:
 .tool-btn .motion-state{margin-left:2px}
 @media (max-width:1500px){.proto-bar{gap:4px;padding:6px}.proto-bar .btn{padding:7px 7px;font-size:.82rem}.proto-bar .chip{padding:4px 6px}.proto-speed-lbl{display:none}.proto-speed{padding-right:5px}}
 @media (max-width:1500px){.proto-bar .btn{padding:6px 5px;font-size:.78rem}.proto-bar .chip{padding:3px 5px;font-size:.78rem}.proto-bar [data-act="play"]{padding:6px 10px}.proto-count{font-size:.78rem}}
+
+/* =========================================================
+   PASSE 7 2026-12-18 — cible 7,0 (Neon 6,4 / Antigravity 6,6 / AI Studio 6,9)
+   ========================================================= */
+.fig-note{font-size:.82rem;color:var(--muted);font-weight:400}
+.fig-note a{color:var(--cyan)}
+/* pied sidebar : padding bordure, mobile compact recherche+thème+animations */
+.sidebar-tools .tool-btn{padding:6px 10px;min-width:0}
+.tool-btn .motion-state{padding-right:2px}
+@media (max-width:1024px){
+  .sidebar-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sidebar-tools #themeBtnSide{display:flex}
+  .sidebar-tools .tool-btn{justify-content:center;font-size:.72rem;padding:6px 4px;gap:4px}
+  .sidebar-tools .tool-btn svg{width:15px;height:15px}
+  .sidebar-tools kbd{display:none}
+  .sidebar-tools #searchBtnSide{grid-column:auto}
+}
+/* suite sémantique : fondu aligné seuil, premier numéro masqué */
+.nav.can-scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent calc(100% - 8px));mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent calc(100% - 8px))}
+/* sommaire mobile signal suite */
+.config-more{display:none;margin:0;padding:6px;text-align:center;font-size:.78rem;font-weight:700;color:var(--cyan)}
+/* protocoles clair : schéma lisible, seq focus visible */
+html[data-theme="light"] .pkt-wrap{background:#141210}
+.seq-arrow:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.seq-arrow:focus-visible text{text-decoration:underline;font-weight:800}
+/* zoom texte 200 : sidebar brand/motion/liens, proto-item, code commands */
+.brand-text{overflow-wrap:anywhere;white-space:normal}
+.nav-link span{overflow-wrap:anywhere}
+.proto-item{min-width:0;overflow:hidden}
+.proto-item b,.proto-item small{overflow-wrap:anywhere}
+#page-commands pre,#page-commands code{max-width:100%}
+#page-commands pre{overflow-x:auto}
+@media (min-width:1025px){
+  .sidebar{overflow-x:hidden}
+  .brand{flex-wrap:wrap}
+}
+/* passe 7 correctif capture Animations */
+.sidebar-tools{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}
+.sidebar-tools .tool-btn{font-size:.74rem;padding:6px 8px;gap:5px}
+.tool-btn .motion-state{margin-left:1px;padding-right:4px}
+@media (max-width:1024px){
+  .sidebar-tools{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr)}
+  .sidebar-tools .tool-btn{font-size:.68rem;padding:6px 3px;gap:3px}
+}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2216,7 +2260,7 @@ html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:
     <p class="nav-label">Outils rapides</p>
     <a href="#calculator" class="nav-link" data-page="calculator"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Calculateur IP</span></a>
     <a href="#commands" class="nav-link" data-page="commands"><svg aria-hidden="true" focusable="false"><use href="#i-term"/></svg><span>Commandes IOS</span></a>
-    <a href="#troubleshoot" class="nav-link" data-page="troubleshoot"><svg aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Dépannage</span></a>
+    <a href="#troubleshoot" class="nav-link" data-page="troubleshoot"><svg aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Dépannage (arbres)</span></a>
     <p class="nav-label" data-group="etude">Étude</p>
     <a href="#topology" class="nav-link" data-page="topology" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-topo"/></svg><span>Topologie réseau</span></a>
     <a href="#protocols" class="nav-link" data-page="protocols" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-proto"/></svg><span>Protocoles</span></a>
@@ -2228,7 +2272,7 @@ html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:
     <a href="#modern" class="nav-link" data-page="modern" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#d-cloud"/></svg><span>Le netadmin moderne</span></a>
     <a href="#glossary" class="nav-link" data-page="glossary" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span>Glossaire</span></a>
     <p class="nav-label" data-group="terrain">Terrain</p>
-    <a href="#l3" class="nav-link" data-page="l3" data-group="terrain" title="Raccourci : Alt + L"><svg aria-hidden="true" focusable="false"><use href="#d-firewall"/></svg><span>L3 / Terrain</span></a>
+    <a href="#l3" class="nav-link" data-page="l3" data-group="terrain" title="Raccourci : Alt + L"><svg aria-hidden="true" focusable="false"><use href="#d-firewall"/></svg><span>Fiches L3 terrain</span></a>
     <a href="#diag" class="nav-link" data-page="diag" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg><span>Diagnostic guidé</span></a>
     <a href="#runbooks" class="nav-link" data-page="runbooks" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Procédures d’incident</span></a>
     <a href="#genconfig" class="nav-link" data-page="genconfig" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span>Générateur de config</span></a>
@@ -2244,7 +2288,7 @@ html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:
     <div class="sidebar-tools" role="group" aria-label="Préférences">
     <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Clair</span></button>
     <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span></button>
-    <button class="tool-btn desktop-only" id="searchBtnSide" type="button" aria-label="Recherche globale (Ctrl+K)" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
+    <button class="tool-btn" id="searchBtnSide" type="button" aria-label="Recherche globale (Ctrl+K)" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
     </div>
   </div>
 </aside>
@@ -2273,16 +2317,16 @@ html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:
           <h1>Le réseau, commande par commande.</h1>
           <p class="hero-sub">Séquence DHCP, trunk 802.1Q et topologie LAN : le pourquoi, la commande, la vérification.</p>
           <div class="hero-actions">
-            <a class="btn btn-sunset" href="#protocols">Lancer la séquence DORA</a>
+            <a class="btn btn-sunset" href="#protocols">Lancer la séquence DHCP (DORA)</a>
             <a class="btn" href="#switch">Configurer un trunk 802.1Q</a>
-            <a class="hero-parcours" href="#topology">Parcours conseillé, étape 1 →</a>
+            <a class="hero-parcours" href="#topology">Parcours conseillé, étape 1 : Topologies →</a>
           </div>
         </div>
         <div class="globe-wrap"><canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
         </div>
       </div>
       <figure class="topo-hero">
-        <figcaption><span class="fig-t">Bungalow LAN — quatre postes, un switch, une passerelle</span></figcaption>
+        <figcaption><span class="fig-t">Bungalow LAN — quatre postes, un switch, une passerelle</span> <span class="fig-note">Schéma illustratif · <a href="#topology">ouvrir la page Topologie réseau</a></span></figcaption>
         <div class="topo-grid">
           <ul class="pc-list" aria-label="Postes du réseau">
             <li>PC-10</li><li>PC-11</li><li>PC-12</li><li>PC-13</li>
@@ -2302,7 +2346,7 @@ html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:
       <div class="gates reveal">
         <button type="button" class="gate" data-gate="etude">
           <h2>Étude — comprendre</h2>
-          <p>Topologie, protocoles, config routeur et switch, projets, labo et glossaire : on apprend et on s'entraîne avant de toucher au réseau. Calculateur IP et commandes IOS sont dans Outils rapides.</p>
+          <p>Topologie, protocoles, config routeur et switch, projets, labo, tableau de bord, netadmin moderne et glossaire : on apprend avant de toucher au réseau. Calculateur IP, commandes IOS et arbres de dépannage sont dans Outils rapides.</p>
           <span class="gate-go">Voir les modules d’étude <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="gate" data-gate="terrain">
@@ -2806,11 +2850,11 @@ html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:
 
 
   <!-- ========== DÉPANNAGE ========== -->
-  <section class="page" id="page-troubleshoot" data-title="Dépannage">
+  <section class="page" id="page-troubleshoot" data-title="Dépannage (arbres de décision)">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Méthode avant tout</p>
-        <h1><span class="grad">Dépannage</span></h1>
+        <h1><span class="grad">Dépannage — arbres de décision</span></h1>
         <p>Un symptôme, des vérifications dans l'ordre, une cause probable, un correctif. Commencez toujours par la couche la plus simple (câble, interface, passerelle) avant d'accuser le routage.</p>
       </div>
       <div class="chips reveal" id="tsChips"></div>
@@ -3312,7 +3356,7 @@ html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:
   </section>
 
   <!-- ========== L3 / TERRAIN (admin réseau en poste) ========== -->
-  <section class="page" id="page-l3" data-title="L3 / Terrain">
+  <section class="page" id="page-l3" data-title="Fiches L3 terrain">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Admin réseau en poste</p>
@@ -3537,9 +3581,10 @@ async function copyText(text, btn) {
   if (ok) {
     toast('Copié dans le presse-papiers');
     if (btn && btn.classList.contains('copy-btn')) {
-      const old = btn.innerHTML;
+      if (!btn.dataset.copyOld) btn.dataset.copyOld = btn.innerHTML;
+      clearTimeout(btn._copyTimer);
       btn.classList.add('done'); btn.innerHTML = icon('i-check') + 'Copié';
-      setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = old; }, 1600);
+      btn._copyTimer = setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = btn.dataset.copyOld; delete btn.dataset.copyOld; }, 1600);
     }
   } else toast('Copie impossible dans ce navigateur', 'err');
 }
@@ -5409,7 +5454,7 @@ function configArticle(c, i, prefix, device) {
 function renderConfigs(list, navSel, listSel, prefix, device) {
   const nav = $(navSel);
   const label = i => `${String(i + 1).padStart(2, '0')}/${list.length} · ${list[i].t}`;
-  nav.innerHTML = `<button type="button" class="config-toggle" aria-expanded="false" aria-controls="${prefix}Links"><span class="config-toggle-label">${esc(label(0))}</span><span class="config-chev" aria-hidden="true">▾</span></button><div class="config-links" id="${prefix}Links">${list.map((c, i) => `<a href="#${prefix}-${i}" data-scroll="${prefix}-${i}"><b>${i + 1}</b>${esc(c.t)}</a>`).join('')}</div>`;
+  nav.innerHTML = `<button type="button" class="config-toggle" aria-expanded="false" aria-controls="${prefix}Links"><span class="config-toggle-label">${esc(label(0))}</span><span class="config-chev" aria-hidden="true">▾</span></button><div class="config-links" id="${prefix}Links">${list.map((c, i) => `<a href="#${prefix}-${i}" data-scroll="${prefix}-${i}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(c.t)}</a>`).join('')}</div><p class="config-more" aria-hidden="true"></p>`;
   $(listSel).innerHTML = list.map((c, i) => configArticle(c, i, prefix, device)).join('');
   const toggle = nav.querySelector('.config-toggle');
   const lbl = nav.querySelector('.config-toggle-label');
@@ -6536,7 +6581,7 @@ function protoPktBoxHtml(p, st) {
 function protoActors(p) {
   const list = [];
   p.steps.forEach(s => s.nodes.forEach(n => {
-    const key = n.l + '|' + n.s;
+    const key = n.l;
     if (!list.some(a => a.key === key)) list.push({ key, l: n.l, s: n.s });
   }));
   return list;
@@ -6554,8 +6599,8 @@ function protoSeqHtml(p) {
   });
   p.steps.forEach((st, i) => {
     const y = top + i * rowH;
-    const ai = actors.findIndex(a => a.key === st.nodes[st.from].l + '|' + st.nodes[st.from].s);
-    const bi = actors.findIndex(a => a.key === st.nodes[st.to].l + '|' + st.nodes[st.to].s);
+    const ai = actors.findIndex(a => a.key === st.nodes[st.from].l);
+    const bi = actors.findIndex(a => a.key === st.nodes[st.to].l);
     const cls = i === protoStep ? 'cur' : i < protoStep ? 'done' : 'future';
     const marker = i === protoStep ? 'url(#protoArrowGold)' : 'url(#protoArrow)';
     const label = st.pkt || st.t;
@@ -6574,7 +6619,7 @@ function protoSeqHtml(p) {
   $$('#protoCats .chip').forEach(b => b.addEventListener('click', () => { protoCat = b.dataset.cat; renderProtoList(); }));
   const list = PROTOCOLS.filter(p => protoCat === 'all' || p.cat === protoCat);
   $('#protoCount').textContent = list.length + ' / ' + PROTOCOLS.length;
-  $('#protoList').innerHTML = list.map(p => `<button class="proto-item ${p.id === protoId ? 'active' : ''}" data-proto="${p.id}"><b>${esc(p.name)}</b><small>${esc(p.cat)}</small><span class="proto-osi">L${p.layer}</span></button>`).join('');
+  $('#protoList').innerHTML = list.map(p => `<button class="proto-item ${p.id === protoId ? 'active' : ''}" data-proto="${p.id}"><b>${esc(p.name)}</b><small>${esc(p.cat)}</small><span class="proto-osi">Couche ${p.layer}</span></button>`).join('');
   $$('#protoList .proto-item').forEach(b => b.addEventListener('click', () => selectProtocol(b.dataset.proto, 0)));
 }
 function renderProtoDetail() {
@@ -11144,13 +11189,15 @@ function initPasse21(){
       const all=$$('.nav-link',nav);
       const links=all.filter(a=>a.offsetParent!==null);
       const navRect=nav.getBoundingClientRect();
-      const hidden=links.filter(a=>a.getBoundingClientRect().bottom>navRect.bottom+2);
+      const hidden=links.filter(a=>a.getBoundingClientRect().top>navRect.bottom-8);
       const can=hidden.length>0 && nav.scrollTop+nav.clientHeight<nav.scrollHeight-4;
       nav.classList.toggle('can-scroll',can);
       if(more){
         if(can){
           const first=all.indexOf(hidden[0]), last=all.indexOf(links[links.length-1]);
-          more.textContent='↓ Suite · '+String(first).padStart(2,'0')+'–'+String(last).padStart(2,'0');
+          const grp=hidden[0].dataset.group;
+          const cat=grp==='terrain'?'Terrain · ':grp==='etude'?'Étude · ':'';
+          more.textContent='↓ '+cat+String(first).padStart(2,'0')+'–'+String(last).padStart(2,'0');
           more.style.display='block';
         } else { more.textContent=''; more.style.display='none'; }
       }
@@ -11164,17 +11211,37 @@ function initPasse21(){
   }
   // ARIA générique : chips aria-pressed, boutons Copier libellés, tablists flèches
   const syncAria=root=>{
-    (root.querySelectorAll?root:document).querySelectorAll('.chip').forEach(c=>{ if(!c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed', String(c.classList.contains('active'))); else c.setAttribute('aria-pressed', String(c.classList.contains('active'))); });
-    (root.querySelectorAll?root:document).querySelectorAll('[data-copytext]').forEach(b=>{
-      if(b.getAttribute('aria-label')) return;
-      const head=b.closest('.code-block')?.querySelector('.code-head .t')?.textContent?.trim();
-      const txt=b.textContent.trim();
-      b.setAttribute('aria-label', head ? 'Copier : '+head : (txt && txt!=='Copier' ? txt : 'Copier le code'));
+    const R=root.querySelectorAll?root:document;
+    R.querySelectorAll('.chip').forEach(c=>{
+      const action=c.classList.contains('ios-ex')||c.closest('#countExamples')||c.dataset.act==='zoomout';
+      if(action){c.removeAttribute('aria-pressed');return;}
+      c.setAttribute('aria-pressed', String(c.classList.contains('active')));
     });
-    (root.querySelectorAll?root:document).querySelectorAll('[role="tab"]').forEach(t=>{ if(!t.hasAttribute('aria-selected')) t.setAttribute('aria-selected', String(t.classList.contains('active'))); });
+    const seen={};
+    document.querySelectorAll('[data-copytext]').forEach(b=>{
+      if(b.dataset.copyLabeled) { seen[b.getAttribute('aria-label')]=1; return; }
+      const head=b.closest('.code-block')?.querySelector('.code-head .t')?.textContent?.trim();
+      const sec=b.closest('article,section,.card')?.querySelector('h1,h2,h3')?.textContent?.trim();
+      const page=b.closest('.page')?.dataset.title;
+      let lbl=head?'Copier : '+head:(sec?'Copier : '+sec:(page?'Copier le code — '+page:'Copier le code'));
+      if(seen[lbl]){let i=2;while(seen[lbl+' ('+i+')'])i++;lbl=lbl+' ('+i+')';}
+      seen[lbl]=1; b.setAttribute('aria-label',lbl); b.dataset.copyLabeled='1';
+    });
+    R.querySelectorAll('[role="tablist"]').forEach(list=>{
+      const tabs=$$('[role="tab"]',list);
+      tabs.forEach(tab=>{
+        const on=tab.classList.contains('active');
+        tab.setAttribute('aria-selected',String(on));
+        tab.tabIndex=on?0:-1;
+        if(!tab.id) tab.id=(list.id||'tablist')+'-tab-'+(tab.dataset.k||tab.dataset.l||tabs.indexOf(tab));
+        const panelId=list.id==='topoTabs'?'topoDetail':list.id==='labLevels'?'labList':null;
+        if(panelId){tab.setAttribute('aria-controls',panelId);const panel=document.getElementById(panelId);if(panel){panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);}}
+      });
+      if(tabs.length&&!tabs.some(x=>x.tabIndex===0))tabs[0].tabIndex=0;
+    });
   };
   syncAria(document);
-  document.addEventListener('click',()=>setTimeout(()=>syncAria(document),30));
+  document.addEventListener('click',()=>{syncAria(document);requestAnimationFrame(()=>syncAria(document));},true);
   if('MutationObserver' in window){let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>syncAria(document),80);}).observe(document.body,{childList:true,subtree:true});}
   document.addEventListener('keydown',e=>{
     if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='Home'&&e.key!=='End')return;
@@ -11195,6 +11262,37 @@ function initPasse21(){
     n.textContent = String(i).padStart(2, '0');
     a.appendChild(n);
   });
+  // Focus jamais perdu sur BODY après re-rendu (chips, protocole, palette, liens)
+  let lastFocus=null;
+  document.addEventListener('focusin',e=>{if(e.target!==document.body)lastFocus=e.target;});
+  new MutationObserver(()=>{ if(document.activeElement===document.body && lastFocus && !document.contains(lastFocus)){
+    const pg=$('.page.active'); const h=pg&&pg.querySelector('h1');
+    if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+    lastFocus=null;
+  }}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(a && !a.closest('#sidebar') && !a.dataset.scroll){
+      const id=a.getAttribute('href').slice(1);
+      if(typeof PAGES!=='undefined'&&PAGES.includes(id)) setTimeout(()=>{const h=$('.page.active h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}},80);
+    }
+    const chip=e.target.closest('.chip');
+    if(chip) setTimeout(()=>{ if(document.activeElement===document.body){const c=$('.page.active .chip.active')||$('.page.active .chip');c&&c.focus({preventScroll:true});} },60);
+  });
+  // Sommaire config mobile : signal de suite
+  const updConfigMore=()=>$$('.config-nav').forEach(nav=>{
+    const links=nav.querySelector('.config-links'), more=nav.querySelector('.config-more');
+    if(!links||!more)return;
+    const allItems=$$('a',links);const items=allItems.filter(a=>a.offsetParent!==null);
+    const r=links.getBoundingClientRect();
+    const hidden=items.filter(a=>a.getBoundingClientRect().top>r.bottom-8);
+    const can=nav.classList.contains('open')&&hidden.length&&links.scrollTop+links.clientHeight<links.scrollHeight-4;
+    more.textContent=can?'↓ Suite du sommaire · '+String(allItems.indexOf(hidden[0])+1).padStart(2,'0')+'–'+String(allItems.length).padStart(2,'0'):'';
+    more.style.display=can?'block':'none';
+  });
+  document.addEventListener('click',()=>setTimeout(updConfigMore,80));
+  $$('.config-links').forEach(l=>l.addEventListener('scroll',updConfigMore,{passive:true}));
+  addEventListener('resize',updConfigMore);
   const saved = store.get('motion', null);
   const mq = matchMedia('(prefers-reduced-motion: reduce)');
   if (saved === 'frozen' || saved === 'live') { nbMotionUserSet = true; nbFrozen = saved === 'frozen'; }
