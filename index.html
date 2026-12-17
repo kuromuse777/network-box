@@ -2016,6 +2016,86 @@ h2{overflow-wrap:anywhere}
   .brand{min-height:36px}
 }
 .topbar-brand em{margin-left:2px}
+
+/* =========================================================
+   PASSE 5 2026-12-18 — cible 7,0 (Neon 6,5 / Antigravity 6,8 / AI Studio 6,7)
+   ========================================================= */
+/* protocoles : barre contrôle thème intégral, une ligne, accent unique */
+.proto-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.proto-bar .btn,.proto-bar .chip{flex:none;white-space:nowrap;background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.proto-bar .btn:hover,.proto-bar .chip:hover{border-color:var(--cyan)}
+.proto-bar [data-act="play"]{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink)}
+.proto-bar .chip.active{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink)}
+.proto-bar .proto-count{color:var(--muted);flex:none}
+html[data-theme="light"] .proto-bar{background:#eef1f3;border-color:#6c8094;color:#141b24}
+html[data-theme="light"] .proto-bar .btn,html[data-theme="light"] .proto-bar .chip{background:#ffffff;color:#141b24;border-color:#6c8094}
+html[data-theme="light"] .proto-bar [data-act="play"],html[data-theme="light"] .proto-bar .chip.active{background:#085268;border-color:#085268;color:#ffffff}
+html[data-theme="light"] .proto-bar .proto-count{color:#334155}
+.proto-osi-row{display:flex;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.proto-osi-label{font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.proto-osi-bar{margin:0}
+.proto-step-btn{font:inherit;color:inherit;background:transparent;border:1px solid var(--line-soft);border-radius:6px;min-width:36px;min-height:36px;cursor:pointer;padding:4px 8px}
+.proto-li-btn{display:block;width:100%;text-align:left;border:none;padding:0;min-height:44px}
+.proto-li-btn b,.proto-li-btn span{display:block}
+.seq-arrow.cur line,.seq-arrow.cur path{stroke:#b45309}
+html:not([data-theme="light"]) .seq-arrow.cur line,html:not([data-theme="light"]) .seq-arrow.cur path{stroke:#f59e0b}
+.t-node.active .nbg,#pktSvg .t-node.active .nbg{stroke:#0e7490;stroke-width:3}
+html[data-theme="light"] #pktSvg .t-node.active .nbg{stroke:#63bcd2;stroke-width:3}
+/* sidebar : scrollbar visible + indicateur suite */
+.nav{scrollbar-width:auto;scrollbar-color:#8a7f6e var(--panel2);padding-right:6px}
+.nav::-webkit-scrollbar{width:10px}
+.nav::-webkit-scrollbar-track{background:var(--panel2);border-radius:5px}
+.nav::-webkit-scrollbar-thumb{background:#8a7f6e;border-radius:5px;border:2px solid var(--panel2)}
+html[data-theme="light"] .nav{scrollbar-color:#5b6b7c #dde4e9}
+html[data-theme="light"] .nav::-webkit-scrollbar-track{background:#dde4e9}
+html[data-theme="light"] .nav::-webkit-scrollbar-thumb{background:#5b6b7c;border-color:#dde4e9}
+.nav.can-scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent)}
+.nav-more{display:none;margin:0;padding:6px 10px;text-align:center;font-size:.8rem;font-weight:700;color:var(--cyan);border-top:1px dashed var(--line-soft)}
+.nav.can-scroll + .nav-more{display:block}
+.tool-btn{white-space:nowrap}
+.tool-btn .theme-btn-label{white-space:nowrap}
+.tool-btn .motion-state{display:inline;margin-left:auto;font-weight:700;color:var(--cyan)}
+@media (max-width:1024px){
+  .sidebar{padding:10px 12px}
+  .brand-row{min-height:44px}
+  #menuClose{margin-left:auto}
+  .nav-filter{margin:6px 0}
+  .nav-filter-btn{min-height:40px}
+  .sidebar-foot{padding-top:6px}
+  .sidebar-tools .tool-btn{min-height:44px}
+  .topbar .icon-btn{flex:none}
+}
+/* accueil : uplink bord à bord, PC moins larges, globe centré CTA */
+.topo-grid{grid-template-columns:minmax(0,.72fr) 40px minmax(0,1.1fr) minmax(96px,1.15fr) minmax(0,1.1fr);align-items:center}
+.link-wrap{position:relative;align-self:center}
+.link-line.dash{height:3px;margin:0 -14px;background:repeating-linear-gradient(90deg,var(--line2) 0 10px,transparent 10px 16px)}
+.hero-grid{align-items:center}
+.globe-wrap{align-self:center}
+@media (max-width:820px){.link-line.dash{margin:0}}
+/* zoom texte 200 : sidebar/main, Compter, titres, sommaire sticky */
+h3.nb-h4{font-size:1rem;line-height:1.35}
+.config-nav{top:58px}
+@media (min-width:821px){.config-nav{top:16px}}
+.main{min-width:0}
+.sidebar{max-width:100vw}
+#page-calculator .btn[type="submit"]{white-space:nowrap;min-width:max-content}
+@media (max-width:480px){
+  #page-calculator form .btn[type="submit"]{width:auto}
+  .form-grid{min-width:0}
+}
+/* passe 5 ajustements capture */
+.sidebar-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.tool-btn{min-width:0;overflow:hidden}
+.tool-btn .motion-state{font-size:.78rem}
+.proto-bar{gap:6px;padding:8px}
+.proto-bar .btn{padding:8px 10px;font-size:.88rem}
+.proto-bar .chip{padding:6px 8px;min-height:36px}
+.proto-speed{display:flex;gap:4px;flex:none}
+.link-line.dash{margin:0 -30px}
+@media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,1fr)}}
+.sidebar-tools .tool-btn{font-size:.78rem;padding:6px 7px;gap:5px}
+.sidebar-tools .tool-btn svg{width:16px;height:16px}
+.tool-btn .motion-state{font-size:.72rem}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2114,10 +2194,11 @@ h2{overflow-wrap:anywhere}
     <a href="#sites" class="nav-link" data-page="sites" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Mes sites</span></a>
   </nav>
 
+  <p class="nav-more" id="navMore" aria-hidden="true">↓ Suite du menu · 15–21</p>
   <div class="sidebar-foot">
     <div class="sidebar-tools" role="group" aria-label="Préférences">
     <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Mode clair</span></button>
-    <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">activées</span></button>
+    <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span></button>
     <button class="tool-btn desktop-only" id="searchBtnSide" type="button" aria-label="Recherche globale (Ctrl+K)" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
     </div>
   </div>
@@ -2309,10 +2390,10 @@ h2{overflow-wrap:anywhere}
             <line class="t-link" x1="90" y1="100" x2="300" y2="100"/>
             <line class="t-link" x1="300" y1="100" x2="510" y2="100"/>
             <line class="t-link" x1="510" y1="100" x2="710" y2="100"/>
-            <g class="t-node" tabindex="0" role="button" aria-label="Étape du voyage du paquet" data-step="0" transform="translate(90 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-pc" x="-18" y="-18" width="36" height="36"/><text y="44">PC1</text><text class="sub" y="58">192.168.1.10</text></g>
-            <g class="t-node" tabindex="0" role="button" aria-label="Étape du voyage du paquet" data-step="1" transform="translate(300 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-switch" x="-18" y="-18" width="36" height="36"/><text y="44">SW1</text><text class="sub" y="58">VLAN 10</text></g>
-            <g class="t-node" tabindex="0" role="button" aria-label="Étape du voyage du paquet" data-step="2" transform="translate(510 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-router" x="-18" y="-18" width="36" height="36"/><text y="44">R1</text><text class="sub" y="58">192.168.1.1</text></g>
-            <g class="t-node" tabindex="0" role="button" aria-label="Étape du voyage du paquet" data-step="3" transform="translate(710 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-cloud" x="-18" y="-18" width="36" height="36"/><text y="44">Internet</text><text class="sub" y="58">8.8.8.8</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Étape 1 du voyage : PC1, 192.168.1.10" data-step="0" transform="translate(90 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-pc" x="-18" y="-18" width="36" height="36"/><text y="44">PC1</text><text class="sub" y="58">192.168.1.10</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Étape 2 du voyage : SW1, VLAN 10" data-step="1" transform="translate(300 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-switch" x="-18" y="-18" width="36" height="36"/><text y="44">SW1</text><text class="sub" y="58">VLAN 10</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Étape 3 du voyage : R1, passerelle 192.168.1.1" data-step="2" transform="translate(510 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-router" x="-18" y="-18" width="36" height="36"/><text y="44">R1</text><text class="sub" y="58">192.168.1.1</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Étape 4 du voyage : Internet, 8.8.8.8" data-step="3" transform="translate(710 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-cloud" x="-18" y="-18" width="36" height="36"/><text y="44">Internet</text><text class="sub" y="58">8.8.8.8</text></g>
             <circle id="pktDot" class="pkt-dot" r="10" cx="90" cy="100"/>
           </svg>
         </div>
@@ -6389,7 +6470,7 @@ function protoTableHtml(p) {
   const shown = p.steps.slice(0, protoSeen);
   const rows = shown.map((st, i) => {
     const [src, dst] = protoRowSrcDst(st);
-    return `<tr tabindex="0" role="button" aria-label="Aller à l'étape ${i + 1}" data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><td class="num">${i + 1}</td><td class="time">${protoTime(st.time)}</td><td>${esc(src)}</td><td>${esc(dst)}</td><td>${esc(p.name)}</td><td>${esc(st.pkt || st.t)}</td><td class="size">${st.size ? '≈ ' + st.size + ' o' : '—'}</td></tr>`;
+    return `<tr data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><td class="num"><button type="button" class="proto-step-btn" data-step="${i}" aria-label="Aller à l'étape ${i + 1}">${i + 1}</button></td><td class="time">${protoTime(st.time)}</td><td>${esc(src)}</td><td>${esc(dst)}</td><td>${esc(p.name)}</td><td>${esc(st.pkt || st.t)}</td><td class="size">${st.size ? '≈ ' + st.size + ' o' : '—'}</td></tr>`;
   }).join('');
   const body = shown.length ? rows : `<tr><td colspan="7" class="proto-table-empty">Aucun paquet sur le fil pour l'instant — lancez la lecture ou avancez d'une étape.</td></tr>`;
   return `<div class="proto-table-wrap"><table class="proto-table" id="protoTable"><thead><tr><th>N°</th><th>Temps</th><th>Source</th><th>Destination</th><th>Protocole</th><th>Info</th><th>Taille</th></tr></thead><tbody>${body}</tbody></table><p class="proto-table-note">Valeurs typiques simulées, pas une capture réelle.</p></div>`;
@@ -6419,8 +6500,8 @@ function protoSeqHtml(p) {
   const n = actors.length;
   const ax = i => n <= 1 ? 400 : 200 + i * (400 / (n - 1));
   const rowH = 46, top = 66, h = top + p.steps.length * rowH + 24;
-  let s = `<svg id="protoSeq" class="proto-seq" viewBox="0 0 800 ${h}" role="img" aria-label="Diagramme de séquence ${esc(p.name)}">`;
-  s += `<defs><marker id="protoArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0e7490"/></marker><marker id="protoArrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#92400e"/></marker></defs>`;
+  let s = `<svg id="protoSeq" class="proto-seq" viewBox="0 0 800 ${h}" role="group" aria-label="Diagramme de séquence ${esc(p.name)}">`;
+  s += `<defs><marker id="protoArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0e7490"/></marker><marker id="protoArrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker></defs>`;
   actors.forEach((a, i) => {
     s += `<line class="seq-life" x1="${ax(i)}" y1="46" x2="${ax(i)}" y2="${h - 8}"/>`;
     s += `<text class="seq-actor" x="${ax(i)}" y="20">${esc(a.l)}</text><text class="seq-actor-sub" x="${ax(i)}" y="36">${esc(a.s)}</text>`;
@@ -6451,6 +6532,8 @@ function protoSeqHtml(p) {
   $$('#protoList .proto-item').forEach(b => b.addEventListener('click', () => selectProtocol(b.dataset.proto, 0)));
 }
 function renderProtoDetail() {
+  const ae = document.activeElement;
+  const focusKey = ae && ae.closest && ae.closest('#protoDetail') ? (ae.dataset.act ? 'act:'+ae.dataset.act : ae.dataset.view ? 'view:'+ae.dataset.view : ae.dataset.speed ? 'speed:'+ae.dataset.speed : ae.dataset.step !== undefined && ae.dataset.step !== null && ae.closest('#protoSeq') ? 'seq:'+ae.dataset.step : ae.classList && ae.classList.contains('proto-step-btn') ? 'btn:'+ae.dataset.step+':'+(ae.closest('#protoSteps')?'li':'tr') : null) : null;
   const p = protoCur();
   const st = p.steps[protoStep];
   protoVB = PROTO_VB_FULL.slice();
@@ -6458,7 +6541,7 @@ function renderProtoDetail() {
   $('#protoDetail').innerHTML = `
     <div class="card-head wrap"><h2>${esc(p.name)}</h2><span class="proto-osi">Couche ${p.layer} · ${esc(p.layerName)}</span></div>
     <p class="muted" style="margin-bottom:14px">${esc(p.desc)}</p>
-    <div class="proto-osi-bar">${[1, 2, 3, 4, 5, 6, 7].map(n => `<span class="${n === p.layer ? 'on' : ''}">${n}</span>`).join('')}</div>
+    <div class="proto-osi-row"><span class="proto-osi-label">Couches OSI</span><div class="proto-osi-bar" aria-label="Couche ${p.layer} sur 7">${[1, 2, 3, 4, 5, 6, 7].map(n => `<span class="${n === p.layer ? 'on' : ''}" ${n===p.layer?'aria-current="true"':''}>${n}</span>`).join('')}</div></div>
     <div class="proto-view-tabs"><button class="chip ${protoView === 'net' ? 'active' : ''}" data-view="net">Réseau</button><button class="chip ${protoView === 'seq' ? 'active' : ''}" data-view="seq" title="Vue séquence (optionnelle)">Séquence</button><span class="spacer"></span>${protoView === 'net' && protoZoomMode !== 'full' ? `<button class="chip" data-act="zoomout">Vue d'ensemble</button>` : ''}</div>
     <div class="proto-detail-grid">
       <div>
@@ -6467,7 +6550,7 @@ function renderProtoDetail() {
           <span class="proto-speed">${[0.5, 1, 2].map(v => `<button class="chip ${protoSpeed === v ? 'active' : ''}" data-speed="${v}">${String(v).replace('.', ',')}×</button>`).join('')}</span>
           <button class="btn btn-ghost" data-act="prev" ${protoStep === 0 ? 'disabled' : ''}>← Précédent</button>
           <button class="btn btn-sunset" data-act="play">${protoPlaying ? 'Pause' : 'Lecture'}</button>
-          <button class="btn btn-ghost" data-act="step">AVANCER →</button>
+          <button class="btn btn-ghost" data-act="step">Avancer →</button>
           <button class="btn btn-ghost" data-act="reset">↺ Réinitialiser</button>
           <span class="spacer"></span><span class="proto-count">Étape ${protoStep + 1}/${p.steps.length}</span>
         </div>
@@ -6484,8 +6567,18 @@ function renderProtoDetail() {
       </div>
     </div>
     ${protoTableHtml(p)}
-    <ol class="pkt-steps" id="protoSteps">${p.steps.map((s, i) => `<li tabindex="0" role="button" data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><b>${i + 1} · ${esc(s.t)}</b><span class="muted">${esc(s.d)}</span></li>`).join('')}</ol>`;
+    <ol class="pkt-steps" id="protoSteps">${p.steps.map((s, i) => `<li data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><button type="button" class="proto-step-btn proto-li-btn" data-step="${i}" aria-label="Aller à l'étape ${i + 1} : ${esc(s.t)}"><b>${i + 1} · ${esc(s.t)}</b><span class="muted">${esc(s.d)}</span></button></li>`).join('')}</ol>`;
   if (protoView === 'net') protoRenderDot();
+  if (focusKey) {
+    const [kind, val, sub] = focusKey.split(':');
+    let target = null;
+    if (kind === 'act') target = document.querySelector(`#protoDetail [data-act="${val}"]`);
+    else if (kind === 'view') target = document.querySelector(`#protoDetail [data-view="${val}"]`);
+    else if (kind === 'speed') target = document.querySelector(`#protoDetail [data-speed="${val}"]`);
+    else if (kind === 'seq') target = document.querySelector(`#protoSeq [data-step="${val}"]`);
+    else if (kind === 'btn') target = document.querySelector(sub === 'li' ? `#protoSteps .proto-step-btn[data-step="${val}"]` : `#protoTable .proto-step-btn[data-step="${val}"]`);
+    if (target && !target.disabled) target.focus({ preventScroll: true });
+  }
 }
 function protoStop() {
   clearInterval(protoTimerId); protoTimerId = null; protoPlaying = false;
@@ -6538,7 +6631,7 @@ function selectProtocol(id, step = 0) {
   renderProtoDetail();
   $('#protoDetail').addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const el = e.target.closest('#protoTable tr[data-step], #protoSteps li, #protoSeq [data-step]');
+    const el = e.target.closest('#protoSeq [data-step]');
     if (el) { e.preventDefault(); protoStop(); protoGotoStep(+el.dataset.step); }
   });
   $('#protoDetail').addEventListener('click', e => {
@@ -6546,11 +6639,11 @@ function selectProtocol(id, step = 0) {
     if (vw) { protoView = vw.dataset.view; if (protoView === 'net') protoZoomMode = 'auto'; renderProtoDetail(); return; }
     const sp = e.target.closest('[data-speed]');
     if (sp) { protoSpeed = parseFloat(sp.dataset.speed); $$('#protoDetail [data-speed]').forEach(x => x.classList.toggle('active', x === sp)); return; }
-    const tr = e.target.closest('#protoTable tr[data-step]');
+    const tr = e.target.closest('#protoTable .proto-step-btn, #protoTable tr[data-step]');
     if (tr) { protoStop(); protoGotoStep(+tr.dataset.step); return; }
     const sq = e.target.closest('#protoSeq [data-step]');
     if (sq) { protoStop(); protoGotoStep(+sq.dataset.step); return; }
-    const li = e.target.closest('#protoSteps li');
+    const li = e.target.closest('#protoSteps .proto-step-btn, #protoSteps li');
     if (li) { protoStop(); protoGotoStep(+li.dataset.step); return; }
     const b = e.target.closest('[data-act]');
     if (!b || b.disabled) return;
@@ -10980,7 +11073,7 @@ let nbFrozen = document.documentElement.dataset.motion === 'frozen', nbMotionUse
 function motionOff(){ return nbFrozen; }
 function syncMotionBtn(){
   document.documentElement.dataset.motion = nbFrozen ? 'frozen' : 'live';
-  $$('.motion-toggle').forEach(b => { b.setAttribute('aria-pressed', nbFrozen ? 'false' : 'true'); const st=b.querySelector('.motion-state'); if(st) st.textContent=nbFrozen?'coupées':'activées'; });
+  $$('.motion-toggle').forEach(b => { b.setAttribute('aria-pressed', nbFrozen ? 'false' : 'true'); const st=b.querySelector('.motion-state'); if(st) st.textContent=nbFrozen?'non':'oui'; });
 }
 function setMotion(frozen, user){
   nbFrozen = !!frozen;
@@ -10995,7 +11088,7 @@ function initPasse21(){
   if('MutationObserver' in window){new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='BUTTON'&&!n.getAttribute('type'))n.type='button';if(n.tagName==='H4')nbH4(n);n.querySelectorAll&&n.querySelectorAll('h4').forEach(nbH4);n.querySelectorAll&&n.querySelectorAll('button:not([type])').forEach(b=>b.type='button');}))).observe(document.body,{childList:true,subtree:true});}
   $$('h4').forEach(nbH4);
   // Étapes voyage du paquet au clavier
-  $$('#pktSteps li').forEach(li=>{li.tabIndex=0;li.setAttribute('role','button');li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click();}});});
+  $$('#pktSteps li').forEach(li=>{const b=document.createElement('button');b.type='button';b.className='proto-li-btn';b.setAttribute('aria-label','Aller à l\'étape '+(+li.dataset.step+1));b.innerHTML=li.innerHTML;li.innerHTML='';li.appendChild(b);b.addEventListener('click',()=>li.click());});
   $$('#pktSvg .t-node').forEach(g=>{g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const li=document.querySelector('#pktSteps li[data-step="'+g.dataset.step+'"]');li&&li.click();}});});
   const nav=$('.nav'); if(nav){const upd=()=>nav.classList.toggle('can-scroll',nav.scrollTop+nav.clientHeight<nav.scrollHeight-4);nav.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);document.addEventListener('pagechange',()=>setTimeout(upd,60));}
   // Hiérarchie titres : pas de saut H1 -> H3 (H2 sr-only si besoin)
