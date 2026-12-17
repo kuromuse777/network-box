@@ -7,7 +7,7 @@
   <meta name="description" content="Network Box : commandes IOS, protocoles animés, labs Packet Tracer et fiches terrain, de l’apprentissage à l’administration réseau.">
   <meta name="theme-color" content="#141210">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="data:image/svg+xml,<svg aria-hidden="true" focusable="false" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23141210'/><rect x='6' y='6' width='88' height='88' fill='none' stroke='%2363bcd2' stroke-width='4'/><path d='M50 24v52M24 50h52' stroke='%2363bcd2' stroke-width='7'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23141210'/%3E%3Crect%20x='6'%20y='6'%20width='88'%20height='88'%20fill='none'%20stroke='%2363bcd2'%20stroke-width='4'/%3E%3Cpath%20d='M50%2024v52M24%2050h52'%20stroke='%2363bcd2'%20stroke-width='7'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1859,6 +1859,82 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
 }
 .globe-legend{width:max-content;max-width:100%;margin-left:auto;margin-right:auto;text-align:left;align-items:flex-start}
 .globe-legend .legend-dot{margin-top:7px}
+
+/* =========================================================
+   PASSE 3 2026-12-17 — cible 7,0 (Neon 5,5 / Antigravity 6,1 / AI Studio 6,7)
+   ========================================================= */
+/* sidebar : barre basse libellée, fondu seulement si suite */
+.nav{-webkit-mask-image:none;mask-image:none;padding-bottom:18px}
+.nav.can-scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent)}
+.sidebar-tools{display:grid;gap:6px}
+.tool-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;
+  border:1px solid var(--line-soft);border-radius:6px;background:var(--panel);color:var(--text);
+  font-family:var(--read);font-size:.9rem;font-weight:600;cursor:pointer;text-align:left}
+.tool-btn svg{width:20px;height:20px;flex:none}
+.tool-btn:hover{background:var(--panel2)}
+.tool-btn kbd{margin-left:auto}
+.motion-state{margin-left:auto;color:var(--muted);font-weight:400;font-size:.82rem}
+@media (max-width:1024px){.desktop-only{display:none!important}}
+.lab-progress{margin-bottom:18px}
+/* accueil : cartes alignées Bungalow, liens bas, compact */
+.hero{padding-top:28px}
+.hero h1{font-size:clamp(1.75rem,4vw,2.9rem)}
+.topo-hero{padding:14px 18px;margin-top:20px}
+.topo-node{min-height:48px;padding:8px 14px;max-width:210px}
+.topo-grid{grid-template-columns:minmax(0,1fr) 40px minmax(0,1.1fr) minmax(72px,1fr) minmax(0,1.1fr)}
+#home-modules{padding-top:20px;max-width:1200px}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.gate{display:flex;flex-direction:column;height:100%}
+.gate .gate-go{margin-top:auto;padding-top:14px}
+@media (max-width:700px){.gates{grid-template-columns:1fr}}
+/* globe cyan adouci distinct du CTA */
+:root{--globe-arc:#4d8a99}
+html[data-theme="light"]{--globe-arc:#5b7d8c}
+/* config : sommaire étroit sticky, annotations alignées */
+.config-layout{grid-template-columns:minmax(0,196px) minmax(0,1fr);gap:18px}
+.config-nav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;padding:10px}
+.config-nav a{padding:6px 8px;font-size:.86rem}
+@media (max-width:820px){.config-layout{grid-template-columns:minmax(0,1fr)}
+  .config-nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px}
+  .config-nav a{flex:0 1 auto}}
+/* protocoles : OSI repliable, contrastes clair */
+.osi-details{margin-top:18px}
+.osi-details summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  font-family:var(--display);font-weight:700;font-size:1.05rem;min-height:44px}
+html[data-theme="light"] .proto-speed .chip.active,html[data-theme="light"] .proto-view-tabs .chip.active{
+  background:#085268;border-color:#085268;color:#ffffff}
+.seq-arrow.cur text{fill:var(--text);font-weight:700}
+html[data-theme="light"] .seq-arrow.cur text{fill:#141b24}
+.seq-actor{fill:var(--text)} .seq-actor-sub{fill:var(--muted)}
+/* palette fermer tactile */
+#palClose{width:44px;height:44px;flex:none}
+/* zoom texte 200 / 320 : skip-link, topbar, h1 */
+.skip-link{top:auto;bottom:calc(100% + 8px);transform:translateY(-200%)}
+.skip-link:focus{top:12px;bottom:auto;transform:none}
+.topbar{min-width:0}.topbar>*{min-width:0}
+h1{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:480px){.section-head h1,.hero h1{font-size:clamp(1.4rem,9vw,2rem)}}
+/* cascade 821-1180 */
+@media (min-width:821px) and (max-width:1180px){
+  .config-layout{grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+  .proto-layout{grid-template-columns:minmax(0,250px) minmax(0,1fr)}
+  .calc-layout{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+  .dash-grid,.topo-layout,.config-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .container{padding:32px 24px}
+}
+.binary{overflow-x:auto;max-width:100%}
+.binary>div:not(.bits-legend){min-width:0}
+[id^="term-"]{max-width:100%;overflow-x:auto}
+/* glossaire lettres désactivées lisibles, focus cyan, scroll margin */
+.alpha button[disabled]{opacity:1;color:var(--muted);background:var(--panel2);border-color:var(--line-soft)}
+.btn-sunset:focus-visible,.chip.active:focus-visible,.tab.active:focus-visible{
+  outline:3px solid var(--text)!important;outline-offset:2px}
+.page [id]{scroll-margin-top:76px}
+.card-head h2,.gate h2{font-size:1.12rem;margin:0}
+.t-node:focus{outline:none}
+.t-node:focus .nbg{stroke:var(--cyan);stroke-width:3}
+.config-nav a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media (max-width:820px){.config-nav a{flex:1 1 44%}}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -1958,14 +2034,10 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
   </nav>
 
   <div class="sidebar-foot">
-    <div class="mini-progress">
-      <div class="mini-progress-top"><span>Progression Lab</span><b id="navXp">0 XP</b></div>
-      <div class="bar" role="progressbar" aria-label="Progression du labo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navXpProgress"><i id="navXpBar" style="width:0%"></i></div>
-    </div>
     <div class="sidebar-tools" role="group" aria-label="Préférences">
-    <button class="icon-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label sr-only">Mode clair</span></button>
-    <button class="icon-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg></button>
-    <button class="icon-btn" id="searchBtnSide" type="button" aria-label="Recherche globale (Ctrl+K)" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Mode clair</span></button>
+    <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">activées</span></button>
+    <button class="tool-btn desktop-only" id="searchBtnSide" type="button" aria-label="Recherche globale (Ctrl+K)" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
     </div>
   </div>
 </aside>
@@ -1998,8 +2070,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
             <a class="btn" href="#switch">Configurer un trunk 802.1Q</a>
           </div>
         </div>
-        <div class="globe-wrap"><p class="globe-legend"><span class="legend-dot" aria-hidden="true"></span>Liaisons entre grandes villes</p>
-          <canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
+        <div class="globe-wrap"><canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
         </div>
       </div>
       <figure class="topo-hero">
@@ -2022,18 +2093,18 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
     <div class="container" id="home-modules">
       <div class="gates reveal">
         <button type="button" class="gate" data-gate="etude">
-          <h3>Étude — comprendre</h3>
+          <h2>Étude — comprendre</h2>
           <p>Protocoles, commandes IOS, calculateur IP et fiches de cours : on apprend et on s'entraîne avant de toucher au réseau.</p>
           <span class="gate-go">Voir les modules d’étude <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="gate" data-gate="terrain">
-          <h3>Terrain — agir</h3>
+          <h2>Terrain — agir</h2>
           <p>Fiches L3, diagnostic guidé, procédures d’incident, générateur de config et équivalences multi-constructeur : la commande exacte, sans théorie, pendant l'incident.</p>
           <span class="gate-go">Voir les modules terrain <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
       </div>
       <div class="glass card reveal" style="margin-top:20px">
-        <div class="card-head"><h3>Parcours conseillé</h3><a class="btn btn-sunset btn-small" href="#topology">Commencer l’étape 1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="card-head"><h2>Parcours conseillé</h2><a class="btn btn-sunset btn-small" href="#topology">Commencer l’étape 1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         <p class="muted" style="margin-bottom:12px">Cinq étapes, dans l'ordre, pour passer de zéro à un premier lab complet.</p>
         <div class="btn-row">
           <a class="btn btn-ghost" href="#topology"><span>1 · Topologies</span></a>
@@ -2058,7 +2129,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       <div class="pt-note glass reveal">
         <div class="pt-note-ico"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg></div>
         <div>
-          <h3>Network Box &amp; Cisco Packet Tracer</h3>
+          <h2>Network Box &amp; Cisco Packet Tracer</h2>
           <p>Network Box est un <strong>compagnon d'apprentissage</strong> : il vous aide à préparer, comprendre et documenter vos maquettes. Les configurations se saisissent dans Cisco Packet Tracer (ou sur du vrai matériel). Le site n'ouvre pas les fichiers <code>.pkt</code> et ne simule pas d'équipements Cisco. Les données du dashboard et des projets sont des <strong>exemples de démonstration</strong>, signalés comme tels.</p>
         </div>
       </div>
@@ -2075,30 +2146,31 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
       <div class="demo-banner reveal"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>Données de démonstration</strong> : les chiffres proviennent des projets d'exemple (et de ceux que vous ajoutez). Ce ne sont pas des mesures d'un réseau réel.</span><button class="btn btn-small btn-ghost" id="resetStatus"><svg aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Réinitialiser les statuts</button></div>
 
+      <div class="glass card reveal lab-progress"><div class="mini-progress-top"><span>Progression Lab</span><b id="navXp">0 XP</b></div><div class="bar" role="progressbar" aria-label="Progression du labo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navXpProgress"><i id="navXpBar" style="width:0%"></i></div></div>
       <div class="stats-grid" id="statsGrid"></div>
 
       <div class="dash-grid">
         <div class="glass card reveal">
-          <div class="card-head"><h3>Équipements par type</h3><span class="muted small">Cliquez sur une barre pour filtrer l'inventaire</span></div>
+          <div class="card-head"><h2>Équipements par type</h2><span class="muted small">Cliquez sur une barre pour filtrer l'inventaire</span></div>
           <div class="chart" id="chartTypes"></div>
         </div>
         <div class="glass card reveal">
-          <div class="card-head"><h3>Disponibilité</h3><span class="muted small">En ligne / Hors ligne</span></div>
+          <div class="card-head"><h2>Disponibilité</h2><span class="muted small">En ligne / Hors ligne</span></div>
           <div class="donut-wrap" id="chartStatus"></div>
         </div>
         <div class="glass card reveal">
-          <div class="card-head"><h3>Sous-réseaux par projet</h3><span class="muted small">Plans d'adressage</span></div>
+          <div class="card-head"><h2>Sous-réseaux par projet</h2><span class="muted small">Plans d'adressage</span></div>
           <div id="chartSubnets" class="hbars"></div>
         </div>
         <div class="glass card reveal">
-          <div class="card-head"><h3>État général du réseau</h3></div>
+          <div class="card-head"><h2>État général du réseau</h2></div>
           <div id="healthPanel"></div>
         </div>
       </div>
 
       <div class="glass card reveal">
         <div class="card-head wrap">
-          <h3>Inventaire des équipements</h3>
+          <h2>Inventaire des équipements</h2>
           <div class="inline-filters">
             <div class="chips" id="invTypeChips"></div>
             <select id="invStatus" class="select" aria-label="Filtrer par statut">
@@ -2109,7 +2181,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
         <div class="inventory" id="inventory"></div>
       </div>
 
-      <div class="section-head small reveal"><h3>Derniers projets</h3><a href="#projects" class="link">Tous les projets <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
+      <div class="section-head small reveal"><h2>Derniers projets</h2><a href="#projects" class="link">Tous les projets <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
       <div class="latest-grid" id="latestProjects"></div>
     </div>
   </section>
@@ -2132,7 +2204,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
         <div class="glass topo-info reveal" id="topoInfo"></div>
       </div>
       <div class="glass card reveal" id="wifiBasics" style="margin-top:22px">
-        <div class="card-head"><h3>Wi-Fi — bases</h3><span class="muted small">Pour un AP relié au LAN, pas un réseau séparé</span></div>
+        <div class="card-head"><h2>Wi-Fi — bases</h2><span class="muted small">Pour un AP relié au LAN, pas un réseau séparé</span></div>
         <div class="pc-grid">
           <div><h4>SSID &amp; sécurité</h4><ul>
             <li><b>SSID :</b> le nom du réseau Wi-Fi diffusé par l'AP. Un SSID par usage (ex : <code>Box-Staff</code>, <code>Box-Guest</code>) ; l'invité doit être isolé (VLAN séparé, pas d'accès au LAN interne).</li>
@@ -2149,7 +2221,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
         </div>
       </div>
       <div class="glass card reveal" id="packetJourney" style="margin-top:22px">
-        <div class="card-head"><h3>Le voyage d'un paquet</h3><span class="muted small">PC → Switch → Routeur → Internet</span></div>
+        <div class="card-head"><h2>Le voyage d'un paquet</h2><span class="muted small">PC → Switch → Routeur → Internet</span></div>
         <p class="muted" style="margin-bottom:14px">Suivez un paquet qui quitte le PC pour rejoindre Internet (8.8.8.8). À chaque étape, le paquet est transformé : regardez ce qui change.</p>
         <div class="pkt-wrap">
           <svg aria-hidden="true" focusable="false" id="pktSvg" viewBox="0 0 800 240" role="img" aria-label="Voyage d'un paquet du PC vers Internet">
@@ -2186,8 +2258,16 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
         <h1>Protocoles <span class="grad">pas à pas</span></h1>
         <p>Choisis un protocole et suis l’échange message par message : qui parle à qui, dans quel ordre, avec quelles adresses et quels ports. Lecture automatique ou étape par étape.</p>
       </div>
-      <div class="glass card reveal" id="modelesOsi" style="margin-bottom:18px">
-        <div class="card-head"><h3>Modèles OSI et TCP/IP</h3><span class="badge">La base de tout le reste</span></div>
+      <div class="proto-layout">
+        <div class="glass card reveal">
+          <div class="card-head"><h2>Protocoles</h2><span class="muted small" id="protoCount"></span></div>
+          <div class="chips" id="protoCats" style="margin-bottom:12px"></div>
+          <div class="proto-list" id="protoList"></div>
+        </div>
+        <div class="glass card reveal" id="protoDetail"></div>
+      </div>
+      <details class="glass card reveal osi-details" id="modelesOsi">
+        <summary><span>Modèles OSI et TCP/IP — la base, en référence</span><span class="badge">Ouvrir</span></summary>
         <p style="margin-bottom:14px">Deux découpages du même travail. <b>OSI</b> (7 couches) est le modèle de référence pour apprendre et dépanner ; <b>TCP/IP</b> (4 couches) est celui qui tourne réellement sur Internet. Chaque couche ne parle qu’à ses voisines : elle reçoit les données du dessus, ajoute son en-tête (l’<b>encapsulation</b>), et passe le tout en dessous. À l’arrivée, on remonte en enlevant les en-têtes un par un.</p>
         <div class="table-wrap" style="margin-bottom:14px"><table class="table">
           <tr><th>OSI</th><th>Rôle</th><th>TCP/IP</th><th>Dans ton lab</th></tr>
@@ -2200,15 +2280,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
           <tr><td>1 · Physique</td><td>Signaux et câbles</td><td>Accès réseau</td><td>Cuivre, fibre, radio Wi-Fi</td></tr>
         </table></div>
         <p><b>Dépanner par couche :</b> on remonte du bas. Câble et voyant (1), VLAN et trunk (2), IP et passerelle (3), port et ACL (4), puis le service (7). Ton lab DHCP en est l’exemple : le serveur dans le mauvais VLAN, c’est une panne de couche 2 qui casse un service de couche 7. Un switch travaille en couche 2, un routeur et ton MLS-CORE en couche 3, un pare-feu inspecte jusqu’à la couche 7.</p>
-      </div>
-      <div class="proto-layout">
-        <div class="glass card reveal">
-          <div class="card-head"><h3>Protocoles</h3><span class="muted small" id="protoCount"></span></div>
-          <div class="chips" id="protoCats" style="margin-bottom:12px"></div>
-          <div class="proto-list" id="protoList"></div>
-        </div>
-        <div class="glass card reveal" id="protoDetail"></div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -2228,7 +2300,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       <div class="cmd-grid" id="cmdGrid"></div>
 
       <div class="glass card reveal" id="iosSim">
-        <div class="card-head"><h3>Simulateur IOS — bac à sable CLI</h3><span class="muted small">Navigation CLI, sans routage émulé</span></div>
+        <div class="card-head"><h2>Simulateur IOS — bac à sable CLI</h2><span class="muted small">Navigation CLI, sans routage émulé</span></div>
         <p class="muted" style="margin-bottom:14px">Un mini-terminal pour apprendre la hiérarchie des modes IOS : <code>Router&gt;</code> → <code>enable</code> → <code>Router#</code> → <code>configure terminal</code> → <code>Router(config)#</code> → <code>interface g0/0</code> → <code>Router(config-if)#</code>. Les abréviations sont acceptées (<code>sh ip int br</code>, <code>conf t</code>, <code>int g0/0</code>). Tapez <code>?</code> pour l’aide du mode courant, <code>↑</code> / <code>↓</code> pour l’historique. Rien n’est routé : c’est un bac à sable de navigation, pas Packet Tracer.</p>
         <div class="ios-term" id="iosTerm" aria-live="polite"></div>
         <div class="ios-input-row">
@@ -2271,7 +2343,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
 
       <div class="calc-layout">
         <form class="glass card calc-form reveal" id="calcForm" autocomplete="off">
-          <h3>Paramètres</h3>
+          <h2>Paramètres</h2>
           <label class="field"><span>Adresse IP</span><input id="cIp" value="192.168.10.37" placeholder="192.168.1.10" inputmode="decimal"></label>
           <label class="field"><span>Masque de sous-réseau</span><input id="cMask" value="255.255.255.0" placeholder="255.255.255.0" inputmode="decimal"></label>
           <div class="field"><label for="cCidr">Notation CIDR</label>
@@ -2285,7 +2357,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
         </form>
 
         <div class="glass card reveal">
-          <div class="card-head"><h3>Résultats</h3><span class="muted small">Cliquez sur une valeur pour la copier</span></div>
+          <div class="card-head"><h2>Résultats</h2><span class="muted small">Cliquez sur une valeur pour la copier</span></div>
           <div class="result-grid" id="calcResults"></div>
           <div class="bits" id="calcBits"></div>
           <div class="binary" id="calcBinary"></div>
@@ -2293,7 +2365,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="countTool">
-        <div class="card-head"><h3>Combien de /X dans un /Y ?</h3><span class="muted small">Découper un grand réseau en sous-réseaux plus petits</span></div>
+        <div class="card-head"><h2>Combien de /X dans un /Y ?</h2><span class="muted small">Découper un grand réseau en sous-réseaux plus petits</span></div>
         <p class="muted" style="margin-bottom:16px">La question posée mot pour mot : combien de petits réseaux <b>/X</b> tiennent dans un grand réseau <b>/Y</b> ? Réponse : 2<sup>(X − Y)</sup>. Exemple : <b>8</b> sous-réseaux /19 dans un /16, car 2<sup>19−16</sup> = 2<sup>3</sup> = 8.</p>
         <form class="subnet-form" id="countForm" autocomplete="off">
           <label class="field"><span>Réseau de départ</span><input id="cNet" value="10.0.0.0/16" placeholder="10.0.0.0/16"></label>
@@ -2315,7 +2387,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="subnetTool">
-        <div class="card-head"><h3>Outil de subnetting</h3><span class="muted small">Diviser un réseau en sous-réseaux de taille égale</span></div>
+        <div class="card-head"><h2>Outil de subnetting</h2><span class="muted small">Diviser un réseau en sous-réseaux de taille égale</span></div>
         <form class="subnet-form" id="subnetForm" autocomplete="off">
           <label class="field"><span>Réseau à découper</span><input id="sNet" value="192.168.10.0/24" placeholder="192.168.10.0/24"></label>
           <label class="field"><span>Méthode</span>
@@ -2330,7 +2402,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="ipv6Tool">
-        <div class="card-head"><h3>IPv6 — adressage &amp; calculateur</h3><span class="muted small">128 bits, hexadécimal, sans broadcast</span></div>
+        <div class="card-head"><h2>IPv6 — adressage &amp; calculateur</h2><span class="muted small">128 bits, hexadécimal, sans broadcast</span></div>
         <p class="muted" style="margin-bottom:12px">Une adresse IPv6 = 8 groupes de 4 chiffres hexadécimaux (ex : <code>2001:0db8:0000:0000:0000:0000:0000:0001</code>). Les zéros se compriment : une seule suite de groupes nuls peut être remplacée par <code>::</code> — <code>2001:db8::1</code>. Les zéros de tête de chaque groupe s'omettent aussi (<code>0db8</code> → <code>db8</code>).</p>
         <div class="pc-grid" style="margin-bottom:16px">
           <div><h4>Notions clés</h4><ul>
@@ -2359,7 +2431,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="vlsmTool">
-        <div class="card-head"><h3>Entraîneur VLSM</h3><span class="muted small">Même logique que l'exercice e1 du Lab</span></div>
+        <div class="card-head"><h2>Entraîneur VLSM</h2><span class="muted small">Même logique que l'exercice e1 du Lab</span></div>
         <div class="chips" id="vlsmModes" style="margin-bottom:14px">
           <button type="button" class="chip active" data-vlsmmode="fixe">Entraînement fixe</button>
           <button type="button" class="chip" data-vlsmmode="plan">Planificateur</button>
@@ -2390,7 +2462,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="cheatTool">
-        <div class="card-head"><h3>Anti-sèche</h3><span class="muted small">À garder ouverte pendant les labs · Imprimable</span></div>
+        <div class="card-head"><h2>Anti-sèche</h2><span class="muted small">À garder ouverte pendant les labs · Imprimable</span></div>
         <p class="muted" style="margin-bottom:16px">Les valeurs à connaître par cœur pour le subnetting. Toutes les valeurs ci-dessous sont calculées, pas approximatives.</p>
         <h4>Masques /24 à /30</h4>
         <div class="table-wrap" style="margin-bottom:16px"><table class="table">
@@ -2436,7 +2508,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="macTool">
-        <div class="card-head"><h3>Convertisseur d'adresse MAC</h3><span class="muted small">Windows · Linux · Cisco</span></div>
+        <div class="card-head"><h2>Convertisseur d'adresse MAC</h2><span class="muted small">Windows · Linux · Cisco</span></div>
         <p class="muted" style="margin-bottom:12px">Collez une adresse MAC dans n'importe quel format : l'outil affiche les trois écritures. Cliquez sur un format pour le copier.</p>
         <form class="subnet-form" id="macForm" autocomplete="off">
           <label class="field"><span>Adresse MAC</span><input id="macIn" placeholder="AA-BB-CC-DD-EE-FF" spellcheck="false"></label>
@@ -2447,7 +2519,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="supernetTool">
-        <div class="card-head"><h3>Agrégation de routes (Supernetting)</h3><span class="muted small">Résumer 2 à 4 sous-réseaux en une seule route</span></div>
+        <div class="card-head"><h2>Agrégation de routes (Supernetting)</h2><span class="muted small">Résumer 2 à 4 sous-réseaux en une seule route</span></div>
         <p class="muted" style="margin-bottom:12px">Saisissez 2 à 4 sous-réseaux en CIDR (un par ligne). L'outil donne la plus petite route qui les couvre, avec son masque wildcard.</p>
         <form class="subnet-form" id="supernetForm" autocomplete="off">
           <label class="field"><span>Sous-réseaux (un par ligne)</span><textarea id="supernetIn" rows="4" placeholder="192.168.0.0/25&#10;192.168.0.128/25"></textarea></label>
@@ -2510,7 +2582,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       <p class="result-count" id="projCount"></p>
 
       <div class="glass card reveal" id="labGenCard" style="margin-bottom:18px">
-        <div class="card-head"><h3>Lab surprise</h3><span class="muted small">Un mini-lab tiré au sort</span></div>
+        <div class="card-head"><h2>Lab surprise</h2><span class="muted small">Un mini-lab tiré au sort</span></div>
         <p class="muted" style="margin-bottom:12px">Un clic, un labo complet à reproduire dans Packet Tracer : topologie, plan d’adressage calculé et tâches à réaliser. Chaque génération est différente — réseau de base, nombre de PC, adresses, VLAN et lien /30 sont tirés au sort. Choisis ton niveau : le lab s’adapte (VLAN, routage, OSPF, panne à trouver). Rien n’est enregistré : c’est un brouillon à usage unique, il ne touche pas à vos projets.</p>
         <div class="chips" id="labGenLevels" style="margin-bottom:12px"></div>
         <div class="btn-row">
@@ -2552,7 +2624,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       <div class="lab-progress glass reveal" id="labProgress"></div>
 
       <div class="glass card reveal" id="examBar" style="margin-bottom:18px">
-        <div class="card-head"><h3>Mode examen chronométré</h3><span class="muted small">30 minutes · score à la fin</span></div>
+        <div class="card-head"><h2>Mode examen chronométré</h2><span class="muted small">30 minutes · score à la fin</span></div>
         <p class="muted" style="margin-bottom:12px">Lancez le chronomètre, répondez aux exercices ci-dessous, puis terminez l'examen (ou attendez la fin du temps) pour voir votre score de session. Votre XP et votre progression habituelle ne changent pas : l'examen ne fait que compter les réussites de la session.</p>
         <div class="btn-row">
           <button class="btn btn-sunset" id="examStart"><svg aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Démarrer l'examen (30 min)</span></button>
@@ -2565,7 +2637,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="drillBar" style="margin-bottom:18px">
-        <div class="card-head"><h3>Drill express</h3><span class="muted small">10 questions · 60 secondes · sans aide</span></div>
+        <div class="card-head"><h2>Drill express</h2><span class="muted small">10 questions · 60 secondes · sans aide</span></div>
         <p class="muted" style="margin-bottom:12px">Un sprint de subnetting contre la montre : adresse réseau, broadcast, dernière adresse utilisable ou nouveau préfixe. Chaque bonne réponse allonge votre série. Votre meilleur score est enregistré localement.</p>
         <div class="btn-row">
           <button class="btn btn-sunset" id="drillStart"><svg aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Démarrer le drill (60 s)</span></button>
@@ -2584,7 +2656,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="portsDrillBar" style="margin-bottom:18px">
-        <div class="card-head"><h3>Drill Ports &amp; couches OSI</h3><span class="muted small">60 secondes · QCM · ports &amp; services</span></div>
+        <div class="card-head"><h2>Drill Ports &amp; couches OSI</h2><span class="muted small">60 secondes · QCM · ports &amp; services</span></div>
         <p class="muted" style="margin-bottom:12px">Un sprint contre la montre sur les 23 ports à connaître, dans les deux sens (le service → le port, le port → le service), plus quelques questions sur les couches OSI. Même table que « Ports à connaître par cœur ».</p>
         <div class="btn-row">
           <button class="btn btn-sunset" id="pdStart"><svg aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Démarrer le drill ports (60 s)</span></button>
@@ -2600,7 +2672,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="progCard" style="margin-bottom:18px">
-        <div class="card-head"><h3>Ma progression</h3><span class="muted small">Sauvegarde locale</span></div>
+        <div class="card-head"><h2>Ma progression</h2><span class="muted small">Sauvegarde locale</span></div>
         <p class="muted" style="margin-bottom:12px">Exportez vos XP du Lab, les statuts d’équipements du tableau de bord, vos projets personnels, le durcissement Windows, le journal des changements et le record du drill dans un fichier JSON. Importez-le plus tard pour tout retrouver, même dans un autre navigateur. L’import remplace vos données actuelles : une confirmation est demandée avant.</p>
         <div class="btn-row">
           <button class="btn btn-sunset" id="progExport"><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Exporter ma progression</span></button>
@@ -2637,7 +2709,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       <div id="rbList"></div>
 
       <div class="glass card reveal" id="rbBackup">
-        <div class="card-head"><h3>Sauvegarde / restauration de configuration</h3><span class="muted small">Avant tout changement, une sauvegarde</span></div>
+        <div class="card-head"><h2>Sauvegarde / restauration de configuration</h2><span class="muted small">Avant tout changement, une sauvegarde</span></div>
         <p style="margin-bottom:14px">Règle d’or : on ne touche jamais à un équipement de production sans une sauvegarde récente et un retour en arrière écrit. Une sauvegarde TFTP part en clair sur le réseau : ne l’utiliser que sur un LAN de confiance, jamais à travers Internet.</p>
         <div id="rbBackupCode"></div>
         <div id="rbArchiveCode" style="margin-top:16px"></div>
@@ -2660,7 +2732,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="rbMonitor">
-        <div class="card-head"><h3>Supervision — SNMP &amp; syslog : quoi vérifier d’abord</h3><span class="muted small">Pas de tableau de bord inventé : les bases, et c’est tout</span></div>
+        <div class="card-head"><h2>Supervision — SNMP &amp; syslog : quoi vérifier d’abord</h2><span class="muted small">Pas de tableau de bord inventé : les bases, et c’est tout</span></div>
         <p class="muted" style="margin-bottom:14px">La supervision ne sert à rien si personne ne regarde les alertes. Ces deux réglages suffisent pour commencer : l’équipement envoie ses événements vers un serveur central, et on sait où les lire.</p>
         <div id="rbMonitorCode"></div>
         <h4 style="margin:20px 0 10px">Une alerte arrive : les 5 vérifications, dans l’ordre</h4>
@@ -2675,7 +2747,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="rbCable">
-        <div class="card-head"><h3>Câblage, fibre &amp; PoE — les bases</h3><span class="muted small">Seules les valeurs sûres sont données sans réserve</span></div>
+        <div class="card-head"><h2>Câblage, fibre &amp; PoE — les bases</h2><span class="muted small">Seules les valeurs sûres sont données sans réserve</span></div>
         <h4 style="margin-bottom:10px">Cuivre</h4>
         <div class="table-wrap" style="margin-bottom:16px"><table class="table">
           <thead><tr><th>Câble</th><th>Débit</th><th>Distance max</th></tr></thead>
@@ -2744,7 +2816,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="winAd">
-        <div class="card-head"><h3>Active Directory — les bases</h3><span class="muted small">Console : Utilisateurs et ordinateurs Active Directory (dsa.msc)</span></div>
+        <div class="card-head"><h2>Active Directory — les bases</h2><span class="muted small">Console : Utilisateurs et ordinateurs Active Directory (dsa.msc)</span></div>
         <div class="pc-grid">
           <div><h4>Utilisateurs &amp; ordinateurs</h4><ul>
             <li>Chaque <b>compte utilisateur</b> (login, mot de passe, groupes) et chaque <b>ordinateur joint au domaine</b> est un objet dans l’annuaire.</li>
@@ -2761,7 +2833,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="winSrv">
-        <div class="card-head"><h3>DNS &amp; DHCP sur Windows Server</h3><span class="muted small">Rôles à ajouter via le Gestionnaire de serveur</span></div>
+        <div class="card-head"><h2>DNS &amp; DHCP sur Windows Server</h2><span class="muted small">Rôles à ajouter via le Gestionnaire de serveur</span></div>
         <div class="pc-grid">
           <div><h4>Serveur DNS</h4><ul>
             <li><b>Rôle :</b> Gestionnaire de serveur → Ajouter des rôles et fonctionnalités → Serveur DNS. Console : <code>dnsmgmt.msc</code>.</li>
@@ -2778,7 +2850,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="winPs">
-        <div class="card-head"><h3>PowerShell réseau — les 7 commandes du quotidien</h3><span class="muted small">Une ligne d’explication chacune</span></div>
+        <div class="card-head"><h2>PowerShell réseau — les 7 commandes du quotidien</h2><span class="muted small">Une ligne d’explication chacune</span></div>
         <div class="table-wrap"><table class="table">
           <thead><tr><th>Commande</th><th>Ce qu’elle fait</th></tr></thead>
           <tbody>
@@ -2794,7 +2866,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="winHarden">
-        <div class="card-head"><h3>Durcissement d’un poste — checklist</h3><span class="badge">Cas réel — LAN d'entreprise</span></div>
+        <div class="card-head"><h2>Durcissement d’un poste — checklist</h2><span class="badge">Cas réel — LAN d'entreprise</span></div>
         <p style="margin-bottom:14px">Cas réel : verrouillage du LAN de la salle de TP du centre de formation (poste LOC1D-PC10). Ces réglages sont ceux appliqués sur place — un exemple de durcissement, pas une norme universelle : adaptez-les à la politique de votre organisation. Cochez au fur et à mesure, l’état est enregistré dans votre navigateur.</p>
         <div id="winChecklist"></div>
         <h4 style="margin:20px 0 10px">Commandes d’audit (à copier)</h4>
@@ -2803,7 +2875,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <div class="glass card reveal" id="linuxAdmin">
-        <div class="card-head"><h3>Linux côté admin — les 10 commandes du quotidien</h3><span class="muted small">Debian / Ubuntu, sonde de supervision, pare-feu Linux</span></div>
+        <div class="card-head"><h2>Linux côté admin — les 10 commandes du quotidien</h2><span class="muted small">Debian / Ubuntu, sonde de supervision, pare-feu Linux</span></div>
         <p style="margin-bottom:14px">Côté Windows, c’est PowerShell ; côté Linux, c’est la ligne de commande. Ces 10 commandes couvrent l’essentiel du dépannage réseau sur un serveur Debian/Ubuntu, une sonde de supervision ou un pare-feu basé sur Linux.</p>
         <div class="table-wrap"><table class="table">
           <thead><tr><th>Commande</th><th>Ce qu’elle fait</th></tr></thead>
@@ -2844,13 +2916,13 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
 
       <!-- 1 · QoS, VPN, AAA -->
-      <div class="section-head small reveal" id="modernSec"><h3>QoS, VPN &amp; sécurité AAA</h3><span class="muted small">Fiches de configuration — même format que les pages Routeur / Switch</span></div>
+      <div class="section-head small reveal" id="modernSec"><h2>QoS, VPN &amp; sécurité AAA</h2><span class="muted small">Fiches de configuration — même format que les pages Routeur / Switch</span></div>
       <p class="muted reveal" style="margin-bottom:18px">Trois sujets, quatre fiches : donner la priorité à la voix (QoS), relier deux sites par un tunnel chiffré (VPN IPsec), et verrouiller les accès à l’équipement (AAA). La QoS ne crée pas de débit : elle décide <b>qui passe en premier</b> quand le lien est saturé.</p>
       <div class="config-list" id="modernConfigs"></div>
 
       <!-- 2 · Wireshark -->
       <div class="glass card reveal" id="modernWs" style="margin-top:22px">
-        <div class="card-head"><h3>Wireshark — lire les paquets</h3><span class="badge">Intro</span></div>
+        <div class="card-head"><h2>Wireshark — lire les paquets</h2><span class="badge">Intro</span></div>
         <p style="margin-bottom:14px">Quand le ping passe mais que l’application ne répond pas, les commandes <code>show</code> ne suffisent plus : il faut regarder ce qui circule réellement. Wireshark capture les paquets sur une interface et les affiche un par un. Il ne s’installe pas dans Packet Tracer — on capture sur un vrai PC (ou on utilise le mode Simulation de Packet Tracer, qui montre les PDU étape par étape).</p>
         <div class="pc-grid" style="margin-bottom:16px">
           <div><h4>Filtre de capture (avant)</h4><ul>
@@ -2897,7 +2969,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
 
       <!-- 3 · Automatisation -->
       <div class="glass card reveal" id="modernAuto">
-        <div class="card-head"><h3>Automatisation — Python, Ansible, REST/JSON</h3><span class="badge">Intro</span></div>
+        <div class="card-head"><h2>Automatisation — Python, Ansible, REST/JSON</h2><span class="badge">Intro</span></div>
         <p style="margin-bottom:14px">Configurer 50 équipements à la main, c’est 50 occasions de se tromper. L’automatisation, c’est : écrire une fois, vérifier, puis appliquer partout pareil. Trois portes d’entrée, de la plus simple à la plus structurée.</p>
 
         <h4 style="margin-bottom:10px">(a) Python — bibliothèque standard uniquement</h4>
@@ -2929,7 +3001,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
 
       <!-- 4 · Cloud Azure -->
       <div class="glass card reveal" id="modernCloud">
-        <div class="card-head"><h3>Cloud — les bases du réseau Azure (VNet)</h3><span class="badge">Intro — parcours AZ-104</span></div>
+        <div class="card-head"><h2>Cloud — les bases du réseau Azure (VNet)</h2><span class="badge">Intro — parcours AZ-104</span></div>
         <p style="margin-bottom:14px">Dans le cloud, le réseau n’est pas un câble : c’est une configuration. Un <b>VNet</b> (Virtual Network) est un réseau virtuel isolé dans Azure, avec son propre espace d’adressage. Les concepts sont les mêmes que sur place — seuls les noms changent.</p>
         <h4 style="margin-bottom:10px">Sur place → Azure : la table de correspondance</h4>
         <div class="table-wrap" style="margin-bottom:16px"><table class="table">
@@ -2960,7 +3032,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
 
       <!-- 5 · Ports à connaître -->
       <div class="glass card reveal" id="modernPorts">
-        <div class="card-head"><h3>Ports à connaître par cœur</h3><span class="badge">À connaître pour l’éval</span></div>
+        <div class="card-head"><h2>Ports à connaître par cœur</h2><span class="badge">À connaître pour l’éval</span></div>
         <p style="margin-bottom:14px">Les ports que l’on croise en labo, en dépannage et à l’examen : le numéro, le protocole de transport et ce qui passe dessus. Astuce de révision : retenez d’abord les paires (67/68 DHCP, 161/162 SNMP, 20/21 FTP) puis les isolés.</p>
         <div class="table-wrap" style="margin-bottom:14px"><table class="table">
           <thead><tr><th>Port</th><th>Protocole</th><th>Service</th><th>À retenir</th></tr></thead>
@@ -3011,7 +3083,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       <p class="result-count" id="glossCount"></p>
 
       <div class="glass card reveal" id="flashCard" style="margin-bottom:18px">
-        <div class="card-head"><h3>Flashcards</h3><span class="muted small" id="fcCount">Carte 1/39</span></div>
+        <div class="card-head"><h2>Flashcards</h2><span class="muted small" id="fcCount">Carte 1/39</span></div>
         <p class="muted" style="margin-bottom:12px">Révisez les termes en mode carte : cliquez sur la carte pour voir la définition, puis dites si vous la connaissez. Les cartes « À revoir » reviennent à la fin du paquet.</p>
         <button class="fc-card" id="fcCard" aria-label="Carte flash — cliquer pour retourner">
           <span class="fc-inner">
@@ -3106,7 +3178,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
       <div class="archi-grid" id="archiGrid"></div>
       <div class="glass card reveal" id="poeCalc" style="margin-top:20px">
-        <div class="card-head"><h3>Calculateur de budget PoE</h3><span class="muted small">+ 20 % de marge automatique</span></div>
+        <div class="card-head"><h2>Calculateur de budget PoE</h2><span class="muted small">+ 20 % de marge automatique</span></div>
         <div class="gen-grid">
           <label class="field"><span>Points d’accès Wi-Fi</span><input type="number" id="poeAp" min="0" value="4"></label>
           <label class="field"><span>Classe PoE des AP</span><select id="poeApClass" class="select"></select></label>
@@ -3131,7 +3203,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
       </div>
       <div class="demo-banner reveal"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>Aucun mot de passe ici.</strong> Ce formulaire ne stocke que des données réseau (sous-réseaux, équipements, contacts). Les mots de passe ne s’écrivent nulle part dans Network Box.</span></div>
       <div class="glass card reveal">
-        <div class="card-head"><h3 id="siteFormTitle">Ajouter un site</h3></div>
+        <div class="card-head"><h2 id="siteFormTitle">Ajouter un site</h2></div>
         <div class="gen-grid">
           <label class="field"><span>Nom du site *</span><input id="siteName" placeholder="Ex : Bureau principal"></label>
           <label class="field"><span>LAN *</span><input id="siteLan" placeholder="Ex : 192.168.20.0/24"></label>
@@ -3146,7 +3218,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
         <p class="muted small">* obligatoires. Le LAN doit ressembler à 192.168.20.0/24.</p>
       </div>
       <div class="glass card reveal" id="siteExportCard" style="margin-top:20px">
-        <div class="card-head"><h3>Sauvegarder / restaurer mes sites</h3></div>
+        <div class="card-head"><h2>Sauvegarder / restaurer mes sites</h2></div>
         <p class="muted small">Exportez vos sites en JSON pour les sauvegarder ou les transférer sur un autre navigateur. L’import remplace les sites actuels. Aucun mot de passe n’est jamais exporté — il n’y en a pas dans Mes sites.</p>
         <div class="toolbar-actions">
           <button class="btn btn-ghost" id="siteExport">Exporter mes sites</button>
@@ -3199,7 +3271,7 @@ html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
     <div class="palette-head">
       <svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
       <input id="palInput" type="search" placeholder="Rechercher dans tout le site… (pages, commandes, glossaire, projets)" autocomplete="off" aria-label="Recherche globale" role="combobox" aria-expanded="false" aria-controls="palResults" aria-autocomplete="list">
-      <kbd>Échap</kbd>
+      <button type="button" class="icon-btn" id="palClose" aria-label="Fermer la recherche"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="palette-results" id="palResults" role="listbox" aria-label="Résultats"></div>
     <div class="palette-foot">
@@ -4319,6 +4391,8 @@ function syncDrawer(){
   if(mobile && !open){ sb.setAttribute('inert',''); sb.setAttribute('aria-hidden','true'); }
   else { sb.removeAttribute('inert'); sb.removeAttribute('aria-hidden'); }
   ['#main','.topbar'].forEach(sel=>{const el=$(sel); if(!el)return; if(mobile&&open)el.setAttribute('inert',''); else el.removeAttribute('inert');});
+  if(mobile&&open){sb.setAttribute('role','dialog');sb.setAttribute('aria-modal','true');sb.setAttribute('aria-label','Menu de navigation');}
+  else{sb.removeAttribute('role');sb.removeAttribute('aria-modal');sb.setAttribute('aria-label','Navigation principale');}
   $('#menuBtn').setAttribute('aria-expanded', String(open));
   $('#menuBtn').setAttribute('aria-label', open?'Fermer le menu':'Ouvrir le menu');
 }
@@ -4368,8 +4442,8 @@ function initNav() {
   });
   $('#scrim').addEventListener('click', () => closeMenu(true));
   const mc=$('#menuClose'); if(mc) mc.addEventListener('click',()=>closeMenu(true));
-  $$('#sidebar .nav-link').forEach(a => a.addEventListener('click', () => closeMenu(false)));
-  matchMedia('(max-width:1024px)').addEventListener('change', syncDrawer);
+  $$('#sidebar .nav-link').forEach(a => a.addEventListener('click', () => { const wasOpen=document.body.classList.contains('menu-open'); closeMenu(false); if(wasOpen) setTimeout(()=>{const h=$('.page.active h1'); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});} else $('#main').focus({preventScroll:true});},60); }));
+  matchMedia('(max-width:1024px)').addEventListener('change', e=>{ if(!e.matches){document.body.classList.remove('menu-open');} syncDrawer(); });
   syncDrawer();
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { if(typeof palOpen!=='undefined'&&palOpen) return; if($('#modal').classList.contains('open')) closeModal(); else closeMenu(true); }
@@ -4432,7 +4506,7 @@ function initHome() {
     ['glossary', 'i-book', 'Glossaire', `${GLOSSARY.length} termes réseau avec recherche instantanée.`, '#63bcd2', 'etude']
   ];
   $('#moduleGrid').innerHTML = mods.map(([id, ic, t, d, c, g], i) =>
-    `<a href="#${id}" class="module reveal" data-group="${g || ''}" style="--c:${c};transition-delay:${i * 50}ms"><span class="module-ico">${icon(ic)}</span><h3>${t}</h3><p>${d}</p><span class="go">Ouvrir ${icon('i-arrow')}</span></a>`).join('');
+    `<a href="#${id}" class="module reveal" data-group="${g || ''}" style="--c:${c};transition-delay:${i * 50}ms"><span class="module-ico">${icon(ic)}</span><h2>${t}</h2><p>${d}</p><span class="go">Ouvrir ${icon('i-arrow')}</span></a>`).join('');
   // La grille vient d'être construite (initNav tourne avant initHome) : ré-applique le filtre persisté.
   applyNavFilter(navFilter);
 }
@@ -4594,7 +4668,7 @@ function renderTopology(k) {
   });
   Object.values(N).forEach((n, i) => {
     const vc = n.vlan ? VLAN_COLORS[n.vlan] : null;
-    s += `<g class="t-node" data-id="${n.id}" transform="translate(${n.x} ${n.y})"><g class="pop" style="animation-delay:${i * 50}ms">
+    s += `<g class="t-node" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.label)}${n.ip?' '+esc(n.ip):''}" transform="translate(${n.x} ${n.y})"><g class="pop" style="animation-delay:${i * 50}ms">
       <rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14" ${vc ? `style="stroke:${vc}"` : ''}/>
       <use href="#${DEVICE[n.type].ico}" x="-18" y="-18" width="36" height="36" ${vc ? `style="color:${vc}"` : ''}/>
       <text y="44">${esc(n.label)}</text>${n.ip ? `<text class="sub" y="58">${esc(n.ip)}</text>` : ''}</g></g>`;
@@ -4614,6 +4688,9 @@ function renderTopology(k) {
     g.addEventListener('mouseenter', showTip);
     g.addEventListener('mousemove', e => { const r = stage.getBoundingClientRect(); tip.style.left = Math.min(e.clientX - r.left + 14, r.width - 200) + 'px'; tip.style.top = Math.max(0, Math.min(e.clientY - r.top + 14, r.height - 110)) + 'px'; });
     g.addEventListener('mouseleave', hideTip);
+    g.addEventListener('focus', showTip);
+    g.addEventListener('blur', hideTip);
+    g.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();showTip();} if(e.key==='Escape')hideTip(); });
     // Tactile : un tap affiche le tooltip près du nœud (pas de survol sur mobile).
     g.addEventListener('click', e => {
       e.stopPropagation();
@@ -4628,7 +4705,7 @@ function renderTopology(k) {
   stage._tipHide = hideTip;
   stage.addEventListener('click', stage._tipHide);
   const types = [...new Set(t.nodes.map(n => n[1]))];
-  $('#topoInfo').innerHTML = `<p class="eyebrow">${esc(t.name)}</p><h3>${esc(t.title)}</h3><p>${esc(t.d)}</p>
+  $('#topoInfo').innerHTML = `<p class="eyebrow">${esc(t.name)}</p><h2>${esc(t.title)}</h2><p>${esc(t.d)}</p>
     <h4>Fonctionnement</h4><p>${esc(t.how)}</p>
     <div class="pc-grid"><div><h4>Avantages</h4><ul>${t.pros.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="cons"><h4>Limites</h4><ul>${t.cons.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
     <h4>Équipements (${t.nodes.length}) · Liens (${t.links.length})</h4><div class="dev-chips">${types.map(ty => `<span class="dev-chip">${icon(DEVICE[ty].ico)}${t.nodes.filter(n => n[1] === ty).length} × ${DEVICE[ty].one}</span>`).join('')}</div>
@@ -4660,7 +4737,7 @@ function renderCommands() {
   const list = COMMANDS.filter(c => (cmdCat === 'all' || c.cat === cmdCat) && (!nq || norm(c.c + ' ' + c.desc + ' ' + c.syntax + ' ' + (c.tag || '') + ' ' + CMD_CATS[c.cat]).includes(nq)));
   $('#cmdCount').textContent = `${list.length} commande${list.length > 1 ? 's' : ''} affichée${list.length > 1 ? 's' : ''}`;
   $('#cmdGrid').innerHTML = list.length ? list.map(c => `<article class="cmd">
-    <div class="cmd-top"><div><div class="cmd-cat">${CMD_CATS[c.cat]}${c.tag ? ' · ' + c.tag : ''}</div><h3>${markText(c.c, q)}</h3></div><span class="mode">${esc(c.mode)}</span></div>
+    <div class="cmd-top"><div><div class="cmd-cat">${CMD_CATS[c.cat]}${c.tag ? ' · ' + c.tag : ''}</div><h2>${markText(c.c, q)}</h2></div><span class="mode">${esc(c.mode)}</span></div>
     <p>${markText(c.desc, q)}</p>
     <div class="lbl">Syntaxe</div>${codeBlock(c.syntax, 'syntaxe')}
     <div class="lbl">Exemple</div>${codeBlock(c.ex, 'exemple', { copy: stripPrompts(c.ex) || c.syntax })}
@@ -5111,7 +5188,7 @@ function initSupernet() {
    et par la page Le netadmin moderne (même mise en page, même format {t,s,d,code,ex,verify}). */
 function configArticle(c, i, prefix, device) {
   return `<article class="config glass reveal" id="${prefix}-${i}">
-    <div class="config-head"><span class="config-num">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(c.t)}</h3><small>${esc(c.s)}</small></div></div>
+    <div class="config-head"><span class="config-num">${String(i + 1).padStart(2, '0')}</span><div><h2>${esc(c.t)}</h2><small>${esc(c.s)}</small></div></div>
     <p>${esc(c.d)}</p>
     <div class="config-body"><div>${codeBlock(c.code, `${device} · ${c.t}`)}</div>
       <div class="explain">${c.ex.map(([k, v]) => `<div class="explain-item"><code>${esc(k)}</code><p>${esc(v)}</p></div>`).join('')}</div></div>
@@ -5160,7 +5237,7 @@ function projectCard(p) {
   const eq = Object.entries(p.equipment || {}).filter(([t, n]) => n && DEVICE[t]);
   return `<article class="proj reveal in">
     <div class="proj-visual">${miniTopology(p.equipment || {})}<div class="proj-tags"><span class="badge proj-cat">${esc(p.category)}</span><span class="badge lvl-${esc(p.level)}">${esc(levelFr(p.level))}</span></div></div>
-    <div class="proj-body"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
+    <div class="proj-body"><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p>
       <div class="proj-eq">${eq.map(([t, n]) => `<span>${icon(DEVICE[t].ico)}${n}</span>`).join('')}</div>
       <div class="proj-foot"><small>${p.demo ? '<span class="demo-tag">Exemple</span>' : '<span class="demo-tag demo-mine">Mon projet</span>'} ${esc(p.date || '')}</small>
       <button class="btn btn-small btn-sunset" data-open="${esc(p.id)}">Détails ${icon('i-arrow')}</button></div></div></article>`;
@@ -5386,7 +5463,7 @@ function renderTroubleshoot() {
   $$('#tsChips .chip').forEach(b => b.addEventListener('click', () => { tsSel = b.dataset.t; renderTroubleshoot(); }));
   const list = TROUBLESHOOT.filter(t => tsSel === 'all' || t.id === tsSel);
   $('#tsList').innerHTML = list.map(t => `<article class="config glass reveal in">
-    <div class="config-head"><span class="config-num">🛟</span><div><h3>${esc(t.title)}</h3><small>Symptôme : ${esc(t.symptom)}</small></div></div>
+    <div class="config-head"><span class="config-num">🛟</span><div><h2>${esc(t.title)}</h2><small>Symptôme : ${esc(t.symptom)}</small></div></div>
     <h4>Vérifications, dans l'ordre</h4>
     <div class="explain">${t.steps.map(([c, w], i) => `<div class="explain-item"><code>${i + 1}. ${esc(c)}</code><p>${esc(w)}</p></div>`).join('')}</div>
     <p><b>Cause probable :</b> ${esc(t.cause)}</p>
@@ -5420,7 +5497,7 @@ function currentRank(pts) { return [...RANKS].reverse().find(r => pts >= r.min);
 function renderLabProgress() {
   const pts = labPoints(), rank = currentRank(pts), next = RANKS[RANKS.indexOf(rank) + 1];
   const max = LAB.reduce((s, x) => s + LEVEL_PTS[x.level], 0);
-  $('#labProgress').innerHTML = `<div class="rank"><div class="rank-badge">${rank.emoji}</div><div><small>Rang actuel</small><h3>${levelFr(rank.name)}</h3><p>${pts} XP${next ? ` · ${next.min - pts} XP avant ${levelFr(next.name)}` : ' · rang maximal atteint'}</p></div></div>
+  $('#labProgress').innerHTML = `<div class="rank"><div class="rank-badge">${rank.emoji}</div><div><small>Rang actuel</small><h2>${levelFr(rank.name)}</h2><p>${pts} XP${next ? ` · ${next.min - pts} XP avant ${levelFr(next.name)}` : ' · rang maximal atteint'}</p></div></div>
     <div class="lvl-bars">${LEVELS.map(l => { const all = LAB.filter(x => x.level === l), d = all.filter(x => labDone[x.id]).length; return `<div class="lvl-bar"><small><span class="lvl-${l}">${levelFr(l)}</span><span>${d}/${all.length}</span></small><div class="bar"><i style="width:${d / all.length * 100}%"></i></div></div>`; }).join('')}</div>
     <button class="btn btn-small btn-ghost" id="labReset">${icon('i-refresh')}Réinitialiser</button>`;
   $('#labReset').addEventListener('click', e => {
@@ -6278,7 +6355,7 @@ function renderProtoDetail() {
   protoVB = PROTO_VB_FULL.slice();
   const diagram = protoView === 'seq' ? protoSeqHtml(p) : `<svg id="protoSvg" viewBox="${protoVB.map(v => Math.round(v)).join(' ')}" role="img" aria-label="Échange ${esc(p.name)} — étape ${protoStep + 1}">${protoSvgHtml(st)}</svg>`;
   $('#protoDetail').innerHTML = `
-    <div class="card-head wrap"><h3>${esc(p.name)}</h3><span class="proto-osi">Couche ${p.layer} · ${esc(p.layerName)}</span></div>
+    <div class="card-head wrap"><h2>${esc(p.name)}</h2><span class="proto-osi">Couche ${p.layer} · ${esc(p.layerName)}</span></div>
     <p class="muted" style="margin-bottom:14px">${esc(p.desc)}</p>
     <div class="proto-osi-bar">${[1, 2, 3, 4, 5, 6, 7].map(n => `<span class="${n === p.layer ? 'on' : ''}">${n}</span>`).join('')}<span class="muted small" style="border:none;padding:4px 2px">Couche OSI ${p.layer} — ${esc(p.layerName)}</span></div>
     <div class="proto-view-tabs"><button class="chip ${protoView === 'net' ? 'active' : ''}" data-view="net">Réseau</button><button class="chip ${protoView === 'seq' ? 'active' : ''}" data-view="seq" title="Vue séquence (optionnelle)">Séquence</button><span class="spacer"></span>${protoView === 'net' && protoZoomMode !== 'full' ? `<button class="chip" data-act="zoomout">Vue d'ensemble</button>` : ''}</div>
@@ -6405,7 +6482,7 @@ function renderLab() {
       : `<input class="ex-input" placeholder="Votre réponse…" aria-label="Réponse" autocomplete="off" spellcheck="false">`;
     return `<article class="ex ${labDone[x.id] ? 'done' : ''}" data-id="${x.id}">
       <div class="ex-top"><span class="badge lvl-${x.level}">${levelFr(x.level)}</span><span class="ex-cat">${esc(x.cat)}</span><span class="ex-pts">+${LEVEL_PTS[x.level]} XP</span></div>
-      <h3>${esc(x.title)}</h3><p class="scenario">${esc(g.q)}</p>${body}
+      <h2>${esc(x.title)}</h2><p class="scenario">${esc(g.q)}</p>${body}
       <div class="ex-actions"><button class="btn btn-small btn-sunset" data-act="check">${icon('i-check')}Vérifier</button>
       <button class="btn btn-small btn-ghost" data-act="hint">${icon('i-bulb')}Indice</button>
       ${x.type === 'gen' ? `<button class="btn btn-small btn-ghost" data-act="new">${icon('i-refresh')}Nouvel exercice</button>` : ''}</div>
@@ -6467,7 +6544,7 @@ function renderGlossary() {
     .sort((a, b) => a.t.localeCompare(b.t));
   $('#glossCount').textContent = `${list.length} terme${list.length > 1 ? 's' : ''}`;
   $('#glossGrid').innerHTML = list.length ? list.map(g => `<article class="term" id="term-${g.t.replace(/\W/g, '')}">
-    <div class="term-top"><h3>${markText(g.t, q)}</h3><span class="cat">${esc(g.c)}</span></div>
+    <div class="term-top"><h2>${markText(g.t, q)}</h2><span class="cat">${esc(g.c)}</span></div>
     <div class="full">${markText(g.f, q)}</div><p>${markText(g.d, q)}</p><div class="ex-line"><b>Exemple :</b> ${markText(g.e, q)}</div>
     ${g.r ? `<div class="related">Voir aussi : ${g.r.map(r => `<button data-term="${esc(r)}">${esc(r)}</button>`).join('')}</div>` : ''}</article>`).join('')
     : `<div class="empty" style="grid-column:1/-1"><span class="big">🌊</span>Aucun terme pour « ${esc(q)} ».</div>`;
@@ -6539,7 +6616,7 @@ function renderRunbooks() {
   $$('#rbChips .chip').forEach(b => b.addEventListener('click', () => { rbSel = b.dataset.r; renderRunbooks(); }));
   const list = RUNBOOKS.filter(r => rbSel === 'all' || r.id === rbSel);
   $('#rbList').innerHTML = list.map(r => `<article class="config glass reveal in">
-    <div class="config-head"><span class="config-num">🛟</span><div><h3>${esc(r.title)}</h3><small>Symptôme : ${esc(r.symptom)}</small></div></div>
+    <div class="config-head"><span class="config-num">🛟</span><div><h2>${esc(r.title)}</h2><small>Symptôme : ${esc(r.symptom)}</small></div></div>
     <h4>Les 5 vérifications, dans l’ordre</h4>
     <div class="explain">${r.steps.map(([c, w], i) => `<div class="explain-item"><code>${i + 1}. ${esc(c)}</code><p>${esc(w)}</p></div>`).join('')}</div>
     <p class="rb-esc"><b>Quand escalader :</b> ${esc(r.escalate)}</p>${l3XrefHtml(r.id)}</article>`).join('');
@@ -6869,6 +6946,7 @@ function palGo(r) {
 function openPalette() {
   palLastFocus = document.activeElement;
   palOpen = true;
+  ['#main','#sidebar','.topbar'].forEach(sel=>{const el=$(sel); if(el)el.setAttribute('inert','');});
   $('#searchPalette').classList.add('open');
   $('#searchPalette').setAttribute('aria-hidden', 'false');
   $('#palInput').value = '';
@@ -6878,6 +6956,8 @@ function openPalette() {
 function closePalette() {
   if (!palOpen) return;
   palOpen = false;
+  ['#main','#sidebar','.topbar'].forEach(sel=>{const el=$(sel); if(el)el.removeAttribute('inert');});
+  if(typeof syncDrawer==='function') syncDrawer();
   $('#searchPalette').classList.remove('open');
   $('#searchPalette').setAttribute('aria-hidden', 'true');
   const back=(palLastFocus && palLastFocus!==document.body)?palLastFocus:($('#searchBtnSide')||$('#searchBtnTop')); if(back&&back.focus) back.focus();
@@ -6886,6 +6966,7 @@ function initSearch() {
   $('#searchBtnTop').addEventListener('click', openPalette);
   $('#searchBtnSide').addEventListener('click', openPalette);
   $('#searchPalette').addEventListener('click', e => { if (e.target.closest('[data-pal-close]')) closePalette(); });
+  const pc=$('#palClose'); if(pc) pc.addEventListener('click', closePalette);
   $('#palInput').addEventListener('input', palRender);
   $('#palInput').addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (palRes.length) { palSel = (palSel + 1) % palRes.length; palMark(); } }
@@ -6897,12 +6978,9 @@ function initSearch() {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palOpen ? closePalette() : openPalette(); }
     else if (e.key === 'Escape' && palOpen) closePalette();
     else if (e.key === 'Tab' && palOpen) {
-      const items = $$('#searchPalette input, #searchPalette button').filter(el => el.offsetParent !== null);
-      if (!items.length) return;
-      const first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      else if (!$('#searchPalette').contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      e.preventDefault();
+      const inp=$('#palInput'), cls=$('#palClose');
+      (document.activeElement===inp?cls:inp).focus();
     }
   });
 }
@@ -9320,7 +9398,7 @@ function l3Card(c) {
   const vals = [...l3Placeholders(c.code).map(p => `<code>${esc(p)}</code>`), ...(c.vals || []).map(esc)];
   return `<article class="config glass l3-card" id="l3-${esc(c.id)}">
     <div class="config-head"><span class="config-num">${String(L3_CARDS.indexOf(c) + 1).padStart(2, '0')}</span>
-      <div><h3>${esc(c.title)}</h3><small>${esc(L3_DOMAINS[c.dom])} · ${esc(c.vendor)}</small></div>
+      <div><h2>${esc(c.title)}</h2><small>${esc(L3_DOMAINS[c.dom])} · ${esc(c.vendor)}</small></div>
       ${l3NeedsValidation(c) ? '<span class="badge l3-val" title="Valeurs proposées : à adapter et valider avant usage">Valeurs à valider</span>' : ''}</div>
     ${c.checklist ? `<div class="l3-check">${c.checklist.map((t, i) => { const k = c.id + ':' + i; return `<label class="check-row ${l3Checks[k] ? 'done' : ''}"><input type="checkbox" data-l3c="${esc(k)}" ${l3Checks[k] ? 'checked' : ''}><span>${esc(t)}</span></label>`; }).join('')}
       <button class="btn btn-ghost btn-small l3-reset" data-l3reset="${esc(c.id)}">${icon('i-refresh')}Tout décocher</button></div>` : ''}
@@ -9511,13 +9589,13 @@ function diagRender() {
   if (diagNode in tree.leaves) {
     const leaf = tree.leaves[diagNode];
     const l3 = leaf.l3 ? L3_CARDS.find(c => c.id === leaf.l3) : null;
-    body.innerHTML = crumb + `<h3 class="diag-q">${esc(leaf.title)}</h3>` + codeBlock(leaf.cmds, 'À lancer') +
+    body.innerHTML = crumb + `<h2 class="diag-q">${esc(leaf.title)}</h2>` + codeBlock(leaf.cmds, 'À lancer') +
       `<p style="margin-top:14px"><b>Comment lire le résultat :</b> ${esc(leaf.read)}</p>` +
       (l3 ? `<p class="l3-xref"><b>Niveau L3 →</b> <a class="link" href="#l3" data-l3open="${esc(l3.id)}">${esc(l3.title)}</a></p>` : '') +
       (leaf.page ? `<p><a class="link" href="#${leaf.page}">Voir la page ${esc(leaf.pageTitle || leaf.page)} →</a></p>` : '') + nav;
   } else {
     const node = tree.nodes[diagNode];
-    body.innerHTML = crumb + `<h3 class="diag-q">${esc(node.q)}</h3><div class="diag-opts">` +
+    body.innerHTML = crumb + `<h2 class="diag-q">${esc(node.q)}</h2><div class="diag-opts">` +
       node.opts.map(o => `<button class="diag-opt" data-diag-opt="${esc(o.to)}">${icon('i-arrow')}<span>${esc(o.t)}</span></button>`).join('') + `</div>` + nav;
   }
 }
@@ -9587,7 +9665,7 @@ function renderRoutines() {
   $('#routSummary').textContent = `${done} / ${total} vérifications cochées`;
   $('#routGrid').innerHTML = ROUTINES.map(l => {
     const d = l.items.filter((it, i) => routChecks[l.id + ':' + i]).length;
-    return `<div class="glass card"><div class="card-head"><h3>${esc(l.title)}</h3><span class="muted small">${d} / ${l.items.length}</span></div><p class="muted small" style="margin-bottom:12px">${esc(l.cadence)}</p>` +
+    return `<div class="glass card"><div class="card-head"><h2>${esc(l.title)}</h2><span class="muted small">${d} / ${l.items.length}</span></div><p class="muted small" style="margin-bottom:12px">${esc(l.cadence)}</p>` +
       l.items.map((it, i) => { const k = l.id + ':' + i; return `<label class="check-row rout-item ${routChecks[k] ? 'done' : ''}" id="rout-${k}"><input type="checkbox" data-rout="${k}" ${routChecks[k] ? 'checked' : ''}><span><b>${esc(it.t)}</b><small>${esc(it.c)}</small><small class="ok">OK = ${esc(it.ok)}</small></span></label>`; }).join('') + `</div>`;
   }).join('');
 }
@@ -9699,7 +9777,7 @@ function poeCalc(items) {
   return { total, withMargin, rec };
 }
 function renderArchi() {
-  $('#archiGrid').innerHTML = ARCHI_DESIGNS.map(d => `<div class="glass card" id="archi-${d.id}"><div class="card-head"><h3>${esc(d.title)}</h3></div><p class="muted">${esc(d.desc)}</p><div class="proj-visual" style="height:190px;border-radius:12px;margin:12px 0">${miniTopology(d.eq, 190)}</div><ul class="archi-rules">${d.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>`).join('');
+  $('#archiGrid').innerHTML = ARCHI_DESIGNS.map(d => `<div class="glass card" id="archi-${d.id}"><div class="card-head"><h2>${esc(d.title)}</h2></div><p class="muted">${esc(d.desc)}</p><div class="proj-visual" style="height:190px;border-radius:12px;margin:12px 0">${miniTopology(d.eq, 190)}</div><ul class="archi-rules">${d.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>`).join('');
 }
 function initArchi() {
   renderArchi();
@@ -9734,7 +9812,7 @@ function endSiteEdit() {
 function renderSites() {
   const grid = $('#siteGrid');
   if (!mySites.length) { grid.innerHTML = `<div class="empty"><span class="big">○</span>Aucun site pour l’instant. Ajoutez votre premier site ci-dessus.</div>`; return; }
-  grid.innerHTML = mySites.map(s => `<div class="glass card site-card ${s.id === activeSiteId ? 'active' : ''}"><div class="card-head"><h3>${esc(s.name)}</h3>${s.id === activeSiteId ? '<span class="badge">Site actif</span>' : ''}</div><dl class="site-meta"><dt>LAN</dt><dd>${esc(s.lan)}</dd><dt>Passerelle</dt><dd>${esc(s.gw || '—')}</dd><dt>DNS</dt><dd>${esc(s.dns || '—')}</dd><dt>FAI</dt><dd>${esc(s.isp || '—')}</dd><dt>Firewall</dt><dd>${esc(s.fw || '—')}</dd><dt>Switch</dt><dd>${esc(s.sw || '—')}</dd><dt>Contact</dt><dd>${esc(s.contact || '—')}</dd></dl><div class="toolbar-actions"><button class="btn btn-ghost btn-small" data-site-active="${esc(s.id)}">Définir comme actif</button><button class="btn btn-ghost btn-small" data-site-edit="${esc(s.id)}">Modifier</button><button class="btn btn-ghost btn-small" data-site-del="${esc(s.id)}">Supprimer</button></div></div>`).join('');
+  grid.innerHTML = mySites.map(s => `<div class="glass card site-card ${s.id === activeSiteId ? 'active' : ''}"><div class="card-head"><h2>${esc(s.name)}</h2>${s.id === activeSiteId ? '<span class="badge">Site actif</span>' : ''}</div><dl class="site-meta"><dt>LAN</dt><dd>${esc(s.lan)}</dd><dt>Passerelle</dt><dd>${esc(s.gw || '—')}</dd><dt>DNS</dt><dd>${esc(s.dns || '—')}</dd><dt>FAI</dt><dd>${esc(s.isp || '—')}</dd><dt>Firewall</dt><dd>${esc(s.fw || '—')}</dd><dt>Switch</dt><dd>${esc(s.sw || '—')}</dd><dt>Contact</dt><dd>${esc(s.contact || '—')}</dd></dl><div class="toolbar-actions"><button class="btn btn-ghost btn-small" data-site-active="${esc(s.id)}">Définir comme actif</button><button class="btn btn-ghost btn-small" data-site-edit="${esc(s.id)}">Modifier</button><button class="btn btn-ghost btn-small" data-site-del="${esc(s.id)}">Supprimer</button></div></div>`).join('');
 }
 function initSites() {
   renderSites();
@@ -10795,7 +10873,7 @@ let nbFrozen = document.documentElement.dataset.motion === 'frozen', nbMotionUse
 function motionOff(){ return nbFrozen; }
 function syncMotionBtn(){
   document.documentElement.dataset.motion = nbFrozen ? 'frozen' : 'live';
-  $$('.motion-toggle').forEach(b => b.setAttribute('aria-pressed', nbFrozen ? 'false' : 'true'));
+  $$('.motion-toggle').forEach(b => { b.setAttribute('aria-pressed', nbFrozen ? 'false' : 'true'); const st=b.querySelector('.motion-state'); if(st) st.textContent=nbFrozen?'coupées':'activées'; });
 }
 function setMotion(frozen, user){
   nbFrozen = !!frozen;
@@ -10805,6 +10883,8 @@ function setMotion(frozen, user){
   if (nbFrozen) { if (typeof protoStop === 'function') protoStop(); if (typeof pktStop === 'function') pktStop(); }
 }
 function initPasse21(){
+  $$('button:not([type])').forEach(b=>b.type='button');
+  const nav=$('.nav'); if(nav){const upd=()=>nav.classList.toggle('can-scroll',nav.scrollTop+nav.clientHeight<nav.scrollHeight-4);nav.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);document.addEventListener('pagechange',()=>setTimeout(upd,60));}
   // Hiérarchie titres : pas de saut H1 -> H3 (H2 sr-only si besoin)
   $$('.page').forEach(pg=>{const hs=[...pg.querySelectorAll('h1,h2,h3')]; if(hs.length>1&&hs[0].tagName==='H1'&&hs[1].tagName==='H3'){const h=document.createElement('h2');h.className='sr-only';h.textContent=pg.dataset.title||'Contenu';hs[0].after(h);}});
   // Numérotation éditoriale 00, 01, 02… dans l'ordre de la sidebar
@@ -10923,7 +11003,7 @@ function palette(){
   if(palCache&&palTheme===theme)return palCache;
   var cs=getComputedStyle(document.documentElement);
   var dot=hexRgb(cs.getPropertyValue("--globe-dot"));
-  var acc=hexRgb(cs.getPropertyValue("--cyan")); /* accent pétrole/cyan des flux */
+  var acc=hexRgb(cs.getPropertyValue("--globe-arc")); /* accent pétrole/cyan des flux */
   var ink=hexRgb(cs.getPropertyValue("--text")); /* pulses : encre du texte, distincte des arcs */
   var panel=hexRgb(cs.getPropertyValue("--bg"));
   var land=[],arc=[];
