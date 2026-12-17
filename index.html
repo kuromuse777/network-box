@@ -1935,6 +1935,87 @@ h1{overflow-wrap:anywhere;hyphens:auto}
 .t-node:focus .nbg{stroke:var(--cyan);stroke-width:3}
 .config-nav a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media (max-width:820px){.config-nav a{flex:1 1 44%}}
+
+/* =========================================================
+   PASSE 4 2026-12-18 — cible 7,0 (Neon 6 / Antigravity 6,6 / AI Studio 6,8)
+   ========================================================= */
+/* sommaire config repliable mobile, desktop étroit conservé */
+.config-toggle{display:none}
+.config-links{display:flex;flex-direction:column;gap:2px}
+@media (max-width:820px){
+  .config-nav{position:sticky;top:64px;z-index:20;padding:6px}
+  .config-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    min-height:48px;padding:10px 14px;border:1px solid var(--line-soft);border-radius:6px;
+    background:var(--panel2);color:var(--text);font-family:var(--read);font-size:.95rem;font-weight:700;cursor:pointer;text-align:left}
+  .config-links{display:none;flex-direction:column;gap:2px;padding-top:6px}
+  .config-nav.open .config-links{display:flex}
+  .config-links a{flex:none;width:100%;min-height:44px;display:flex;align-items:center;gap:10px}
+}
+/* sidebar : scrollbar permanente, pied 2 lignes, cibles 44 mobile */
+.nav{scrollbar-width:auto}
+.nav::-webkit-scrollbar{width:8px}
+.nav::-webkit-scrollbar-track{background:var(--panel)}
+.nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.sidebar-tools{grid-template-columns:1fr 1fr;gap:6px}
+.sidebar-tools .desktop-only{grid-column:1/-1}
+.tool-btn{min-height:44px;padding:6px 10px;font-size:.85rem;gap:8px}
+.tool-btn .motion-state{display:none}
+@media (max-width:1024px){
+  .nav-link{min-height:44px;padding:8px 10px}
+  .sidebar-tools #themeBtnSide{display:none}
+  .sidebar-tools{grid-template-columns:1fr}
+}
+/* accueil : un seul CTA cyan, uplink relié, globe adouci */
+:root{--globe-arc:#5f7d84}
+html[data-theme="light"]{--globe-arc:#7d949c}
+.link-line.dash{background:linear-gradient(to right,var(--line2) 0 18%,transparent 18% 24%,var(--line2) 24% 42%,transparent 42% 48%,var(--line2) 48% 66%,transparent 66% 72%,var(--line2) 72% 100%);height:3px}
+.legend-line.dash{background:repeating-linear-gradient(90deg,var(--line2) 0 8px,transparent 8px 11px)}
+/* protocoles clair/sombre : séquence, vitesse, paquets */
+.proto-bar .chip{color:var(--term-text);border-color:#756b5e;background:transparent;min-height:40px}
+.proto-bar .chip.active{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink)}
+html[data-theme="light"] .proto-bar .chip{color:#f0e9dd;border-color:#756b5e}
+html[data-theme="light"] .proto-bar .chip.active{background:#63bcd2;border-color:#63bcd2;color:#05222b}
+.proto-seq{background:var(--panel);border-radius:6px}
+.seq-life{stroke:var(--line)}
+.seq-actor{fill:var(--text);font-weight:700}
+.seq-actor-sub{fill:var(--muted)}
+.seq-arrow{opacity:1;cursor:pointer}
+.seq-arrow line,.seq-arrow path{stroke:#0e7490;stroke-width:2}
+.seq-arrow text{fill:var(--text);font-size:13px;font-weight:600}
+.seq-arrow.done line,.seq-arrow.done path{stroke:#0a5c33}
+.seq-arrow.future{opacity:1}
+.seq-arrow.future line,.seq-arrow.future path{stroke:#475569}
+.seq-arrow.future text{fill:var(--muted)}
+.seq-arrow.cur line,.seq-arrow.cur path{stroke:#92400e;stroke-width:3}
+.seq-arrow.cur text{fill:var(--text);font-weight:800}
+html:not([data-theme="light"]) .seq-arrow line,html:not([data-theme="light"]) .seq-arrow path{stroke:#7dd3e8}
+html:not([data-theme="light"]) .seq-arrow.done line,html:not([data-theme="light"]) .seq-arrow.done path{stroke:#6ee7a8}
+html:not([data-theme="light"]) .seq-arrow.future line,html:not([data-theme="light"]) .seq-arrow.future path{stroke:#cbd5e1}
+html:not([data-theme="light"]) .seq-arrow.cur line,html:not([data-theme="light"]) .seq-arrow.cur path{stroke:#fbbf24}
+.seq-arrow:focus{outline:none}
+.seq-arrow:focus text{text-decoration:underline}
+.proto-pkt-box b{font-weight:800}
+.proto-pkt-box span{color:var(--text)}
+#protoSteps li,#protoTable tr[data-step]{cursor:pointer}
+#protoSteps li:focus-visible,#protoTable tr[data-step]:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+/* titres convertis */
+.nb-h4{font-size:1rem;margin:0 0 8px}
+.proto-step-panel h3{font-size:1.05rem;margin:4px 0 8px}
+/* zoom texte 200 mobile + topbar 320 */
+.search{min-width:0;max-width:100%}
+.search input{min-width:0;width:100%}
+h2{overflow-wrap:anywhere}
+@media (max-width:480px){
+  .topbar .icon-btn{width:40px;height:44px;flex:none}
+  .topbar-brand{letter-spacing:.04em;font-size:.8rem}
+  .section-head h2{font-size:clamp(1.25rem,8vw,1.8rem)}
+}
+@media (max-height:640px) and (min-width:1025px){
+  .sidebar{overflow-y:auto}
+  .nav-link{min-height:32px;padding:3px 10px}
+  .brand{min-height:36px}
+}
+.topbar-brand em{margin-left:2px}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2104,7 +2185,7 @@ h1{overflow-wrap:anywhere;hyphens:auto}
         </button>
       </div>
       <div class="glass card reveal" style="margin-top:20px">
-        <div class="card-head"><h2>Parcours conseillé</h2><a class="btn btn-sunset btn-small" href="#topology">Commencer l’étape 1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="card-head"><h2>Parcours conseillé</h2><a class="btn btn-small" href="#topology">Commencer l’étape 1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         <p class="muted" style="margin-bottom:12px">Cinq étapes, dans l'ordre, pour passer de zéro à un premier lab complet.</p>
         <div class="btn-row">
           <a class="btn btn-ghost" href="#topology"><span>1 · Topologies</span></a>
@@ -2197,7 +2278,7 @@ h1{overflow-wrap:anywhere;hyphens:auto}
       <div class="tabs reveal" id="topoTabs" role="tablist" aria-label="Types de topologie"></div>
       <div class="topo-layout">
         <div class="glass topo-stage reveal">
-          <svg aria-hidden="true" focusable="false" id="topoSvg" viewBox="0 0 800 420" role="img" aria-label="Schéma de topologie"></svg>
+          <svg id="topoSvg" viewBox="0 0 800 420" role="group" aria-label="Schéma de topologie"></svg>
           <div class="topo-legend" id="topoLegend"></div>
           <div class="tooltip" id="topoTip"></div>
         </div>
@@ -2224,14 +2305,14 @@ h1{overflow-wrap:anywhere;hyphens:auto}
         <div class="card-head"><h2>Le voyage d'un paquet</h2><span class="muted small">PC → Switch → Routeur → Internet</span></div>
         <p class="muted" style="margin-bottom:14px">Suivez un paquet qui quitte le PC pour rejoindre Internet (8.8.8.8). À chaque étape, le paquet est transformé : regardez ce qui change.</p>
         <div class="pkt-wrap">
-          <svg aria-hidden="true" focusable="false" id="pktSvg" viewBox="0 0 800 240" role="img" aria-label="Voyage d'un paquet du PC vers Internet">
+          <svg id="pktSvg" viewBox="0 0 800 240" role="group" aria-label="Voyage d'un paquet du PC vers Internet">
             <line class="t-link" x1="90" y1="100" x2="300" y2="100"/>
             <line class="t-link" x1="300" y1="100" x2="510" y2="100"/>
             <line class="t-link" x1="510" y1="100" x2="710" y2="100"/>
-            <g class="t-node" data-step="0" transform="translate(90 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-pc" x="-18" y="-18" width="36" height="36"/><text y="44">PC1</text><text class="sub" y="58">192.168.1.10</text></g>
-            <g class="t-node" data-step="1" transform="translate(300 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-switch" x="-18" y="-18" width="36" height="36"/><text y="44">SW1</text><text class="sub" y="58">VLAN 10</text></g>
-            <g class="t-node" data-step="2" transform="translate(510 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-router" x="-18" y="-18" width="36" height="36"/><text y="44">R1</text><text class="sub" y="58">192.168.1.1</text></g>
-            <g class="t-node" data-step="3" transform="translate(710 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-cloud" x="-18" y="-18" width="36" height="36"/><text y="44">Internet</text><text class="sub" y="58">8.8.8.8</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Étape du voyage du paquet" data-step="0" transform="translate(90 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-pc" x="-18" y="-18" width="36" height="36"/><text y="44">PC1</text><text class="sub" y="58">192.168.1.10</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Étape du voyage du paquet" data-step="1" transform="translate(300 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-switch" x="-18" y="-18" width="36" height="36"/><text y="44">SW1</text><text class="sub" y="58">VLAN 10</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Étape du voyage du paquet" data-step="2" transform="translate(510 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-router" x="-18" y="-18" width="36" height="36"/><text y="44">R1</text><text class="sub" y="58">192.168.1.1</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Étape du voyage du paquet" data-step="3" transform="translate(710 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-cloud" x="-18" y="-18" width="36" height="36"/><text y="44">Internet</text><text class="sub" y="58">8.8.8.8</text></g>
             <circle id="pktDot" class="pkt-dot" r="10" cx="90" cy="100"/>
           </svg>
         </div>
@@ -3255,7 +3336,7 @@ h1{overflow-wrap:anywhere;hyphens:auto}
 </main>
 
 <!-- ===================== MODALE + TOASTS ===================== -->
-<div class="modal" id="modal" aria-hidden="true">
+<div class="modal" id="modal" aria-hidden="true" inert>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-panel glass-strong" role="dialog" aria-modal="true" aria-label="Fenêtre de détail">
     <button class="icon-btn modal-close" data-close aria-label="Fermer"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
@@ -3265,7 +3346,7 @@ h1{overflow-wrap:anywhere;hyphens:auto}
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <!-- ===================== RECHERCHE GLOBALE (Ctrl+K) ===================== -->
-<div class="palette" id="searchPalette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Recherche globale">
+<div class="palette" id="searchPalette" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Recherche globale">
   <div class="palette-backdrop" data-pal-close></div>
   <div class="palette-panel glass-strong">
     <div class="palette-head">
@@ -5199,12 +5280,27 @@ function configArticle(c, i, prefix, device) {
 }
 
 function renderConfigs(list, navSel, listSel, prefix, device) {
-  $(navSel).innerHTML = list.map((c, i) => `<a href="#${prefix}-${i}" data-scroll="${prefix}-${i}"><b>${i + 1}</b>${esc(c.t)}</a>`).join('');
+  const nav = $(navSel);
+  const label = i => `${String(i + 1).padStart(2, '0')}/${list.length} · ${list[i].t}`;
+  nav.innerHTML = `<button type="button" class="config-toggle" aria-expanded="false" aria-controls="${prefix}Links"><span class="config-toggle-label">${esc(label(0))}</span><span aria-hidden="true">▾</span></button><div class="config-links" id="${prefix}Links">${list.map((c, i) => `<a href="#${prefix}-${i}" data-scroll="${prefix}-${i}"><b>${i + 1}</b>${esc(c.t)}</a>`).join('')}</div>`;
   $(listSel).innerHTML = list.map((c, i) => configArticle(c, i, prefix, device)).join('');
-  // Surlignage du sujet visible
+  const toggle = nav.querySelector('.config-toggle');
+  const lbl = nav.querySelector('.config-toggle-label');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) $$(navSel + ' a').forEach(a => a.classList.toggle('active', a.dataset.scroll === e.target.id));
+      if (e.isIntersecting) {
+        $$(navSel + ' a').forEach(a => a.classList.toggle('active', a.dataset.scroll === e.target.id));
+        const idx = +e.target.id.split('-').pop();
+        if (list[idx]) lbl.textContent = label(idx);
+      }
     }), { rootMargin: '-40% 0px -55% 0px' });
     $$(listSel + ' .config').forEach(c => io.observe(c));
   }
@@ -5359,14 +5455,14 @@ function openModal(html) {
   const panel=$('#modal .modal-panel');
   if (_mh) { _mh.id = 'modalTitle'; panel.setAttribute('aria-labelledby','modalTitle'); panel.removeAttribute('aria-label'); }
   else { panel.removeAttribute('aria-labelledby'); panel.setAttribute('aria-label','Fenêtre de détail'); }
-  const m = $('#modal'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+  const m = $('#modal'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); m.removeAttribute('inert');
   ['#main','.topbar','#sidebar'].forEach(sel=>{const el=$(sel); el&&el.setAttribute('inert','');});
   document.body.style.overflow = 'hidden';
   setTimeout(() => { const f = $('#modalBody input, #modalBody button, .modal-close'); f && f.focus(); }, 50);
 }
 function closeModal() {
   const m = $('#modal'); if (!m.classList.contains('open')) return;
-  m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+  m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); m.setAttribute('inert',''); document.body.style.overflow = '';
   ['#main','.topbar'].forEach(sel=>{const el=$(sel); el&&el.removeAttribute('inert');});
   if(typeof syncDrawer==='function') syncDrawer();
   lastFocus && lastFocus.focus && lastFocus.focus();
@@ -6144,6 +6240,11 @@ let protoTimerId = null, protoT = 0, protoPlaying = false, protoSpeed = 1, proto
 let protoView = 'net', protoZoomMode = 'auto', protoVB = [0, 0, 800, 500];
 const PROTO_STEP_MS = 5000, PROTO_MOVE_MS = 3000;
 const PROTO_VB_FULL = [0, 0, 800, 500];
+const PROTO_COLORS_STAGE = { hs: '#34d399', 'data-c': '#facc15', 'data-s': '#c084fc', fin: '#cbd5e1' };
+const PROTO_COLORS_LIGHT = { hs: '#0a5c33', 'data-c': '#6b4700', 'data-s': '#5b21b6', fin: '#1e293b' };
+const PROTO_COLORS_DARK = { hs: '#6ee7a8', 'data-c': '#fde047', 'data-s': '#d8b4fe', fin: '#e2e8f0' };
+function protoStageColor(k){ return PROTO_COLORS_STAGE[k] || PROTO_COLORS_STAGE.hs; }
+function protoTextColor(k){ const light=document.documentElement.dataset.theme==='light'; return (light?PROTO_COLORS_LIGHT:PROTO_COLORS_DARK)[k] || (light?PROTO_COLORS_LIGHT.hs:PROTO_COLORS_DARK.hs); }
 function protoCur() { return PROTOCOLS.find(p => p.id === protoId); }
 function protoMap(p) { return PROTO_MAPS[p.id]; }
 function protoMapNode(p, label) { return protoMap(p).nodes.find(n => n.l === label) || null; }
@@ -6211,7 +6312,7 @@ function protoSvgHtml(step) {
   const p = protoCur();
   const m = protoMap(p);
   const pts = protoStepPts(p, step);
-  const color = PROTO_COLORS[step.color || 'hs'];
+  const color = protoStageColor(step.color || 'hs');
   const involved = new Set(protoStepLabels(step));
   let s = `<defs><pattern id="protoGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28 L28 0 M0 0 L28 28" stroke="rgba(127,212,255,.07)" stroke-width="1" fill="none"/></pattern><marker id="protoArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${color}"/></marker></defs>`;
   s += `<rect x="0" y="0" width="800" height="500" fill="url(#protoGrid)"/>`;
@@ -6233,7 +6334,7 @@ function protoSvgHtml(step) {
   if (label) {
     const txt = label + (step.fields ? ' · ' + step.fields : '');
     const w = Math.min(360, 16 + txt.length * 6.4);
-    badge = `<g id="protoBadge" class="pkt-badge"><rect x="${(-w / 2).toFixed(1)}" y="-54" width="${w.toFixed(1)}" height="24" rx="12" style="fill:${color};fill-opacity:.16;stroke:${color}"/><text x="0" y="-37" style="fill:${color}">${esc(txt)}</text></g>`;
+    badge = `<g id="protoBadge" class="pkt-badge"><rect x="${(-w / 2).toFixed(1)}" y="-54" width="${w.toFixed(1)}" height="24" rx="12" style="fill:${color};fill-opacity:.16;stroke:${color}"/><text x="0" y="-37" style="fill:${color};stroke:#0d0c0a;stroke-width:3;paint-order:stroke">${esc(txt)}</text></g>`;
   }
   s += `<g id="protoPkt" transform="translate(${pos.x} ${pos.y})"><circle id="protoDot" class="pkt-dot${pts.length === 1 ? ' proto-dot-pulse' : ''}" r="9" cx="0" cy="0" style="fill:${color};filter:drop-shadow(0 0 8px ${color})"/>${badge}</g>`;
   return s;
@@ -6288,7 +6389,7 @@ function protoTableHtml(p) {
   const shown = p.steps.slice(0, protoSeen);
   const rows = shown.map((st, i) => {
     const [src, dst] = protoRowSrcDst(st);
-    return `<tr data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><td class="num">${i + 1}</td><td class="time">${protoTime(st.time)}</td><td>${esc(src)}</td><td>${esc(dst)}</td><td>${esc(p.name)}</td><td>${esc(st.pkt || st.t)}</td><td class="size">${st.size ? '≈ ' + st.size + ' o' : '—'}</td></tr>`;
+    return `<tr tabindex="0" role="button" aria-label="Aller à l'étape ${i + 1}" data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><td class="num">${i + 1}</td><td class="time">${protoTime(st.time)}</td><td>${esc(src)}</td><td>${esc(dst)}</td><td>${esc(p.name)}</td><td>${esc(st.pkt || st.t)}</td><td class="size">${st.size ? '≈ ' + st.size + ' o' : '—'}</td></tr>`;
   }).join('');
   const body = shown.length ? rows : `<tr><td colspan="7" class="proto-table-empty">Aucun paquet sur le fil pour l'instant — lancez la lecture ou avancez d'une étape.</td></tr>`;
   return `<div class="proto-table-wrap"><table class="proto-table" id="protoTable"><thead><tr><th>N°</th><th>Temps</th><th>Source</th><th>Destination</th><th>Protocole</th><th>Info</th><th>Taille</th></tr></thead><tbody>${body}</tbody></table><p class="proto-table-note">Valeurs typiques simulées, pas une capture réelle.</p></div>`;
@@ -6299,7 +6400,7 @@ function protoPktBoxHtml(p, st) {
   const [a, b] = protoPktRange(p, protoStep);
   const total = protoTotalPkts(p);
   const num = a === b ? 'PAQUET ' + a : 'PAQUETS ' + a + '–' + b;
-  const color = PROTO_COLORS[st.color || 'hs'];
+  const color = protoTextColor(st.color || 'hs');
   const label = (st.label || st.pkt || '').toUpperCase();
   const fields = st.fields ? ', ' + st.fields : '';
   const short = s => s.split(' · ')[0];
@@ -6319,7 +6420,7 @@ function protoSeqHtml(p) {
   const ax = i => n <= 1 ? 400 : 200 + i * (400 / (n - 1));
   const rowH = 46, top = 66, h = top + p.steps.length * rowH + 24;
   let s = `<svg id="protoSeq" class="proto-seq" viewBox="0 0 800 ${h}" role="img" aria-label="Diagramme de séquence ${esc(p.name)}">`;
-  s += `<defs><marker id="protoArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#63bcd2"/></marker><marker id="protoArrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dcc9ab"/></marker></defs>`;
+  s += `<defs><marker id="protoArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0e7490"/></marker><marker id="protoArrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#92400e"/></marker></defs>`;
   actors.forEach((a, i) => {
     s += `<line class="seq-life" x1="${ax(i)}" y1="46" x2="${ax(i)}" y2="${h - 8}"/>`;
     s += `<text class="seq-actor" x="${ax(i)}" y="20">${esc(a.l)}</text><text class="seq-actor-sub" x="${ax(i)}" y="36">${esc(a.s)}</text>`;
@@ -6332,10 +6433,10 @@ function protoSeqHtml(p) {
     const marker = i === protoStep ? 'url(#protoArrowGold)' : 'url(#protoArrow)';
     const label = st.pkt || st.t;
     if (ai === bi) {
-      s += `<g class="seq-arrow ${cls}" data-step="${i}"><path d="M ${ax(ai)} ${y} h 44 v 16 h -44" fill="none" marker-end="${marker}"/><text x="${ax(ai) + 52}" y="${y + 14}">${esc(label)}</text></g>`;
+      s += `<g class="seq-arrow ${cls}" tabindex="0" role="button" aria-label="Étape ${i + 1} : ${esc(label)}" data-step="${i}"><path d="M ${ax(ai)} ${y} h 44 v 16 h -44" fill="none" marker-end="${marker}"/><text x="${ax(ai) + 52}" y="${y + 14}">${esc(label)}</text></g>`;
     } else {
       const x0 = ax(ai), x1 = ax(bi), mx = (x0 + x1) / 2;
-      s += `<g class="seq-arrow ${cls}" data-step="${i}"><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" marker-end="${marker}"/><text x="${mx}" y="${y - 6}" text-anchor="middle">${esc(label)}</text></g>`;
+      s += `<g class="seq-arrow ${cls}" tabindex="0" role="button" aria-label="Étape ${i + 1} : ${esc(label)}" data-step="${i}"><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" marker-end="${marker}"/><text x="${mx}" y="${y - 6}" text-anchor="middle">${esc(label)}</text></g>`;
     }
   });
   s += `</svg>`;
@@ -6357,7 +6458,7 @@ function renderProtoDetail() {
   $('#protoDetail').innerHTML = `
     <div class="card-head wrap"><h2>${esc(p.name)}</h2><span class="proto-osi">Couche ${p.layer} · ${esc(p.layerName)}</span></div>
     <p class="muted" style="margin-bottom:14px">${esc(p.desc)}</p>
-    <div class="proto-osi-bar">${[1, 2, 3, 4, 5, 6, 7].map(n => `<span class="${n === p.layer ? 'on' : ''}">${n}</span>`).join('')}<span class="muted small" style="border:none;padding:4px 2px">Couche OSI ${p.layer} — ${esc(p.layerName)}</span></div>
+    <div class="proto-osi-bar">${[1, 2, 3, 4, 5, 6, 7].map(n => `<span class="${n === p.layer ? 'on' : ''}">${n}</span>`).join('')}</div>
     <div class="proto-view-tabs"><button class="chip ${protoView === 'net' ? 'active' : ''}" data-view="net">Réseau</button><button class="chip ${protoView === 'seq' ? 'active' : ''}" data-view="seq" title="Vue séquence (optionnelle)">Séquence</button><span class="spacer"></span>${protoView === 'net' && protoZoomMode !== 'full' ? `<button class="chip" data-act="zoomout">Vue d'ensemble</button>` : ''}</div>
     <div class="proto-detail-grid">
       <div>
@@ -6375,7 +6476,7 @@ function renderProtoDetail() {
         <div class="proto-step-panel">
           <p class="proto-step-eyebrow">ÉTAPE EN COURS</p>
           <p class="proto-step-count">ÉTAPE ${protoStep + 1} SUR ${p.steps.length}</p>
-          <h4>${esc(st.t)}</h4>
+          <h3>${esc(st.t)}</h3>
           <p>${esc(st.d)}</p>
         </div>
         ${protoPktBoxHtml(p, st)}
@@ -6383,7 +6484,7 @@ function renderProtoDetail() {
       </div>
     </div>
     ${protoTableHtml(p)}
-    <ol class="pkt-steps" id="protoSteps">${p.steps.map((s, i) => `<li data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><b>${i + 1} · ${esc(s.t)}</b><span class="muted">${esc(s.d)}</span></li>`).join('')}</ol>`;
+    <ol class="pkt-steps" id="protoSteps">${p.steps.map((s, i) => `<li tabindex="0" role="button" data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><b>${i + 1} · ${esc(s.t)}</b><span class="muted">${esc(s.d)}</span></li>`).join('')}</ol>`;
   if (protoView === 'net') protoRenderDot();
 }
 function protoStop() {
@@ -6432,8 +6533,14 @@ function selectProtocol(id, step = 0) {
   renderProtoList();
   renderProtoDetail();
 }function initProtocols() {
+  document.addEventListener('themechange', () => renderProtoDetail());
   renderProtoList();
   renderProtoDetail();
+  $('#protoDetail').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest('#protoTable tr[data-step], #protoSteps li, #protoSeq [data-step]');
+    if (el) { e.preventDefault(); protoStop(); protoGotoStep(+el.dataset.step); }
+  });
   $('#protoDetail').addEventListener('click', e => {
     const vw = e.target.closest('[data-view]');
     if (vw) { protoView = vw.dataset.view; if (protoView === 'net') protoZoomMode = 'auto'; renderProtoDetail(); return; }
@@ -6948,7 +7055,7 @@ function openPalette() {
   palOpen = true;
   ['#main','#sidebar','.topbar'].forEach(sel=>{const el=$(sel); if(el)el.setAttribute('inert','');});
   $('#searchPalette').classList.add('open');
-  $('#searchPalette').setAttribute('aria-hidden', 'false');
+  $('#searchPalette').setAttribute('aria-hidden', 'false'); $('#searchPalette').removeAttribute('inert');
   $('#palInput').value = '';
   palRender();
   setTimeout(() => $('#palInput').focus(), 30);
@@ -6959,7 +7066,7 @@ function closePalette() {
   ['#main','#sidebar','.topbar'].forEach(sel=>{const el=$(sel); if(el)el.removeAttribute('inert');});
   if(typeof syncDrawer==='function') syncDrawer();
   $('#searchPalette').classList.remove('open');
-  $('#searchPalette').setAttribute('aria-hidden', 'true');
+  $('#searchPalette').setAttribute('aria-hidden', 'true'); $('#searchPalette').setAttribute('inert','');
   const back=(palLastFocus && palLastFocus!==document.body)?palLastFocus:($('#searchBtnSide')||$('#searchBtnTop')); if(back&&back.focus) back.focus();
 }
 function initSearch() {
@@ -6972,7 +7079,7 @@ function initSearch() {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (palRes.length) { palSel = (palSel + 1) % palRes.length; palMark(); } }
     else if (e.key === 'ArrowUp') { e.preventDefault(); if (palRes.length) { palSel = (palSel - 1 + palRes.length) % palRes.length; palMark(); } }
     else if (e.key === 'Enter') { e.preventDefault(); if (palSel >= 0) palGo(palRes[palSel]); }
-    else if (e.key === 'Escape') closePalette();
+    else if (e.key === 'Escape') { e.stopPropagation(); closePalette(); }
   });
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palOpen ? closePalette() : openPalette(); }
@@ -10882,8 +10989,14 @@ function setMotion(frozen, user){
   document.dispatchEvent(new CustomEvent('motionchange'));
   if (nbFrozen) { if (typeof protoStop === 'function') protoStop(); if (typeof pktStop === 'function') pktStop(); }
 }
+function nbH4(h){const n=document.createElement('h3');[...h.attributes].forEach(a=>n.setAttribute(a.name,a.value));n.classList.add('nb-h4');n.innerHTML=h.innerHTML;h.replaceWith(n);}
 function initPasse21(){
   $$('button:not([type])').forEach(b=>b.type='button');
+  if('MutationObserver' in window){new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='BUTTON'&&!n.getAttribute('type'))n.type='button';if(n.tagName==='H4')nbH4(n);n.querySelectorAll&&n.querySelectorAll('h4').forEach(nbH4);n.querySelectorAll&&n.querySelectorAll('button:not([type])').forEach(b=>b.type='button');}))).observe(document.body,{childList:true,subtree:true});}
+  $$('h4').forEach(nbH4);
+  // Étapes voyage du paquet au clavier
+  $$('#pktSteps li').forEach(li=>{li.tabIndex=0;li.setAttribute('role','button');li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click();}});});
+  $$('#pktSvg .t-node').forEach(g=>{g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const li=document.querySelector('#pktSteps li[data-step="'+g.dataset.step+'"]');li&&li.click();}});});
   const nav=$('.nav'); if(nav){const upd=()=>nav.classList.toggle('can-scroll',nav.scrollTop+nav.clientHeight<nav.scrollHeight-4);nav.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);document.addEventListener('pagechange',()=>setTimeout(upd,60));}
   // Hiérarchie titres : pas de saut H1 -> H3 (H2 sr-only si besoin)
   $$('.page').forEach(pg=>{const hs=[...pg.querySelectorAll('h1,h2,h3')]; if(hs.length>1&&hs[0].tagName==='H1'&&hs[1].tagName==='H3'){const h=document.createElement('h2');h.className='sr-only';h.textContent=pg.dataset.title||'Contenu';hs[0].after(h);}});
