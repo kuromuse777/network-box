@@ -2096,6 +2096,51 @@ h3.nb-h4{font-size:1rem;line-height:1.35}
 .sidebar-tools .tool-btn{font-size:.78rem;padding:6px 7px;gap:5px}
 .sidebar-tools .tool-btn svg{width:16px;height:16px}
 .tool-btn .motion-state{font-size:.72rem}
+
+/* =========================================================
+   PASSE 6 2026-12-18 — cible 7,0 (Neon 6,2 / Antigravity 6,9 / AI Studio 6,8)
+   ========================================================= */
+/* pied sidebar : libellés courts jamais tronqués, zoom texte */
+.sidebar-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.tool-btn{overflow:visible;white-space:normal}
+.tool-btn .theme-btn-label{white-space:nowrap}
+.brand-text{white-space:nowrap}
+@media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,1fr)}}
+/* accueil : parcours visible, uplink sans collision */
+.hero-actions{align-items:center;flex-wrap:wrap}
+.hero-parcours{font-weight:700;color:var(--cyan);text-decoration:none;padding:10px 6px}
+.hero-parcours:hover{text-decoration:underline}
+.topo-grid{grid-template-columns:minmax(0,.72fr) 40px minmax(0,1.1fr) minmax(96px,1.15fr) minmax(0,1.1fr)}
+.link-line.dash{margin:0 -18px}
+.r1-node{position:relative;z-index:1;background:var(--panel)}
+.r1-sub{display:block;margin-top:2px}
+@media (max-width:820px){.link-line.dash{margin:0}.hero-parcours{padding:8px 2px}}
+/* protocoles : barre lisible 1280, hiérarchie vitesse/Lecture */
+.proto-bar{overflow-x:visible;flex-wrap:wrap}
+.proto-speed{align-items:center;gap:4px;padding-right:8px;border-right:1px solid var(--line-soft)}
+.proto-speed-lbl{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.proto-bar [data-act="play"]{font-weight:800;padding:8px 18px}
+.proto-bar [data-act="prev"]:disabled{opacity:.55;color:var(--muted)}
+html[data-theme="light"] .proto-bar [data-act="prev"]:disabled{opacity:.7;color:#475569}
+.pkt-wrap{border:1px solid var(--line-soft);border-radius:8px;overflow:hidden}
+@media (max-width:640px){.proto-bar{gap:5px}.proto-bar .btn{padding:8px 8px;font-size:.84rem}}
+/* sommaire mobile borné, chevron, pas de doublon actif */
+@media (max-width:820px){
+  .config-links{max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
+  .config-nav.open .config-chev{transform:rotate(180deg)}
+  .config-chev{transition:transform .18s ease}
+  .config-links a.active{display:none}
+}
+/* dashboard barres clavier */
+.hbar:focus-visible,.bar-rect:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.bar-rect{cursor:pointer}
+/* passe 6 correctifs capture */
+.link-line.dash{margin:0 -24px 0 -66px}
+@media (max-width:820px){.link-line.dash{margin:0}}
+.sidebar-tools .tool-btn{font-size:.76rem;gap:4px;padding:6px 6px}
+.tool-btn .motion-state{margin-left:2px}
+@media (max-width:1500px){.proto-bar{gap:4px;padding:6px}.proto-bar .btn{padding:7px 7px;font-size:.82rem}.proto-bar .chip{padding:4px 6px}.proto-speed-lbl{display:none}.proto-speed{padding-right:5px}}
+@media (max-width:1500px){.proto-bar .btn{padding:6px 5px;font-size:.78rem}.proto-bar .chip{padding:3px 5px;font-size:.78rem}.proto-bar [data-act="play"]{padding:6px 10px}.proto-count{font-size:.78rem}}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2194,10 +2239,10 @@ h3.nb-h4{font-size:1rem;line-height:1.35}
     <a href="#sites" class="nav-link" data-page="sites" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Mes sites</span></a>
   </nav>
 
-  <p class="nav-more" id="navMore" aria-hidden="true">↓ Suite du menu · 15–21</p>
+  <p class="nav-more" id="navMore" aria-hidden="true"></p>
   <div class="sidebar-foot">
     <div class="sidebar-tools" role="group" aria-label="Préférences">
-    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Mode clair</span></button>
+    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Clair</span></button>
     <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span></button>
     <button class="tool-btn desktop-only" id="searchBtnSide" type="button" aria-label="Recherche globale (Ctrl+K)" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
     </div>
@@ -2230,6 +2275,7 @@ h3.nb-h4{font-size:1rem;line-height:1.35}
           <div class="hero-actions">
             <a class="btn btn-sunset" href="#protocols">Lancer la séquence DORA</a>
             <a class="btn" href="#switch">Configurer un trunk 802.1Q</a>
+            <a class="hero-parcours" href="#topology">Parcours conseillé, étape 1 →</a>
           </div>
         </div>
         <div class="globe-wrap"><canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
@@ -2246,7 +2292,7 @@ h3.nb-h4{font-size:1rem;line-height:1.35}
           <div class="link-wrap"><p class="lbl">Uplink</p>
             <div class="link-line dash" aria-hidden="true"><span class="dot"></span></div>
             <p class="sub"><span class="tk">VLAN 1</span></p></div>
-          <div class="topo-node"><b>R1</b><span>Passerelle<br><span class="ip">Gi0/0</span> · <span class="ip">192.168.1.1</span></span></div>
+          <div class="topo-node r1-node"><b>R1</b><span class="r1-sub">Passerelle<br><span class="ip">Gi0/0</span> · <span class="ip">192.168.1.1</span></span></div>
         </div>
         <p class="topo-foot"><span><span class="ip">192.168.1.0/24</span> · 254 hôtes utilisables</span><span class="line-legend"><span class="legend-line dash" aria-hidden="true"></span>pointillé : uplink routé</span><span class="line-legend"><span class="legend-dot" aria-hidden="true"></span>point cyan : trafic animé</span></p>
       </figure>
@@ -2256,7 +2302,7 @@ h3.nb-h4{font-size:1rem;line-height:1.35}
       <div class="gates reveal">
         <button type="button" class="gate" data-gate="etude">
           <h2>Étude — comprendre</h2>
-          <p>Protocoles, commandes IOS, calculateur IP et fiches de cours : on apprend et on s'entraîne avant de toucher au réseau.</p>
+          <p>Topologie, protocoles, config routeur et switch, projets, labo et glossaire : on apprend et on s'entraîne avant de toucher au réseau. Calculateur IP et commandes IOS sont dans Outils rapides.</p>
           <span class="gate-go">Voir les modules d’étude <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="gate" data-gate="terrain">
@@ -3566,7 +3612,7 @@ function codeBlock(code, title = 'cisco-ios', { copy = code, lang = 'cisco-ios' 
   // un rendu générique (commentaires « # » en tk-com, le reste en texte).
   const body = lang === 'cisco-ios' ? highlight(code) : plainBlock(code);
   return `<div class="code-block"><div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="t">${esc(title)}</span>
-  <button class="copy-btn" data-copytext="${encodeURIComponent(copy)}">${icon('i-copy')}Copier</button></div><pre><code>${body}</code></pre></div>`;
+  <button class="copy-btn" aria-label="Copier : ${esc(title)}" data-copytext="${encodeURIComponent(copy)}">${icon('i-copy')}Copier</button></div><pre><code>${body}</code></pre></div>`;
 }
 
 // Rendu générique (Python, YAML, JSON, PowerShell, bash, texte) : pas de
@@ -4737,8 +4783,8 @@ function renderDashboard() {
 
   // Sous-réseaux par projet
   const maxN = Math.max(1, ...projs.map(p => (p.addressing || []).length));
-  $('#chartSubnets').innerHTML = projs.map(p => `<div class="hbar" data-pid="${esc(p.id)}" title="Voir le projet"><span>${esc(p.title)}</span><div class="track"><i style="width:${(p.addressing || []).length / maxN * 100}%"></i></div><b>${(p.addressing || []).length}</b></div>`).join('');
-  $$('#chartSubnets .hbar').forEach(h => h.addEventListener('click', () => openProject(h.dataset.pid)));
+  $('#chartSubnets').innerHTML = projs.map(p => `<div class="hbar" tabindex="0" role="button" aria-label="Voir le projet ${esc(p.title)}" data-pid="${esc(p.id)}" title="Voir le projet"><span>${esc(p.title)}</span><div class="track"><i style="width:${(p.addressing || []).length / maxN * 100}%"></i></div><b>${(p.addressing || []).length}</b></div>`).join('');
+  $$('#chartSubnets .hbar').forEach(h => { h.addEventListener('click', () => openProject(h.dataset.pid)); h.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(h.dataset.pid);}}); });
 
   // Santé
   const state = pct >= 95 ? ['Opérationnel', 'state-ok', '#35c08d'] : pct >= 80 ? ['Dégradé', 'state-warn', '#dcc9ab'] : ['Critique', 'state-bad', '#ff7a6b'];
@@ -4756,7 +4802,7 @@ function renderDashboard() {
 function markBars() {
   const ch = $('#chartTypes');
   ch.classList.toggle('has-sel', invType !== 'all');
-  $$('.bar-rect', ch).forEach(r => r.classList.toggle('sel', r.dataset.key === invType));
+  $$('.bar-rect', ch).forEach(r => { const on=r.dataset.key===invType; r.classList.toggle('sel', on); r.setAttribute('aria-pressed', String(on)); });
 }
 function renderTypeChips() {
   const types = ['all', 'router', 'switch', 'pc', 'laptop', 'server', 'ap', 'firewall'];
@@ -4788,12 +4834,12 @@ function barChart(box, data, onClick) {
   data.forEach((d, i) => {
     const h = (H - pad.t - pad.b) * d.value / top;
     const x = pad.l + i * bw + bw * .18, w = bw * .64, y = H - pad.b - h;
-    s += `<rect class="bar-rect" data-key="${d.key}" x="${x}" y="${y}" width="${w}" height="${Math.max(h, 1)}" rx="8" fill="${d.color}" style="animation-delay:${i * 70}ms"><title>${d.label} : ${d.value}</title></rect>
+    s += `<rect class="bar-rect" tabindex="0" role="button" aria-pressed="false" aria-label="Filtrer : ${d.label}, ${d.value}" data-key="${d.key}" x="${x}" y="${y}" width="${w}" height="${Math.max(h, 1)}" rx="8" fill="${d.color}" style="animation-delay:${i * 70}ms"><title>${d.label} : ${d.value}</title></rect>
       <text class="val" x="${x + w / 2}" y="${y - 7}" text-anchor="middle">${d.value}</text>
       <text x="${x + w / 2}" y="${H - pad.b + 20}" text-anchor="middle">${d.label}</text>`;
   });
   box.innerHTML = s + '</svg>';
-  $$('.bar-rect', box).forEach(r => r.addEventListener('click', () => onClick(r.dataset.key)));
+  $$('.bar-rect', box).forEach(r => { r.addEventListener('click', () => onClick(r.dataset.key)); r.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onClick(r.dataset.key);}}); });
 }
 function donut(parts, center, sub, cls = 'donut') {
   const total = parts.reduce((a, p) => a + p.v, 0) || 1, R = 70, C = 2 * Math.PI * R;
@@ -5363,7 +5409,7 @@ function configArticle(c, i, prefix, device) {
 function renderConfigs(list, navSel, listSel, prefix, device) {
   const nav = $(navSel);
   const label = i => `${String(i + 1).padStart(2, '0')}/${list.length} · ${list[i].t}`;
-  nav.innerHTML = `<button type="button" class="config-toggle" aria-expanded="false" aria-controls="${prefix}Links"><span class="config-toggle-label">${esc(label(0))}</span><span aria-hidden="true">▾</span></button><div class="config-links" id="${prefix}Links">${list.map((c, i) => `<a href="#${prefix}-${i}" data-scroll="${prefix}-${i}"><b>${i + 1}</b>${esc(c.t)}</a>`).join('')}</div>`;
+  nav.innerHTML = `<button type="button" class="config-toggle" aria-expanded="false" aria-controls="${prefix}Links"><span class="config-toggle-label">${esc(label(0))}</span><span class="config-chev" aria-hidden="true">▾</span></button><div class="config-links" id="${prefix}Links">${list.map((c, i) => `<a href="#${prefix}-${i}" data-scroll="${prefix}-${i}"><b>${i + 1}</b>${esc(c.t)}</a>`).join('')}</div>`;
   $(listSel).innerHTML = list.map((c, i) => configArticle(c, i, prefix, device)).join('');
   const toggle = nav.querySelector('.config-toggle');
   const lbl = nav.querySelector('.config-toggle-label');
@@ -6524,7 +6570,7 @@ function protoSeqHtml(p) {
   return s;
 }function renderProtoList() {
   const cats = ['all', 'Base', 'Application', 'Sécurité'];
-  $('#protoCats').innerHTML = cats.map(c => `<button class="chip ${protoCat === c ? 'active' : ''}" data-cat="${c}">${c === 'all' ? 'Tous' : c}</button>`).join('');
+  $('#protoCats').innerHTML = cats.map(c => `<button class="chip ${protoCat === c ? 'active' : ''}" data-cat="${c}" aria-pressed="${protoCat===c}">${c === 'all' ? 'Tous' : c}</button>`).join('');
   $$('#protoCats .chip').forEach(b => b.addEventListener('click', () => { protoCat = b.dataset.cat; renderProtoList(); }));
   const list = PROTOCOLS.filter(p => protoCat === 'all' || p.cat === protoCat);
   $('#protoCount').textContent = list.length + ' / ' + PROTOCOLS.length;
@@ -6542,12 +6588,12 @@ function renderProtoDetail() {
     <div class="card-head wrap"><h2>${esc(p.name)}</h2><span class="proto-osi">Couche ${p.layer} · ${esc(p.layerName)}</span></div>
     <p class="muted" style="margin-bottom:14px">${esc(p.desc)}</p>
     <div class="proto-osi-row"><span class="proto-osi-label">Couches OSI</span><div class="proto-osi-bar" aria-label="Couche ${p.layer} sur 7">${[1, 2, 3, 4, 5, 6, 7].map(n => `<span class="${n === p.layer ? 'on' : ''}" ${n===p.layer?'aria-current="true"':''}>${n}</span>`).join('')}</div></div>
-    <div class="proto-view-tabs"><button class="chip ${protoView === 'net' ? 'active' : ''}" data-view="net">Réseau</button><button class="chip ${protoView === 'seq' ? 'active' : ''}" data-view="seq" title="Vue séquence (optionnelle)">Séquence</button><span class="spacer"></span>${protoView === 'net' && protoZoomMode !== 'full' ? `<button class="chip" data-act="zoomout">Vue d'ensemble</button>` : ''}</div>
+    <div class="proto-view-tabs"><button class="chip ${protoView === 'net' ? 'active' : ''}" data-view="net" aria-pressed="${protoView==='net'}">Réseau</button><button class="chip ${protoView === 'seq' ? 'active' : ''}" data-view="seq" aria-pressed="${protoView==='seq'}" title="Vue séquence (optionnelle)">Séquence</button><span class="spacer"></span>${protoView === 'net' && protoZoomMode !== 'full' ? `<button class="chip" data-act="zoomout">Vue d'ensemble</button>` : ''}</div>
     <div class="proto-detail-grid">
       <div>
         <div class="pkt-wrap">${diagram}</div>
         <div class="proto-bar">
-          <span class="proto-speed">${[0.5, 1, 2].map(v => `<button class="chip ${protoSpeed === v ? 'active' : ''}" data-speed="${v}">${String(v).replace('.', ',')}×</button>`).join('')}</span>
+          <span class="proto-speed" role="group" aria-label="Vitesse de lecture"><span class="proto-speed-lbl" aria-hidden="true">Vitesse</span>${[0.5, 1, 2].map(v => `<button class="chip ${protoSpeed === v ? 'active' : ''}" data-speed="${v}" aria-pressed="${protoSpeed===v}" aria-label="Vitesse ${String(v).replace('.',',')} fois">${String(v).replace('.', ',')}×</button>`).join('')}</span>
           <button class="btn btn-ghost" data-act="prev" ${protoStep === 0 ? 'disabled' : ''}>← Précédent</button>
           <button class="btn btn-sunset" data-act="play">${protoPlaying ? 'Pause' : 'Lecture'}</button>
           <button class="btn btn-ghost" data-act="step">Avancer →</button>
@@ -6577,6 +6623,7 @@ function renderProtoDetail() {
     else if (kind === 'speed') target = document.querySelector(`#protoDetail [data-speed="${val}"]`);
     else if (kind === 'seq') target = document.querySelector(`#protoSeq [data-step="${val}"]`);
     else if (kind === 'btn') target = document.querySelector(sub === 'li' ? `#protoSteps .proto-step-btn[data-step="${val}"]` : `#protoTable .proto-step-btn[data-step="${val}"]`);
+    if (target && target.disabled) target = document.querySelector('#protoDetail [data-act="play"]');
     if (target && !target.disabled) target.focus({ preventScroll: true });
   }
 }
@@ -9910,7 +9957,7 @@ const EQ_COLS = [
 ];
 let eqVendor = 'all', eqQuery = '';
 function eqCell(cell) {
-  return esc(cell).replace(/\n/g, '<br>') + ` <button class="copy-btn cell-copy" data-copytext="${encodeURIComponent(cell)}" title="Copier cette commande">${icon('i-copy')}</button>`;
+  return esc(cell).replace(/\n/g, '<br>') + ` <button class="copy-btn cell-copy" data-copytext="${encodeURIComponent(cell)}" title="Copier cette commande" aria-label="Copier cette commande">${icon('i-copy')}</button>`;
 }
 function renderEquiv() {
   const cols = eqVendor === 'all' ? EQ_COLS : EQ_COLS.filter(c => c.id === eqVendor);
@@ -11032,7 +11079,7 @@ function applyTheme(t) {
     const use = btn.querySelector('use');
     if (use) use.setAttribute('href', light ? '#i-moon' : '#i-sun');
     const lbl = btn.querySelector('.theme-btn-label');
-    if (lbl) lbl.textContent = light ? 'Mode sombre' : 'Mode clair';
+    if (lbl) lbl.textContent = light ? 'Sombre' : 'Clair';
   });
   store.set('theme', light ? 'light' : 'dark');
   document.dispatchEvent(new CustomEvent('themechange'));
@@ -11090,7 +11137,54 @@ function initPasse21(){
   // Étapes voyage du paquet au clavier
   $$('#pktSteps li').forEach(li=>{const b=document.createElement('button');b.type='button';b.className='proto-li-btn';b.setAttribute('aria-label','Aller à l\'étape '+(+li.dataset.step+1));b.innerHTML=li.innerHTML;li.innerHTML='';li.appendChild(b);b.addEventListener('click',()=>li.click());});
   $$('#pktSvg .t-node').forEach(g=>{g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const li=document.querySelector('#pktSteps li[data-step="'+g.dataset.step+'"]');li&&li.click();}});});
-  const nav=$('.nav'); if(nav){const upd=()=>nav.classList.toggle('can-scroll',nav.scrollTop+nav.clientHeight<nav.scrollHeight-4);nav.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);document.addEventListener('pagechange',()=>setTimeout(upd,60));}
+  const nav=$('.nav');
+  if(nav){
+    const more=$('#navMore');
+    const upd=()=>{
+      const all=$$('.nav-link',nav);
+      const links=all.filter(a=>a.offsetParent!==null);
+      const navRect=nav.getBoundingClientRect();
+      const hidden=links.filter(a=>a.getBoundingClientRect().bottom>navRect.bottom+2);
+      const can=hidden.length>0 && nav.scrollTop+nav.clientHeight<nav.scrollHeight-4;
+      nav.classList.toggle('can-scroll',can);
+      if(more){
+        if(can){
+          const first=all.indexOf(hidden[0]), last=all.indexOf(links[links.length-1]);
+          more.textContent='↓ Suite · '+String(first).padStart(2,'0')+'–'+String(last).padStart(2,'0');
+          more.style.display='block';
+        } else { more.textContent=''; more.style.display='none'; }
+      }
+    };
+    nav.addEventListener('scroll',upd,{passive:true});
+    addEventListener('resize',upd);
+    $$('.nav-filter-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(upd,60)));
+    setTimeout(upd,300); setTimeout(upd,900);
+    document.addEventListener('pagechange',()=>setTimeout(upd,60));
+    if('ResizeObserver' in window) new ResizeObserver(upd).observe(nav);
+  }
+  // ARIA générique : chips aria-pressed, boutons Copier libellés, tablists flèches
+  const syncAria=root=>{
+    (root.querySelectorAll?root:document).querySelectorAll('.chip').forEach(c=>{ if(!c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed', String(c.classList.contains('active'))); else c.setAttribute('aria-pressed', String(c.classList.contains('active'))); });
+    (root.querySelectorAll?root:document).querySelectorAll('[data-copytext]').forEach(b=>{
+      if(b.getAttribute('aria-label')) return;
+      const head=b.closest('.code-block')?.querySelector('.code-head .t')?.textContent?.trim();
+      const txt=b.textContent.trim();
+      b.setAttribute('aria-label', head ? 'Copier : '+head : (txt && txt!=='Copier' ? txt : 'Copier le code'));
+    });
+    (root.querySelectorAll?root:document).querySelectorAll('[role="tab"]').forEach(t=>{ if(!t.hasAttribute('aria-selected')) t.setAttribute('aria-selected', String(t.classList.contains('active'))); });
+  };
+  syncAria(document);
+  document.addEventListener('click',()=>setTimeout(()=>syncAria(document),30));
+  if('MutationObserver' in window){let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>syncAria(document),80);}).observe(document.body,{childList:true,subtree:true});}
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='Home'&&e.key!=='End')return;
+    const tab=e.target.closest&&e.target.closest('[role="tab"]'); if(!tab)return;
+    const list=tab.closest('[role="tablist"]'); if(!list)return;
+    const tabs=$$('[role="tab"]',list).filter(x=>x.offsetParent!==null); const i=tabs.indexOf(tab); if(i<0)return;
+    e.preventDefault();
+    const n=e.key==='Home'?tabs[0]:e.key==='End'?tabs[tabs.length-1]:tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+    n.focus(); n.click();
+  });
   // Hiérarchie titres : pas de saut H1 -> H3 (H2 sr-only si besoin)
   $$('.page').forEach(pg=>{const hs=[...pg.querySelectorAll('h1,h2,h3')]; if(hs.length>1&&hs[0].tagName==='H1'&&hs[1].tagName==='H3'){const h=document.createElement('h2');h.className='sr-only';h.textContent=pg.dataset.title||'Contenu';hs[0].after(h);}});
   // Numérotation éditoriale 00, 01, 02… dans l'ordre de la sidebar
