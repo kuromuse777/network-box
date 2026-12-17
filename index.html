@@ -7,7 +7,7 @@
   <meta name="description" content="Network Box : commandes IOS, protocoles animés, labs Packet Tracer et fiches terrain, de l’apprentissage à l’administration réseau.">
   <meta name="theme-color" content="#141210">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23141210'/><rect x='6' y='6' width='88' height='88' fill='none' stroke='%2363bcd2' stroke-width='4'/><path d='M50 24v52M24 50h52' stroke='%2363bcd2' stroke-width='7'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg aria-hidden="true" focusable="false" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23141210'/><rect x='6' y='6' width='88' height='88' fill='none' stroke='%2363bcd2' stroke-width='4'/><path d='M50 24v52M24 50h52' stroke='%2363bcd2' stroke-width='7'/></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1767,6 +1767,98 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
   .container{padding:24px 12px}
   .hero{padding:24px 12px 8px}
 }
+
+/* =========================================================
+   PASSE 2 2026-12-17 — convergence Neon/Antigravity/AI Studio
+   ========================================================= */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sidebar{display:flex;flex-direction:column}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand-row .brand{flex:1;min-width:0}
+#menuClose{display:none;width:44px;height:44px;flex:none;border:1px solid var(--line-soft);background:var(--panel);color:var(--text)}
+.nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+.nav::-webkit-scrollbar{width:6px}
+.nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.nav-link{min-height:36px;padding:5px 10px}
+.nav-label{margin:10px 10px 4px;font-size:.72rem}
+.sidebar-foot{flex:none;padding:10px 2px 2px;display:grid;gap:8px}
+.mini-progress-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;color:var(--muted)}
+.mini-progress-top b{color:var(--text)}
+.sidebar-tools{display:flex;gap:8px}
+.sidebar-tools .icon-btn{width:44px;height:44px;flex:1;border:1px solid var(--line-soft);background:var(--panel);color:var(--text)}
+.sidebar-tools .icon-btn svg{width:20px;height:20px}
+.motion-toggle .switch{display:none}
+@media (max-width:1024px){
+  #menuClose{display:inline-flex;align-items:center;justify-content:center}
+  .sidebar{width:min(320px,88vw)}
+  .topbar{flex-wrap:nowrap;min-height:58px;max-height:58px;padding:6px 8px;gap:6px}
+  .topbar-brand{min-height:44px;display:inline-flex;align-items:center}
+}
+@media (max-width:440px){
+  .topbar .motion-toggle,.topbar a[href="#calculator"]{display:none}
+  .topbar-brand{font-size:.82rem}
+}
+/* palette 640 centrée malgré glass-strong */
+.palette{padding:8vh 16px 16px}
+.palette-panel.glass-strong{max-width:640px;margin:0 auto;width:100%}
+/* contrastes clair + placeholders */
+:is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.proj-tags .badge,.badge.proj-cat{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.proj-visual .more{fill:var(--text);color:var(--text);background:transparent;font-weight:700}
+.demo-tag,.demo-tag.demo-mine{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+html[data-theme="light"] .proto-osi-bar span{color:var(--muted);border-color:var(--line)}
+html[data-theme="light"] .proto-osi-bar span.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
+html[data-theme="light"] .proto-bar{background:var(--term);color:var(--term-text)}
+html[data-theme="light"] .proto-bar .btn{background:var(--term-head);color:var(--term-text);border-color:#756b5e}
+html[data-theme="light"] .proto-bar .proto-count{color:var(--term-muted)}
+#protoDetail [data-act="play"]{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink)}
+.seq-actor-sub{fill:var(--term-muted)}
+.seq-arrow{stroke:var(--cyan)}
+.seq-arrow.cur{stroke:var(--label)}
+.seq-arrow.cur text{fill:var(--label)}
+.seq-arrow.future{opacity:.65}
+.proto-osi{color:var(--label);border-color:var(--line);font-family:var(--read)}
+.proto-step-eyebrow{color:var(--label)}
+.t-link.wan,.t-link.trunk{stroke:var(--label)}
+.pkt-dot{fill:var(--cyan);stroke:var(--bg);filter:none}
+.pkt-path{stroke:var(--cyan)}
+.proto-pkt-label{fill:var(--label);stroke:var(--term)}
+.proto-link-blocked{stroke:var(--alert)}
+.proto-block-x{fill:var(--alert)}
+.bits i.n{background:var(--cyan)} .bits i.h{background:var(--label)}
+.binary .nb{color:var(--cyan)} .binary .hb{color:var(--label)}
+.lvl-bars{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+/* accueil signifiants + Bungalow gouttière */
+.hero-grid{align-items:start}
+.globe-wrap{align-self:start}
+.globe-legend{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-size:.82rem;margin:8px 0 0}
+.legend-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none;display:inline-block}
+.topo-hero{margin-left:0;margin-right:0}
+.gate{text-align:left;cursor:pointer;width:100%}
+.gate-go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--cyan);font-weight:700}
+.gate-go svg{width:18px;height:18px}
+@media (max-width:820px){
+  .globe-wrap{width:min(140px,60vw)}
+  .globe-legend{font-size:.75rem}
+}
+@media (max-height:540px){
+  .sidebar-foot{padding-top:6px}
+  .mini-progress{display:block}
+  .sidebar-tools .icon-btn{height:40px}
+}
+#modelesOsi .table td,#modelesOsi .table th{font-family:var(--read)}
+#modelesOsi .table td:first-child{font-family:var(--mono);color:var(--label)}
+#navXp{color:var(--text)!important}
+.hero{display:block}
+.topo-hero{width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto}
+@media (max-width:1024px){
+  .nav-link{min-height:32px;padding:3px 10px}
+  .nav-label{margin:7px 10px 2px}
+  .brand{min-height:40px}
+}
+.globe-legend{width:max-content;max-width:100%;margin-left:auto;margin-right:auto;text-align:left;align-items:flex-start}
+.globe-legend .legend-dot{margin-top:7px}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -1824,70 +1916,74 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
 
 <!-- ===================== NAVIGATION LATÉRALE ===================== -->
 <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <div class="brand-row">
   <a href="#home" class="brand" data-page="home">
-    <span class="brand-logo"><svg><use href="#i-topo"/></svg></span>
+    <span class="brand-logo"><svg aria-hidden="true" focusable="false"><use href="#i-topo"/></svg></span>
     <span class="brand-text"><strong>NETWORK</strong><em>BOX</em></span>
   </a>
+  <button class="icon-btn" id="menuClose" type="button" aria-label="Fermer le menu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Pages du site">
     <div class="nav-filter" role="group" aria-label="Filtrer la navigation">
       <button type="button" class="nav-filter-btn active" data-f="all">Tout</button>
       <button type="button" class="nav-filter-btn" data-f="etude">Étude</button>
       <button type="button" class="nav-filter-btn" data-f="terrain">Terrain</button>
     </div>
-    <a href="#home" class="nav-link" data-page="home"><svg><use href="#i-home"/></svg><span>Accueil</span></a>
-    <a href="#calculator" class="nav-link" data-page="calculator"><svg><use href="#i-calc"/></svg><span>Calculateur IP</span></a>
-    <a href="#commands" class="nav-link" data-page="commands"><svg><use href="#i-term"/></svg><span>Commandes IOS</span></a>
-    <a href="#troubleshoot" class="nav-link" data-page="troubleshoot"><svg><use href="#i-wrench"/></svg><span>Dépannage</span></a>
+    <a href="#home" class="nav-link" data-page="home"><svg aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Accueil</span></a>
+    <p class="nav-label">Outils rapides</p>
+    <a href="#calculator" class="nav-link" data-page="calculator"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Calculateur IP</span></a>
+    <a href="#commands" class="nav-link" data-page="commands"><svg aria-hidden="true" focusable="false"><use href="#i-term"/></svg><span>Commandes IOS</span></a>
+    <a href="#troubleshoot" class="nav-link" data-page="troubleshoot"><svg aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Dépannage</span></a>
     <p class="nav-label" data-group="etude">Étude</p>
-    <a href="#topology" class="nav-link" data-page="topology" data-group="etude"><svg><use href="#i-topo"/></svg><span>Topologie réseau</span></a>
-    <a href="#protocols" class="nav-link" data-page="protocols" data-group="etude"><svg><use href="#i-proto"/></svg><span>Protocoles</span></a>
-    <a href="#router" class="nav-link" data-page="router" data-group="etude"><svg><use href="#i-router"/></svg><span>Config routeur</span></a>
-    <a href="#switch" class="nav-link" data-page="switch" data-group="etude"><svg><use href="#i-switch"/></svg><span>Config switch</span></a>
-    <a href="#projects" class="nav-link" data-page="projects" data-group="etude"><svg><use href="#i-folder"/></svg><span>Projets</span></a>
-    <a href="#lab" class="nav-link" data-page="lab" data-group="etude"><svg><use href="#i-flask"/></svg><span>Labo réseau</span><b class="nav-badge" id="navRank">Beginner</b></a>
-    <a href="#dashboard" class="nav-link" data-page="dashboard" data-group="etude"><svg><use href="#i-grid"/></svg><span>Tableau de bord</span></a>
-    <a href="#modern" class="nav-link" data-page="modern" data-group="etude"><svg><use href="#d-cloud"/></svg><span>Le netadmin moderne</span></a>
-    <a href="#glossary" class="nav-link" data-page="glossary" data-group="etude"><svg><use href="#i-book"/></svg><span>Glossaire</span></a>
+    <a href="#topology" class="nav-link" data-page="topology" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-topo"/></svg><span>Topologie réseau</span></a>
+    <a href="#protocols" class="nav-link" data-page="protocols" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-proto"/></svg><span>Protocoles</span></a>
+    <a href="#router" class="nav-link" data-page="router" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-router"/></svg><span>Config routeur</span></a>
+    <a href="#switch" class="nav-link" data-page="switch" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-switch"/></svg><span>Config switch</span></a>
+    <a href="#projects" class="nav-link" data-page="projects" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span>Projets</span></a>
+    <a href="#lab" class="nav-link" data-page="lab" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Labo réseau</span><b class="nav-badge" id="navRank">Beginner</b></a>
+    <a href="#dashboard" class="nav-link" data-page="dashboard" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span>Tableau de bord</span></a>
+    <a href="#modern" class="nav-link" data-page="modern" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#d-cloud"/></svg><span>Le netadmin moderne</span></a>
+    <a href="#glossary" class="nav-link" data-page="glossary" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span>Glossaire</span></a>
     <p class="nav-label" data-group="terrain">Terrain</p>
-    <a href="#l3" class="nav-link" data-page="l3" data-group="terrain" title="Raccourci : Alt + L"><svg><use href="#d-firewall"/></svg><span>L3 / Terrain</span></a>
-    <a href="#diag" class="nav-link" data-page="diag" data-group="terrain"><svg><use href="#i-bulb"/></svg><span>Diagnostic guidé</span></a>
-    <a href="#runbooks" class="nav-link" data-page="runbooks" data-group="terrain"><svg><use href="#i-check"/></svg><span>Runbooks</span></a>
-    <a href="#genconfig" class="nav-link" data-page="genconfig" data-group="terrain"><svg><use href="#i-plus"/></svg><span>Générateur de config</span></a>
-    <a href="#equiv" class="nav-link" data-page="equiv" data-group="terrain"><svg><use href="#d-switch"/></svg><span>Équivalences multi-vendor</span></a>
-    <a href="#windows" class="nav-link" data-page="windows" data-group="terrain"><svg><use href="#d-pc"/></svg><span>Windows &amp; Linux admin</span></a>
-    <a href="#routines" class="nav-link" data-page="routines" data-group="terrain"><svg><use href="#i-sun"/></svg><span>Routines</span></a>
-    <a href="#archi" class="nav-link" data-page="archi" data-group="terrain"><svg><use href="#i-grid"/></svg><span>Architectures</span></a>
-    <a href="#sites" class="nav-link" data-page="sites" data-group="terrain"><svg><use href="#i-home"/></svg><span>Mes sites</span></a>
+    <a href="#l3" class="nav-link" data-page="l3" data-group="terrain" title="Raccourci : Alt + L"><svg aria-hidden="true" focusable="false"><use href="#d-firewall"/></svg><span>L3 / Terrain</span></a>
+    <a href="#diag" class="nav-link" data-page="diag" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg><span>Diagnostic guidé</span></a>
+    <a href="#runbooks" class="nav-link" data-page="runbooks" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Procédures d’incident</span></a>
+    <a href="#genconfig" class="nav-link" data-page="genconfig" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span>Générateur de config</span></a>
+    <a href="#equiv" class="nav-link" data-page="equiv" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#d-switch"/></svg><span>Équivalences multi-constructeur</span></a>
+    <a href="#windows" class="nav-link" data-page="windows" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#d-pc"/></svg><span>Windows &amp; Linux admin</span></a>
+    <a href="#routines" class="nav-link" data-page="routines" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span>Routines</span></a>
+    <a href="#archi" class="nav-link" data-page="archi" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span>Architectures</span></a>
+    <a href="#sites" class="nav-link" data-page="sites" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Mes sites</span></a>
   </nav>
 
   <div class="sidebar-foot">
-    <button class="btn btn-ghost btn-small theme-btn" id="themeBtnSide" style="width:100%"><svg><use href="#i-sun"/></svg><span class="theme-btn-label">Mode clair</span></button>
-    <button class="btn btn-ghost btn-small motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations du globe et des schémas" style="width:100%"><svg class="ic-state" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="switch" aria-hidden="true"></span></button>
-    <button class="btn btn-ghost btn-small" id="searchBtnSide" style="width:100%"><svg><use href="#i-search"/></svg><span>Rechercher</span><kbd style="margin-left:auto">Ctrl K</kbd></button>
     <div class="mini-progress">
       <div class="mini-progress-top"><span>Progression Lab</span><b id="navXp">0 XP</b></div>
-      <div class="bar"><i id="navXpBar" style="width:0%"></i></div>
+      <div class="bar" role="progressbar" aria-label="Progression du labo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navXpProgress"><i id="navXpBar" style="width:0%"></i></div>
     </div>
-    <p class="sidebar-note"><svg><use href="#i-info"/></svg>Site compagnon de Cisco Packet Tracer. Il n'exécute pas les fichiers .pkt.</p>
-    <p class="sidebar-rev">RÉV. 2026-12-17 · PASSE 21</p>
+    <div class="sidebar-tools" role="group" aria-label="Préférences">
+    <button class="icon-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label sr-only">Mode clair</span></button>
+    <button class="icon-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg></button>
+    <button class="icon-btn" id="searchBtnSide" type="button" aria-label="Recherche globale (Ctrl+K)" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+    </div>
   </div>
 </aside>
 
 <header class="topbar">
-  <button class="icon-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar"><svg><use href="#i-menu"/></svg></button>
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
   <a href="#home" class="topbar-brand">NETWORK <em>BOX</em></a>
   <span style="display:flex;gap:8px">
-    <button class="icon-btn theme-btn" id="themeBtn" aria-label="Mode clair / vidéoprojecteur"><svg><use href="#i-sun"/></svg></button>
-    <button class="icon-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg></button>
-    <button class="icon-btn" id="searchBtnTop" aria-label="Recherche globale (Ctrl+K)"><svg><use href="#i-search"/></svg></button>
-    <a href="#calculator" class="icon-btn" aria-label="Calculateur IP"><svg><use href="#i-calc"/></svg></a>
+    <button class="icon-btn theme-btn" id="themeBtn" aria-label="Mode clair / vidéoprojecteur"><svg aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+    <button class="icon-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg aria-hidden="true" focusable="false" class="ic-state" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg aria-hidden="true" focusable="false" class="ic-alt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg></button>
+    <button class="icon-btn" id="searchBtnTop" aria-label="Recherche globale (Ctrl+K)"><svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg></button>
+    <a href="#calculator" class="icon-btn" aria-label="Calculateur IP"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg></a>
   </span>
 </header>
 <div class="scrim" id="scrim"></div>
 
 <!-- ===================== CONTENU ===================== -->
-<main class="main" id="main">
+<main class="main" id="main" tabindex="-1">
 
   <!-- ========== ACCUEIL ========== -->
   <section class="page" id="page-home" data-title="Accueil">
@@ -1902,12 +1998,12 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
             <a class="btn" href="#switch">Configurer un trunk 802.1Q</a>
           </div>
         </div>
-        <div class="globe-wrap">
+        <div class="globe-wrap"><p class="globe-legend"><span class="legend-dot" aria-hidden="true"></span>Liaisons entre grandes villes</p>
           <canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
         </div>
       </div>
       <figure class="topo-hero">
-        <figcaption><span class="fig-t">Bungalow LAN</span></figcaption>
+        <figcaption><span class="fig-t">Bungalow LAN — quatre postes, un switch, une passerelle</span></figcaption>
         <div class="topo-grid">
           <ul class="pc-list" aria-label="Postes du réseau">
             <li>PC-10</li><li>PC-11</li><li>PC-12</li><li>PC-13</li>
@@ -1919,7 +2015,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
             <p class="sub"><span class="tk">VLAN 1</span></p></div>
           <div class="topo-node"><b>R1</b><span>Passerelle<br><span class="ip">Gi0/0</span> · <span class="ip">192.168.1.1</span></span></div>
         </div>
-        <p class="topo-foot"><span><span class="ip">192.168.1.0/24</span> · 254 hôtes utilisables</span><span class="line-legend"><span class="legend-line dash" aria-hidden="true"></span>pointillé : uplink routé</span></p>
+        <p class="topo-foot"><span><span class="ip">192.168.1.0/24</span> · 254 hôtes utilisables</span><span class="line-legend"><span class="legend-line dash" aria-hidden="true"></span>pointillé : uplink routé</span><span class="line-legend"><span class="legend-dot" aria-hidden="true"></span>point cyan : trafic animé</span></p>
       </figure>
     </div>
 
@@ -1928,25 +2024,27 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <button type="button" class="gate" data-gate="etude">
           <h3>Étude — comprendre</h3>
           <p>Protocoles, commandes IOS, calculateur IP et fiches de cours : on apprend et on s'entraîne avant de toucher au réseau.</p>
+          <span class="gate-go">Voir les modules d’étude <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="gate" data-gate="terrain">
           <h3>Terrain — agir</h3>
-          <p>Fiches L3, diagnostic guidé, runbooks, générateur de config et équivalences multi-vendor : la commande exacte, sans théorie, pendant l'incident.</p>
+          <p>Fiches L3, diagnostic guidé, procédures d’incident, générateur de config et équivalences multi-constructeur : la commande exacte, sans théorie, pendant l'incident.</p>
+          <span class="gate-go">Voir les modules terrain <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
       </div>
       <div class="glass card reveal" style="margin-top:20px">
-        <div class="card-head"><h3>Parcours conseillé</h3><span class="muted small">Par où commencer ?</span></div>
+        <div class="card-head"><h3>Parcours conseillé</h3><a class="btn btn-sunset btn-small" href="#topology">Commencer l’étape 1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         <p class="muted" style="margin-bottom:12px">Cinq étapes, dans l'ordre, pour passer de zéro à un premier lab complet.</p>
         <div class="btn-row">
           <a class="btn btn-ghost" href="#topology"><span>1 · Topologies</span></a>
           <span class="muted">→</span>
           <a class="btn btn-ghost" href="#protocols"><span>2 · Protocoles</span></a>
           <span class="muted">→</span>
-          <a class="btn btn-ghost" href="#calculator"><span>3 · IP Calculator</span></a>
+          <a class="btn btn-ghost" href="#calculator"><span>3 · Calculateur IP</span></a>
           <span class="muted">→</span>
           <a class="btn btn-ghost" href="#commands"><span>4 · Commandes &amp; Configs</span></a>
           <span class="muted">→</span>
-          <a class="btn btn-ghost" href="#lab"><span>5 · Network Lab</span></a>
+          <a class="btn btn-ghost" href="#lab"><span>5 · Labo réseau</span></a>
         </div>
       </div>
       <div class="section-head reveal">
@@ -1958,7 +2056,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
       <div class="module-grid" id="moduleGrid"></div>
 
       <div class="pt-note glass reveal">
-        <div class="pt-note-ico"><svg><use href="#i-info"/></svg></div>
+        <div class="pt-note-ico"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg></div>
         <div>
           <h3>Network Box &amp; Cisco Packet Tracer</h3>
           <p>Network Box est un <strong>compagnon d'apprentissage</strong> : il vous aide à préparer, comprendre et documenter vos maquettes. Les configurations se saisissent dans Cisco Packet Tracer (ou sur du vrai matériel). Le site n'ouvre pas les fichiers <code>.pkt</code> et ne simule pas d'équipements Cisco. Les données du dashboard et des projets sont des <strong>exemples de démonstration</strong>, signalés comme tels.</p>
@@ -1973,9 +2071,9 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
       <div class="section-head reveal">
         <p class="eyebrow">Tour de contrôle du réseau</p>
         <h1>Tableau de bord <span class="grad">réseau</span></h1>
-        <p>Inventaire calculé à partir des projets enregistrés sur cette page. Cliquez sur un statut pour le basculer Online/Offline.</p>
+        <p>Inventaire calculé à partir des projets enregistrés sur cette page. Cliquez sur un statut pour le basculer En ligne / Hors ligne.</p>
       </div>
-      <div class="demo-banner reveal"><svg><use href="#i-info"/></svg><span><strong>Données de démonstration</strong> : les chiffres proviennent des projets d'exemple (et de ceux que vous ajoutez). Ce ne sont pas des mesures d'un réseau réel.</span><button class="btn btn-small btn-ghost" id="resetStatus"><svg><use href="#i-refresh"/></svg>Réinitialiser les statuts</button></div>
+      <div class="demo-banner reveal"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>Données de démonstration</strong> : les chiffres proviennent des projets d'exemple (et de ceux que vous ajoutez). Ce ne sont pas des mesures d'un réseau réel.</span><button class="btn btn-small btn-ghost" id="resetStatus"><svg aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Réinitialiser les statuts</button></div>
 
       <div class="stats-grid" id="statsGrid"></div>
 
@@ -1985,7 +2083,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
           <div class="chart" id="chartTypes"></div>
         </div>
         <div class="glass card reveal">
-          <div class="card-head"><h3>Disponibilité</h3><span class="muted small">Online / Offline</span></div>
+          <div class="card-head"><h3>Disponibilité</h3><span class="muted small">En ligne / Hors ligne</span></div>
           <div class="donut-wrap" id="chartStatus"></div>
         </div>
         <div class="glass card reveal">
@@ -2004,14 +2102,14 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
           <div class="inline-filters">
             <div class="chips" id="invTypeChips"></div>
             <select id="invStatus" class="select" aria-label="Filtrer par statut">
-              <option value="all">Tous statuts</option><option value="online">Online</option><option value="offline">Offline</option>
+              <option value="all">Tous statuts</option><option value="online">En ligne</option><option value="offline">Hors ligne</option>
             </select>
           </div>
         </div>
         <div class="inventory" id="inventory"></div>
       </div>
 
-      <div class="section-head small reveal"><h3>Derniers projets</h3><a href="#projects" class="link">Tous les projets <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="section-head small reveal"><h3>Derniers projets</h3><a href="#projects" class="link">Tous les projets <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
       <div class="latest-grid" id="latestProjects"></div>
     </div>
   </section>
@@ -2024,10 +2122,10 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <h1>Topologie <span class="grad">réseau</span></h1>
         <p>Sept architectures de référence. Survolez un équipement pour voir ses liens et son adressage d'exemple.</p>
       </div>
-      <div class="tabs reveal" id="topoTabs" role="tablist"></div>
+      <div class="tabs reveal" id="topoTabs" role="tablist" aria-label="Types de topologie"></div>
       <div class="topo-layout">
         <div class="glass topo-stage reveal">
-          <svg id="topoSvg" viewBox="0 0 800 420" role="img" aria-label="Schéma de topologie"></svg>
+          <svg aria-hidden="true" focusable="false" id="topoSvg" viewBox="0 0 800 420" role="img" aria-label="Schéma de topologie"></svg>
           <div class="topo-legend" id="topoLegend"></div>
           <div class="tooltip" id="topoTip"></div>
         </div>
@@ -2054,7 +2152,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <div class="card-head"><h3>Le voyage d'un paquet</h3><span class="muted small">PC → Switch → Routeur → Internet</span></div>
         <p class="muted" style="margin-bottom:14px">Suivez un paquet qui quitte le PC pour rejoindre Internet (8.8.8.8). À chaque étape, le paquet est transformé : regardez ce qui change.</p>
         <div class="pkt-wrap">
-          <svg id="pktSvg" viewBox="0 0 800 240" role="img" aria-label="Voyage d'un paquet du PC vers Internet">
+          <svg aria-hidden="true" focusable="false" id="pktSvg" viewBox="0 0 800 240" role="img" aria-label="Voyage d'un paquet du PC vers Internet">
             <line class="t-link" x1="90" y1="100" x2="300" y2="100"/>
             <line class="t-link" x1="300" y1="100" x2="510" y2="100"/>
             <line class="t-link" x1="510" y1="100" x2="710" y2="100"/>
@@ -2123,7 +2221,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <p>Syntaxe, utilité, exemple concret et copie en un clic. Astuce : appuyez sur <kbd>/</kbd> pour rechercher.</p>
       </div>
       <div class="toolbar reveal">
-        <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="cmdSearch" placeholder="Rechercher une commande (ex : vlan, ospf, nat…)" autocomplete="off"></label>
+        <label class="search"><svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input type="search" id="cmdSearch" aria-label="Rechercher une commande" placeholder="Rechercher une commande (ex : vlan, ospf, nat…)" autocomplete="off"></label>
         <div class="chips" id="cmdChips"></div>
       </div>
       <p class="result-count" id="cmdCount"></p>
@@ -2137,7 +2235,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
           <span class="ios-prompt" id="iosPrompt">Router&gt;</span>
           <input id="iosInput" type="text" placeholder="Tapez une commande… ( ? pour l’aide )" autocomplete="off" spellcheck="false" aria-label="Commande IOS">
           <button class="btn btn-ghost btn-small" type="button" id="iosHelpBtn" title="Aide du mode courant">?</button>
-          <button class="btn btn-ghost btn-small" type="button" id="iosResetBtn"><svg><use href="#i-refresh"/></svg><span>Réinitialiser</span></button>
+          <button class="btn btn-ghost btn-small" type="button" id="iosResetBtn"><svg aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><span>Réinitialiser</span></button>
         </div>
         <div class="chips" style="margin-top:12px">
           <button type="button" class="chip ios-ex" data-cmd="enable">enable</button>
@@ -2181,8 +2279,8 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
           </div>
           <p class="form-error" id="calcError" role="alert"></p>
           <div class="btn-row">
-            <button class="btn btn-sunset" type="submit"><svg><use href="#i-calc"/></svg><span>Calculer</span></button>
-            <button class="btn btn-ghost" type="button" id="calcExample"><svg><use href="#i-refresh"/></svg><span>Exemple aléatoire</span></button>
+            <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Calculer</span></button>
+            <button class="btn btn-ghost" type="button" id="calcExample"><svg aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><span>Exemple aléatoire</span></button>
           </div>
         </form>
 
@@ -2201,7 +2299,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
           <label class="field"><span>Réseau de départ</span><input id="cNet" value="10.0.0.0/16" placeholder="10.0.0.0/16"></label>
           <label class="field"><span>Grand préfixe /Y</span><input id="cParent" type="number" min="0" max="32" value="16"></label>
           <label class="field"><span>Petit préfixe /X</span><input id="cChild" type="number" min="0" max="32" value="19"></label>
-          <button class="btn btn-sunset" type="submit"><svg><use href="#i-calc"/></svg><span>Compter</span></button>
+          <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Compter</span></button>
         </form>
         <div class="chips" style="margin-top:14px" id="countExamples">
           <button type="button" class="chip" data-parent="16" data-child="19">/19 dans un /16 → 8</button>
@@ -2224,7 +2322,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
             <select id="sMode" class="select"><option value="subnets">Nombre de sous-réseaux</option><option value="hosts">Hôtes par sous-réseau</option><option value="prefix">Nouveau préfixe (/)</option></select>
           </label>
           <label class="field"><span id="sValLabel">Nombre de sous-réseaux</span><input id="sVal" type="number" min="1" value="4"></label>
-          <button class="btn btn-sunset" type="submit"><svg><use href="#i-grid"/></svg><span>Découper</span></button>
+          <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span>Découper</span></button>
         </form>
         <p class="form-error" id="subnetError" role="alert"></p>
         <div id="subnetSummary"></div>
@@ -2253,7 +2351,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <form class="subnet-form" id="ipv6Form" autocomplete="off">
           <label class="field"><span>Adresse IPv6</span><input id="v6Addr" value="2001:db8::1" placeholder="2001:db8::1"></label>
           <label class="field"><span>Préfixe /</span><input id="v6Prefix" type="number" min="0" max="128" value="64"></label>
-          <button class="btn btn-sunset" type="submit"><svg><use href="#i-calc"/></svg><span>Calculer</span></button>
+          <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Calculer</span></button>
         </form>
         <p class="form-error" id="ipv6Error" role="alert"></p>
         <div id="ipv6Answer"></div>
@@ -2273,18 +2371,18 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
           <form class="subnet-form" id="vlsmForm" autocomplete="off">
             <label class="field"><span>Adresse réseau</span><input id="vlsmAddr" placeholder="192.168.10.0"></label>
             <label class="field"><span>Préfixe /</span><input id="vlsmPrefix" type="number" min="0" max="32" placeholder="25"></label>
-            <button class="btn btn-sunset" type="submit"><svg><use href="#i-check"/></svg><span>Vérifier</span></button>
+            <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Vérifier</span></button>
           </form>
           <p class="form-error" id="vlsmError" role="alert"></p>
           <div id="vlsmFeedback"></div>
-          <div class="btn-row" style="margin-top:12px"><button class="btn btn-ghost" type="button" id="vlsmReset"><svg><use href="#i-refresh"/></svg><span>Recommencer</span></button><button class="btn btn-ghost" type="button" id="vlsmNewRandom" hidden><svg><use href="#i-refresh"/></svg><span>Nouvel exercice aléatoire</span></button></div>
+          <div class="btn-row" style="margin-top:12px"><button class="btn btn-ghost" type="button" id="vlsmReset"><svg aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><span>Recommencer</span></button><button class="btn btn-ghost" type="button" id="vlsmNewRandom" hidden><svg aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><span>Nouvel exercice aléatoire</span></button></div>
         </div>
         <div id="vlsmPlan" hidden>
           <p class="muted" style="margin-bottom:12px">Saisissez un réseau parent et vos besoins en hôtes : le planificateur découpe sans gaspillage, du plus gros besoin au plus petit.</p>
           <form class="subnet-form" id="vlsmPlanForm" autocomplete="off">
             <label class="field"><span>Réseau parent</span><input id="vlsmPlanNet" value="192.168.10.0/24" placeholder="192.168.10.0/24"></label>
             <label class="field"><span>Besoins en hôtes (un par ligne, ou séparés par des virgules)</span><textarea id="vlsmPlanNeeds" rows="3" placeholder="100&#10;50&#10;20"></textarea></label>
-            <button class="btn btn-sunset" type="submit"><svg><use href="#i-calc"/></svg><span>Planifier</span></button>
+            <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Planifier</span></button>
           </form>
           <p class="form-error" id="vlsmPlanError" role="alert"></p>
           <div id="vlsmPlanOut"></div>
@@ -2333,7 +2431,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
             <tr><td>Lien-local (APIPA)</td><td><code>169.254.0.0/16</code></td><td>169.254.0.0 – 169.254.255.255</td></tr>
           </tbody>
         </table></div>
-        <div class="btn-row" style="margin-top:16px"><button class="btn btn-sunset" type="button" id="cheatPrint"><svg><use href="#i-copy"/></svg><span>Imprimer l'anti-sèche</span></button></div>
+        <div class="btn-row" style="margin-top:16px"><button class="btn btn-sunset" type="button" id="cheatPrint"><svg aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span>Imprimer l'anti-sèche</span></button></div>
         <p class="muted small" style="margin-top:10px">L'impression ne sort que cette fiche (fond blanc, texte noir) : le menu latéral et le reste de la page sont masqués.</p>
       </div>
 
@@ -2342,7 +2440,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <p class="muted" style="margin-bottom:12px">Collez une adresse MAC dans n'importe quel format : l'outil affiche les trois écritures. Cliquez sur un format pour le copier.</p>
         <form class="subnet-form" id="macForm" autocomplete="off">
           <label class="field"><span>Adresse MAC</span><input id="macIn" placeholder="AA-BB-CC-DD-EE-FF" spellcheck="false"></label>
-          <button class="btn btn-sunset" type="submit"><svg><use href="#i-copy"/></svg><span>Convertir</span></button>
+          <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span>Convertir</span></button>
         </form>
         <p class="form-error" id="macError" role="alert"></p>
         <div id="macOut" style="margin-top:12px"></div>
@@ -2353,7 +2451,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <p class="muted" style="margin-bottom:12px">Saisissez 2 à 4 sous-réseaux en CIDR (un par ligne). L'outil donne la plus petite route qui les couvre, avec son masque wildcard.</p>
         <form class="subnet-form" id="supernetForm" autocomplete="off">
           <label class="field"><span>Sous-réseaux (un par ligne)</span><textarea id="supernetIn" rows="4" placeholder="192.168.0.0/25&#10;192.168.0.128/25"></textarea></label>
-          <button class="btn btn-sunset" type="submit"><svg><use href="#i-calc"/></svg><span>Agréger</span></button>
+          <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Agréger</span></button>
         </form>
         <p class="form-error" id="supernetError" role="alert"></p>
         <div id="supernetOut" style="margin-top:12px"></div>
@@ -2400,13 +2498,13 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <p>Projets d'exemple documentés (objectifs, équipements, plan d'adressage, configurations, résultats). Ajoutez les vôtres : ils sont enregistrés dans votre navigateur.</p>
       </div>
       <div class="toolbar reveal">
-        <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="projSearch" placeholder="Rechercher un projet…" autocomplete="off"></label>
+        <label class="search"><svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input type="search" id="projSearch" aria-label="Rechercher un projet" placeholder="Rechercher un projet…" autocomplete="off"></label>
         <div class="chips" id="projChips"></div>
       </div>
       <div class="toolbar-actions reveal">
-        <button class="btn btn-sunset" id="addProjectBtn"><svg><use href="#i-plus"/></svg><span>Ajouter un projet</span></button>
-        <button class="btn btn-ghost" id="exportProjects"><svg><use href="#i-download"/></svg><span>Exporter mes projets</span></button>
-        <label class="btn btn-ghost" for="importProjects"><svg><use href="#i-upload"/></svg><span>Importer (JSON)</span></label>
+        <button class="btn btn-sunset" id="addProjectBtn"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span>Ajouter un projet</span></button>
+        <button class="btn btn-ghost" id="exportProjects"><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Exporter mes projets</span></button>
+        <label class="btn btn-ghost" for="importProjects"><svg aria-hidden="true" focusable="false"><use href="#i-upload"/></svg><span>Importer (JSON)</span></label>
         <input type="file" id="importProjects" accept="application/json,.json" hidden>
       </div>
       <p class="result-count" id="projCount"></p>
@@ -2416,8 +2514,8 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <p class="muted" style="margin-bottom:12px">Un clic, un labo complet à reproduire dans Packet Tracer : topologie, plan d’adressage calculé et tâches à réaliser. Chaque génération est différente — réseau de base, nombre de PC, adresses, VLAN et lien /30 sont tirés au sort. Choisis ton niveau : le lab s’adapte (VLAN, routage, OSPF, panne à trouver). Rien n’est enregistré : c’est un brouillon à usage unique, il ne touche pas à vos projets.</p>
         <div class="chips" id="labGenLevels" style="margin-bottom:12px"></div>
         <div class="btn-row">
-          <button class="btn btn-sunset" id="labGenBtn"><svg><use href="#i-flask"/></svg><span>Générer un lab</span></button>
-          <button class="btn btn-ghost" id="labGenCopy" disabled><svg><use href="#i-download"/></svg><span>Copier le lab</span></button>
+          <button class="btn btn-sunset" id="labGenBtn"><svg aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Générer un lab</span></button>
+          <button class="btn btn-ghost" id="labGenCopy" disabled><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Copier le lab</span></button>
         </div>
         <div id="labGenOut" style="margin-top:14px"></div>
       </div>
@@ -2437,8 +2535,8 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
       </div>
       <div class="chips reveal" id="tsChips"></div>
       <div id="tsList"></div>
-      <p class="muted reveal" style="margin-top:18px">Besoin d’une procédure pas à pas côté utilisateur, avec les commandes exactes ? <a href="#runbooks" class="link">Ouvrir les runbooks d’incident <svg><use href="#i-arrow"/></svg></a></p>
-      <p class="muted reveal" style="margin-top:10px">Pour voir ce qui circule réellement sur le fil (paquets, poignée de main TCP, erreurs DNS), voir <a href="#modern" class="link">la section Wireshark de la page Le netadmin moderne <svg><use href="#i-arrow"/></svg></a></p>
+      <p class="muted reveal" style="margin-top:18px">Besoin d’une procédure pas à pas côté utilisateur, avec les commandes exactes ? <a href="#runbooks" class="link">Ouvrir les procédures d’incident <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
+      <p class="muted reveal" style="margin-top:10px">Pour voir ce qui circule réellement sur le fil (paquets, poignée de main TCP, erreurs DNS), voir <a href="#modern" class="link">la section Wireshark de la page Le netadmin moderne <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
@@ -2448,7 +2546,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
       <div class="section-head reveal">
         <p class="eyebrow">S'entraîner</p>
         <h1>Labo <span class="grad">réseau</span></h1>
-        <p>Exercices pratiques, scénarios de configuration et dépannage. Gagnez de l'XP pour passer de Beginner à Expert. Votre progression est enregistrée localement.</p>
+        <p>Exercices pratiques, scénarios de configuration et dépannage. Gagnez de l'XP pour passer de Débutant à Expert. Votre progression est enregistrée localement.</p>
       </div>
 
       <div class="lab-progress glass reveal" id="labProgress"></div>
@@ -2457,7 +2555,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <div class="card-head"><h3>Mode examen chronométré</h3><span class="muted small">30 minutes · score à la fin</span></div>
         <p class="muted" style="margin-bottom:12px">Lancez le chronomètre, répondez aux exercices ci-dessous, puis terminez l'examen (ou attendez la fin du temps) pour voir votre score de session. Votre XP et votre progression habituelle ne changent pas : l'examen ne fait que compter les réussites de la session.</p>
         <div class="btn-row">
-          <button class="btn btn-sunset" id="examStart"><svg><use href="#i-flask"/></svg><span>Démarrer l'examen (30 min)</span></button>
+          <button class="btn btn-sunset" id="examStart"><svg aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Démarrer l'examen (30 min)</span></button>
           <button class="btn btn-ghost" id="examStop" disabled>Terminer l'examen</button>
           <span class="exam-timer" id="examTimer">30:00</span>
         </div>
@@ -2470,7 +2568,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <div class="card-head"><h3>Drill express</h3><span class="muted small">10 questions · 60 secondes · sans aide</span></div>
         <p class="muted" style="margin-bottom:12px">Un sprint de subnetting contre la montre : adresse réseau, broadcast, dernière adresse utilisable ou nouveau préfixe. Chaque bonne réponse allonge votre série. Votre meilleur score est enregistré localement.</p>
         <div class="btn-row">
-          <button class="btn btn-sunset" id="drillStart"><svg><use href="#i-flask"/></svg><span>Démarrer le drill (60 s)</span></button>
+          <button class="btn btn-sunset" id="drillStart"><svg aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Démarrer le drill (60 s)</span></button>
           <span class="exam-timer" id="drillTimer">01:00</span>
           <span class="muted small" id="drillMeta" style="align-self:center">Question 0/10 · Série 0 · Record : 0/10</span>
         </div>
@@ -2489,7 +2587,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <div class="card-head"><h3>Drill Ports &amp; couches OSI</h3><span class="muted small">60 secondes · QCM · ports &amp; services</span></div>
         <p class="muted" style="margin-bottom:12px">Un sprint contre la montre sur les 23 ports à connaître, dans les deux sens (le service → le port, le port → le service), plus quelques questions sur les couches OSI. Même table que « Ports à connaître par cœur ».</p>
         <div class="btn-row">
-          <button class="btn btn-sunset" id="pdStart"><svg><use href="#i-flask"/></svg><span>Démarrer le drill ports (60 s)</span></button>
+          <button class="btn btn-sunset" id="pdStart"><svg aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Démarrer le drill ports (60 s)</span></button>
           <span class="exam-timer" id="pdTimer">01:00</span>
           <span class="muted small" id="pdMeta" style="align-self:center">Question 0 · Score 0 · Record : 0</span>
         </div>
@@ -2503,17 +2601,17 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
 
       <div class="glass card reveal" id="progCard" style="margin-bottom:18px">
         <div class="card-head"><h3>Ma progression</h3><span class="muted small">Sauvegarde locale</span></div>
-        <p class="muted" style="margin-bottom:12px">Exportez vos XP du Lab, les statuts d’équipements du Dashboard, vos projets personnels, le durcissement Windows, le journal des changements et le record du drill dans un fichier JSON. Importez-le plus tard pour tout retrouver, même dans un autre navigateur. L’import remplace vos données actuelles : une confirmation est demandée avant.</p>
+        <p class="muted" style="margin-bottom:12px">Exportez vos XP du Lab, les statuts d’équipements du tableau de bord, vos projets personnels, le durcissement Windows, le journal des changements et le record du drill dans un fichier JSON. Importez-le plus tard pour tout retrouver, même dans un autre navigateur. L’import remplace vos données actuelles : une confirmation est demandée avant.</p>
         <div class="btn-row">
-          <button class="btn btn-sunset" id="progExport"><svg><use href="#i-download"/></svg><span>Exporter ma progression</span></button>
-          <label class="btn btn-ghost" for="progImport"><svg><use href="#i-upload"/></svg><span>Importer (JSON)</span></label>
+          <button class="btn btn-sunset" id="progExport"><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Exporter ma progression</span></button>
+          <label class="btn btn-ghost" for="progImport"><svg aria-hidden="true" focusable="false"><use href="#i-upload"/></svg><span>Importer (JSON)</span></label>
           <input type="file" id="progImport" accept="application/json,.json" hidden>
         </div>
         <p class="muted small" id="progStatus" style="margin-top:10px"></p>
       </div>
 
       <div class="toolbar reveal">
-        <div class="tabs" id="labLevels"></div>
+        <div class="tabs" id="labLevels" role="tablist" aria-label="Niveaux du labo"></div>
         <div class="chips" id="labCats"></div>
       </div>
       <div class="lab-grid" id="labGrid"></div>
@@ -2522,15 +2620,15 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
 
 
   <!-- ========== RUNBOOKS ========== -->
-  <section class="page" id="page-runbooks" data-title="Runbooks">
+  <section class="page" id="page-runbooks" data-title="Procédures d’incident">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Sur le terrain</p>
-        <h1>Runbooks <span class="grad">d’incident</span></h1>
+        <h1>Procédures <span class="grad">d’incident</span></h1>
         <p>Quand un utilisateur appelle : cinq vérifications, dans l’ordre, avec la commande exacte et ce que le résultat veut dire. Si les cinq checks ne suffisent pas, la fiche dit à qui escalader — ne pas improviser sur la production.</p>
       </div>
-      <div class="tabs reveal" role="navigation" aria-label="Sections runbooks">
-        <a class="tab" href="#rbList" data-scroll="rbList">1 · Runbooks</a>
+      <div class="tabs reveal" role="navigation" aria-label="Sections des procédures">
+        <a class="tab" href="#rbList" data-scroll="rbList">1 · Procédures</a>
         <a class="tab" href="#rbBackup" data-scroll="rbBackup">2 · Sauvegarde &amp; journal</a>
         <a class="tab" href="#rbMonitor" data-scroll="rbMonitor">3 · Supervision</a>
         <a class="tab" href="#rbCable" data-scroll="rbCable">4 · Câblage &amp; modèles</a>
@@ -2543,7 +2641,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <p style="margin-bottom:14px">Règle d’or : on ne touche jamais à un équipement de production sans une sauvegarde récente et un retour en arrière écrit. Une sauvegarde TFTP part en clair sur le réseau : ne l’utiliser que sur un LAN de confiance, jamais à travers Internet.</p>
         <div id="rbBackupCode"></div>
         <div id="rbArchiveCode" style="margin-top:16px"></div>
-        <div class="tip"><svg><use href="#i-info"/></svg><span>Après une restauration, la configuration fusionne dans la running-config : vérifiez avec <code>show running-config</code>, puis <code>copy running-config startup-config</code> pour la rendre durable. Un <code>reload</code> sans sauvegarde efface tout le travail non enregistré.</span></div>
+        <div class="tip"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Après une restauration, la configuration fusionne dans la running-config : vérifiez avec <code>show running-config</code>, puis <code>copy running-config startup-config</code> pour la rendre durable. Un <code>reload</code> sans sauvegarde efface tout le travail non enregistré.</span></div>
         <h4 style="margin:22px 0 10px">Journal des changements</h4>
         <p class="muted" style="margin-bottom:14px">Chaque changement noté ici, avec son retour en arrière. Le journal est stocké dans votre navigateur (localStorage, clé <code>np_changelog</code>) : il survit au rechargement de la page et reste sur votre machine.</p>
         <div class="form-grid">
@@ -2553,8 +2651,8 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
           <label class="field full"><span>Retour en arrière (rollback)</span><input id="rbLogRollback" placeholder="Ex : no vlan 20, ou restaurer R1-2026-11-16.cfg" autocomplete="off"></label>
         </div>
         <div class="btn-row">
-          <button class="btn btn-sunset" type="button" id="rbLogAdd"><svg><use href="#i-plus"/></svg><span>Ajouter au journal</span></button>
-          <button class="btn btn-danger" type="button" id="rbLogClear"><svg><use href="#i-trash"/></svg><span>Vider le journal</span></button>
+          <button class="btn btn-sunset" type="button" id="rbLogAdd"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span>Ajouter au journal</span></button>
+          <button class="btn btn-danger" type="button" id="rbLogClear"><svg aria-hidden="true" focusable="false"><use href="#i-trash"/></svg><span>Vider le journal</span></button>
         </div>
         <p class="muted small" id="rbLogCount" style="margin-top:12px"></p>
         <div class="table-wrap" id="rbLogTable"></div>
@@ -2735,7 +2833,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <h1>Le netadmin <span class="grad">moderne</span></h1>
         <p>QoS, VPN, AAA, lecture de paquets, automatisation et cloud : ce que touche un administrateur réseau junior une fois les bases en place. Le périmètre du site reste l’apprentissage et l’administration réseau au quotidien — les quatre sujets de cette page sont des <b>intros</b> : ils montrent ce qui existe et comment commencer, sans prétendre couvrir le sujet.</p>
       </div>
-      <div class="demo-banner reveal"><svg><use href="#i-info"/></svg><span><strong>Intros, pas des cours complets</strong> : chaque section est étiquetée comme telle. Les commandes IOS ci-dessous sont standard ; un détail marqué <span class="demo-tag">à vérifier</span> dépend de la version d’IOS ou du modèle d’équipement — testez toujours en labo avant la production.</span></div>
+      <div class="demo-banner reveal"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>Intros, pas des cours complets</strong> : chaque section est étiquetée comme telle. Les commandes IOS ci-dessous sont standard ; un détail marqué <span class="demo-tag">à vérifier</span> dépend de la version d’IOS ou du modèle d’équipement — testez toujours en labo avant la production.</span></div>
 
       <div class="tabs reveal" role="navigation" aria-label="Sections du netadmin moderne">
         <a class="tab" href="#modernSec" data-scroll="modernSec">1 · QoS, VPN &amp; AAA</a>
@@ -2906,7 +3004,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <p>Les termes essentiels des réseaux, expliqués simplement avec un exemple concret.</p>
       </div>
       <div class="toolbar reveal">
-        <label class="search big"><svg><use href="#i-search"/></svg><input type="search" id="glossSearch" placeholder="Rechercher un terme (ex : NAT, passerelle, OSI…)" autocomplete="off"></label>
+        <label class="search big"><svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input type="search" id="glossSearch" aria-label="Rechercher un terme du glossaire" placeholder="Rechercher un terme (ex : NAT, passerelle, OSI…)" autocomplete="off"></label>
         <div class="chips" id="glossChips"></div>
       </div>
       <div class="alpha" id="glossAlpha"></div>
@@ -2922,9 +3020,9 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
           </span>
         </button>
         <div class="btn-row" style="margin-top:14px">
-          <button class="btn btn-sunset" id="fcKnow"><svg><use href="#i-check"/></svg><span>Je sais</span></button>
-          <button class="btn btn-ghost" id="fcReview"><svg><use href="#i-refresh"/></svg><span>À revoir</span></button>
-          <button class="btn btn-ghost" id="fcShuffle"><svg><use href="#i-refresh"/></svg><span>Mélanger</span></button>
+          <button class="btn btn-sunset" id="fcKnow"><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Je sais</span></button>
+          <button class="btn btn-ghost" id="fcReview"><svg aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><span>À revoir</span></button>
+          <button class="btn btn-ghost" id="fcShuffle"><svg aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><span>Mélanger</span></button>
         </div>
         <p class="muted small" id="fcScore" style="margin-top:10px">Maîtrisées cette session : 0</p>
       </div>
@@ -2941,9 +3039,9 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <h1>L3 / <span class="grad">Terrain</span></h1>
         <p>Pendant un incident ou un changement : on cherche le symptôme ou la tâche, on copie la commande ou le template, on lit trois lignes au maximum. Pas de cours ici, la théorie est dans les autres pages. Raccourci depuis n’importe quelle page : <kbd>Alt</kbd> + <kbd>L</kbd>.</p>
       </div>
-      <div class="demo-banner reveal"><svg><use href="#i-info"/></svg><span><strong>Valeurs à valider</strong> : toute fiche qui contient des valeurs proposées porte ce badge. Les champs à remplacer s’écrivent <code>&lt;COMME_CECI&gt;</code> ; les exemples d’adresses utilisent uniquement les plages de documentation (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32) et les AS de documentation (64496–64511). Rien n’est à coller tel quel en production.</span></div>
+      <div class="demo-banner reveal"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>Valeurs à valider</strong> : toute fiche qui contient des valeurs proposées porte ce badge. Les champs à remplacer s’écrivent <code>&lt;COMME_CECI&gt;</code> ; les exemples d’adresses utilisent uniquement les plages de documentation (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32) et les AS de documentation (64496–64511). Rien n’est à coller tel quel en production.</span></div>
       <div class="toolbar reveal">
-        <label class="search big"><svg><use href="#i-search"/></svg><input type="search" id="l3Search" placeholder="Symptôme, tâche ou commande (ex : vlan internet, bgp idle, mtu…)" autocomplete="off" aria-label="Rechercher une fiche L3"></label>
+        <label class="search big"><svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input type="search" id="l3Search" placeholder="Symptôme, tâche ou commande (ex : vlan internet, bgp idle, mtu…)" autocomplete="off" aria-label="Rechercher une fiche L3"></label>
       </div>
       <div class="chips reveal" id="l3Chips" style="margin-bottom:10px"></div>
       <div class="chips reveal" id="l3VendorChips" style="margin-bottom:16px"></div>
@@ -2982,7 +3080,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
   </section>
 
   <!-- ========== ÉQUIVALENCES MULTI-VENDOR ========== -->
-  <section class="page" id="page-equiv" data-title="Équivalences multi-vendor">
+  <section class="page" id="page-equiv" data-title="Équivalences multi-constructeur">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Admin en poste · 4 CLI</p>
@@ -2990,7 +3088,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <p>La même tâche, dans les 4 CLI que l’on croise en PME belge : Cisco IOS, ArubaOS-CX, FortiOS, UniFi / EdgeOS. Quand une tâche n’existe pas en CLI, c’est le chemin dans l’interface qui est donné.</p>
       </div>
       <div class="toolbar reveal">
-        <label class="search big"><svg><use href="#i-search"/></svg><input type="search" id="eqSearch" placeholder="Filtrer les tâches (ex : vlan, arp, ntp…)" autocomplete="off" aria-label="Filtrer les tâches"></label>
+        <label class="search big"><svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input type="search" id="eqSearch" placeholder="Filtrer les tâches (ex : vlan, arp, ntp…)" autocomplete="off" aria-label="Filtrer les tâches"></label>
       </div>
       <div class="chips reveal" id="eqChips" style="margin-bottom:16px"></div>
       <div class="table-wrap reveal"><table class="table equiv-table"><thead><tr id="eqHead"></tr></thead><tbody id="eqBody"></tbody></table></div>
@@ -3031,7 +3129,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
         <h1>Mes <span class="grad">sites</span></h1>
         <p>Définissez vos sites une fois : les fiches Scénarios et le Générateur de config se remplissent avec vos valeurs. Jusqu’à 20 sites, stockés uniquement dans ce navigateur.</p>
       </div>
-      <div class="demo-banner reveal"><svg><use href="#i-info"/></svg><span><strong>Aucun mot de passe ici.</strong> Ce formulaire ne stocke que des données réseau (sous-réseaux, équipements, contacts). Les mots de passe ne s’écrivent nulle part dans Network Box.</span></div>
+      <div class="demo-banner reveal"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>Aucun mot de passe ici.</strong> Ce formulaire ne stocke que des données réseau (sous-réseaux, équipements, contacts). Les mots de passe ne s’écrivent nulle part dans Network Box.</span></div>
       <div class="glass card reveal">
         <div class="card-head"><h3 id="siteFormTitle">Ajouter un site</h3></div>
         <div class="gen-grid">
@@ -3078,6 +3176,7 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
   <footer class="footer">
     <div class="container footer-inner">
       <p><strong>NETWORK BOX</strong> — projet pédagogique indépendant, non affilié à Cisco Systems. Cisco, Cisco IOS et Packet Tracer sont des marques de Cisco Systems, Inc.</p>
+      <p class="muted small">Site compagnon de Cisco Packet Tracer : il n’exécute pas les fichiers .pkt. · RÉV. 2026-12-17</p>
       <p class="muted">HTML5 · CSS3 · JavaScript Vanilla · aucune donnée envoyée sur Internet (stockage local du navigateur uniquement).</p>
     </div>
   </footer>
@@ -3086,8 +3185,8 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
 <!-- ===================== MODALE + TOASTS ===================== -->
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel glass-strong" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="icon-btn modal-close" data-close aria-label="Fermer"><svg><use href="#i-x"/></svg></button>
+  <div class="modal-panel glass-strong" role="dialog" aria-modal="true" aria-label="Fenêtre de détail">
+    <button class="icon-btn modal-close" data-close aria-label="Fermer"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
     <div id="modalBody"></div>
   </div>
 </div>
@@ -3098,8 +3197,8 @@ html[data-theme="light"] .chip.active .n{background:rgba(255,255,255,.25);color:
   <div class="palette-backdrop" data-pal-close></div>
   <div class="palette-panel glass-strong">
     <div class="palette-head">
-      <svg><use href="#i-search"/></svg>
-      <input id="palInput" type="search" placeholder="Rechercher dans tout le site… (pages, commandes, glossaire, projets)" autocomplete="off" aria-label="Recherche globale">
+      <svg aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+      <input id="palInput" type="search" placeholder="Rechercher dans tout le site… (pages, commandes, glossaire, projets)" autocomplete="off" aria-label="Recherche globale" role="combobox" aria-expanded="false" aria-controls="palResults" aria-autocomplete="list">
       <kbd>Échap</kbd>
     </div>
     <div class="palette-results" id="palResults" role="listbox" aria-label="Résultats"></div>
@@ -3167,6 +3266,9 @@ async function copyText(text, btn) {
 
 /* Stockage des textes à copier */
 /* Copie : le texte est stocké directement sur le bouton (data-copytext, encodé) — pas de tableau global qui grossit à chaque rendu. */
+
+const LEVEL_FR={Beginner:'Débutant',Intermediate:'Intermédiaire',Advanced:'Avancé',Expert:'Expert'};
+const levelFr=l=>LEVEL_FR[l]||l;
 const stripPrompts = code => code.split('\n')
   .map(l => l.replace(/^\s*[\w.-]+(\([\w-]+\))?[#>]\s?/, m => (/[#>]\s?$/.test(m) ? '' : m)))
   .filter(l => l.trim() && !/^\s*!/.test(l)).join('\n');
@@ -4216,6 +4318,7 @@ function syncDrawer(){
   const sb=$('#sidebar');
   if(mobile && !open){ sb.setAttribute('inert',''); sb.setAttribute('aria-hidden','true'); }
   else { sb.removeAttribute('inert'); sb.removeAttribute('aria-hidden'); }
+  ['#main','.topbar'].forEach(sel=>{const el=$(sel); if(!el)return; if(mobile&&open)el.setAttribute('inert',''); else el.removeAttribute('inert');});
   $('#menuBtn').setAttribute('aria-expanded', String(open));
   $('#menuBtn').setAttribute('aria-label', open?'Fermer le menu':'Ouvrir le menu');
 }
@@ -4250,7 +4353,8 @@ function initNav() {
   // Filtre persisté (localStorage, clé np_navfilter) : 'all' par défaut.
   const savedFilter = store.get('navfilter', 'all');
   applyNavFilter(['all', 'etude', 'terrain'].includes(savedFilter) ? savedFilter : 'all');
-  window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => { const h=location.hash.slice(1); if(h==='main') return; go(h); });
+  const skip=$('.skip-link'); if(skip) skip.addEventListener('click',e=>{e.preventDefault();const m=$('#main');m.focus({preventScroll:true});m.scrollIntoView({block:'start'});});
   // Sélecteur Tout / Étude / Terrain (sidebar) et portes d'entrée (accueil).
   $$('.nav-filter-btn').forEach(b => b.addEventListener('click', () => applyNavFilter(b.dataset.f)));
   $$('.gate').forEach(b => b.addEventListener('click', () => {
@@ -4263,11 +4367,19 @@ function initNav() {
     if(open){ const first=$('#sidebar .nav-link.active')||$('#sidebar .nav-link'); first && first.focus(); }
   });
   $('#scrim').addEventListener('click', () => closeMenu(true));
+  const mc=$('#menuClose'); if(mc) mc.addEventListener('click',()=>closeMenu(true));
   $$('#sidebar .nav-link').forEach(a => a.addEventListener('click', () => closeMenu(false)));
   matchMedia('(max-width:1024px)').addEventListener('change', syncDrawer);
   syncDrawer();
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeModal(); closeMenu(true); }
+    if (e.key === 'Escape') { if(typeof palOpen!=='undefined'&&palOpen) return; if($('#modal').classList.contains('open')) closeModal(); else closeMenu(true); }
+    if (e.key === 'Tab' && document.body.classList.contains('menu-open')) {
+      const items=$$('#sidebar a[href], #sidebar button').filter(el=>el.offsetParent!==null);
+      if(items.length){const first=items[0],last=items[items.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+        else if(!$('#sidebar').contains(document.activeElement)){e.preventDefault();first.focus();}}
+    }
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
       const s = $('.page.active input[type=search]');
       if (s) { e.preventDefault(); s.focus(); }
@@ -4297,27 +4409,27 @@ function initParticles() {
    ========================================================= */
 function initHome() {
   const mods = [
-    ['dashboard', 'i-grid', 'Tableau de bord', 'Inventaire, statuts Online/Offline et graphiques interactifs.', '#7fd4ff', 'etude'],
-    ['topology', 'i-topo', 'Topologie réseau', 'LAN, WAN, MAN, étoile, maillée, hybride et VLAN expliqués.', '#35c08d', 'etude'],
-    ['protocols', 'i-proto', 'Protocoles', '20 protocoles expliqués pas à pas : DHCP, DNS, HTTP, HTTPS, ARP, TCP, UDP, ICMP, NAT, OSPF, STP, TLS, RIP, BGP, EIGRP, SSH, FTP, SMTP, SNMP, Telnet.', '#7fd4ff', 'etude'],
-    ['calculator', 'i-calc', 'Calculateur IP', 'Calculateur IPv4 et IPv6, outil de subnetting et entraîneur VLSM.', '#ffb454', ''],
-    ['commands', 'i-term', 'Commandes IOS', `${COMMANDS.length} commandes IOS avec syntaxe, exemple et copie.`, '#4a90d9', ''],
-    ['router', 'i-router', 'Config routeur', 'DHCP, statique, OSPF, NAT, ACL, SSH prêts à coller.', '#ff8a7a', 'etude'],
-    ['switch', 'i-switch', 'Config switch', 'VLAN, trunk, access, STP et Port Security.', '#2f6fb2', 'etude'],
-    ['projects', 'i-folder', 'Projets', 'Projets Packet Tracer documentés, et les vôtres.', '#ffb454', 'etude'],
-    ['lab', 'i-flask', 'Labo réseau', `${LAB.length} exercices, de Beginner à Expert.`, '#35c08d', 'etude'],
-    ['troubleshoot', 'i-wrench', 'Dépannage', '6 arbres de décision : ping, DHCP, VLAN, STP, OSPF, NAT.', '#ff7a6b', ''],
-    ['diag', 'i-bulb', 'Diagnostic guidé', 'Symptôme → questions → commandes exactes, sans impasse.', '#ff7a6b', 'terrain'],
-    ['routines', 'i-sun', 'Routines', 'Checklists quotidienne, hebdomadaire et mensuelle de l’admin fiable.', '#35c08d', 'terrain'],
-    ['l3', 'd-firewall', 'L3 / Terrain', '74 fiches de dépannage terrain : diagnostic, cas réalistes et commandes exactes.', '#ff7a6b', 'terrain'],
-    ['equiv', 'd-switch', 'Équivalences multi-vendor', '20 tâches courantes en Cisco, Aruba, FortiOS et UniFi / EdgeOS.', '#4a90d9', 'terrain'],
-    ['archi', 'i-grid', 'Architectures', 'Petit site, multi-sites, campus + calculateur de budget PoE.', '#ffb454', 'terrain'],
-    ['sites', 'i-home', 'Mes sites', 'Tes sites, tes valeurs : les fiches se remplissent toutes seules.', '#a9dcff', 'terrain'],
-    ['genconfig', 'i-plus', 'Générateur de config', 'VLAN, trunk, SVI, DHCP : la config prête à coller, par constructeur.', '#7fd4ff', 'terrain'],
-    ['runbooks', 'i-check', 'Runbooks', '5 procédures d’incident pas à pas, sauvegarde, supervision et câblage.', '#ffb454', 'terrain'],
-    ['windows', 'd-pc', 'Windows & Linux admin', 'AD, DNS/DHCP Windows Server, PowerShell réseau, durcissement et 10 commandes Linux.', '#a9dcff', 'terrain'],
-    ['modern', 'd-cloud', 'Le netadmin moderne', 'QoS, VPN, AAA, Wireshark, Python, Ansible et Azure VNet — les intros du métier.', '#7fd4ff', 'etude'],
-    ['glossary', 'i-book', 'Glossaire', `${GLOSSARY.length} termes réseau avec recherche instantanée.`, '#a9dcff', 'etude']
+    ['dashboard', 'i-grid', 'Tableau de bord', 'Inventaire, statuts en ligne / hors ligne et graphiques interactifs.', '#63bcd2', 'etude'],
+    ['topology', 'i-topo', 'Topologie réseau', 'LAN, WAN, MAN, étoile, maillée, hybride et VLAN expliqués.', '#63bcd2', 'etude'],
+    ['protocols', 'i-proto', 'Protocoles', '20 protocoles expliqués pas à pas : DHCP, DNS, HTTP, HTTPS, ARP, TCP, UDP, ICMP, NAT, OSPF, STP, TLS, RIP, BGP, EIGRP, SSH, FTP, SMTP, SNMP, Telnet.', '#63bcd2', 'etude'],
+    ['calculator', 'i-calc', 'Calculateur IP', 'Calculateur IPv4 et IPv6, outil de subnetting et entraîneur VLSM.', '#63bcd2', ''],
+    ['commands', 'i-term', 'Commandes IOS', `${COMMANDS.length} commandes IOS avec syntaxe, exemple et copie.`, '#63bcd2', ''],
+    ['router', 'i-router', 'Config routeur', 'DHCP, statique, OSPF, NAT, ACL, SSH prêts à coller.', '#63bcd2', 'etude'],
+    ['switch', 'i-switch', 'Config switch', 'VLAN, trunk, access, STP et Port Security.', '#63bcd2', 'etude'],
+    ['projects', 'i-folder', 'Projets', 'Projets Packet Tracer documentés, et les vôtres.', '#63bcd2', 'etude'],
+    ['lab', 'i-flask', 'Labo réseau', `${LAB.length} exercices, de Débutant à Expert.`, '#63bcd2', 'etude'],
+    ['troubleshoot', 'i-wrench', 'Dépannage', '6 arbres de décision : ping, DHCP, VLAN, STP, OSPF, NAT.', '#63bcd2', ''],
+    ['diag', 'i-bulb', 'Diagnostic guidé', 'Symptôme → questions → commandes exactes, sans impasse.', '#63bcd2', 'terrain'],
+    ['routines', 'i-sun', 'Routines', 'Checklists quotidienne, hebdomadaire et mensuelle de l’admin fiable.', '#63bcd2', 'terrain'],
+    ['l3', 'd-firewall', 'L3 / Terrain', '74 fiches de dépannage terrain : diagnostic, cas réalistes et commandes exactes.', '#63bcd2', 'terrain'],
+    ['equiv', 'd-switch', 'Équivalences multi-constructeur', '20 tâches courantes en Cisco, Aruba, FortiOS et UniFi / EdgeOS.', '#63bcd2', 'terrain'],
+    ['archi', 'i-grid', 'Architectures', 'Petit site, multi-sites, campus + calculateur de budget PoE.', '#63bcd2', 'terrain'],
+    ['sites', 'i-home', 'Mes sites', 'Tes sites, tes valeurs : les fiches se remplissent toutes seules.', '#63bcd2', 'terrain'],
+    ['genconfig', 'i-plus', 'Générateur de config', 'VLAN, trunk, SVI, DHCP : la config prête à coller, par constructeur.', '#63bcd2', 'terrain'],
+    ['runbooks', 'i-check', 'Procédures d’incident', '5 procédures d’incident pas à pas, sauvegarde, supervision et câblage.', '#63bcd2', 'terrain'],
+    ['windows', 'd-pc', 'Windows & Linux admin', 'AD, DNS/DHCP Windows Server, PowerShell réseau, durcissement et 10 commandes Linux.', '#63bcd2', 'terrain'],
+    ['modern', 'd-cloud', 'Le netadmin moderne', 'QoS, VPN, AAA, Wireshark, Python, Ansible et Azure VNet — les intros du métier.', '#63bcd2', 'etude'],
+    ['glossary', 'i-book', 'Glossaire', `${GLOSSARY.length} termes réseau avec recherche instantanée.`, '#63bcd2', 'etude']
   ];
   $('#moduleGrid').innerHTML = mods.map(([id, ic, t, d, c, g], i) =>
     `<a href="#${id}" class="module reveal" data-group="${g || ''}" style="--c:${c};transition-delay:${i * 50}ms"><span class="module-ico">${icon(ic)}</span><h3>${t}</h3><p>${d}</p><span class="go">Ouvrir ${icon('i-arrow')}</span></a>`).join('');
@@ -4365,10 +4477,10 @@ function renderDashboard() {
     <div class="stat-sub">${sub ?? `<span><i class="dot on"></i>${o}</span><span><i class="dot off"></i>${list.length - o}</span>`}</div></div>`;
   };
   $('#statsGrid').innerHTML =
-    stat('Routeurs', count(['router']), 'd-router', '#ffb454') +
-    stat('Switches', count(['switch']), 'd-switch', '#7fd4ff') +
+    stat('Routeurs', count(['router']), 'd-router', '#dcc9ab') +
+    stat('Switches', count(['switch']), 'd-switch', '#63bcd2') +
     stat('Ordinateurs (PC + laptops)', count(['pc', 'laptop']), 'd-pc', '#a9dcff') +
-    stat('Serveurs', count(['server']), 'd-server', '#ffb454') +
+    stat('Serveurs', count(['server']), 'd-server', '#dcc9ab') +
     `<div class="stat" style="--c:#4a90d9"><div class="stat-top"><span class="stat-ico">${icon('i-topo')}</span><span class="demo-tag">Démo</span></div><div class="stat-val">${nets}</div><div class="stat-lbl">Réseaux configurés</div><div class="stat-sub"><span>${projs.length} projets</span></div></div>` +
     `<div class="stat" style="--c:#35c08d"><div class="stat-top"><span class="stat-ico">${icon('i-check')}</span><span class="demo-tag">Démo</span></div><div class="stat-val">${on}</div><div class="stat-lbl">Équipements online</div><div class="stat-sub"><span><i class="dot off"></i>${inv.length - on} offline</span></div></div>`;
   // Les valeurs des cartes sont rendues directement (pas d'animation de comptage :
@@ -4383,8 +4495,8 @@ function renderDashboard() {
 
   // Donut statut
   const pct = inv.length ? Math.round(on / inv.length * 100) : 0;
-  $('#chartStatus').innerHTML = donut([{ v: on, c: '#35c08d', l: 'Online', k: 'online' }, { v: inv.length - on, c: '#ff7a6b', l: 'Offline', k: 'offline' }], pct + '%', 'disponibilité') +
-    `<div class="legend"><div><i style="background:#35c08d"></i>Online : <b>${on}</b></div><div><i style="background:#ff7a6b"></i>Offline : <b>${inv.length - on}</b></div><div class="muted small">Total : ${inv.length} équipements</div></div>`;
+  $('#chartStatus').innerHTML = donut([{ v: on, c: '#35c08d', l: 'En ligne', k: 'online' }, { v: inv.length - on, c: '#ff7a6b', l: 'Hors ligne', k: 'offline' }], pct + '%', 'disponibilité') +
+    `<div class="legend"><div><i style="background:#35c08d"></i>En ligne : <b>${on}</b></div><div><i style="background:#ff7a6b"></i>Hors ligne : <b>${inv.length - on}</b></div><div class="muted small">Total : ${inv.length} équipements</div></div>`;
   $$('#chartStatus .seg').forEach(s => s.addEventListener('click', () => { $('#invStatus').value = s.dataset.k; renderInventory(); toast('Inventaire filtré : ' + s.dataset.k); }));
 
   // Sous-réseaux par projet
@@ -4393,7 +4505,7 @@ function renderDashboard() {
   $$('#chartSubnets .hbar').forEach(h => h.addEventListener('click', () => openProject(h.dataset.pid)));
 
   // Santé
-  const state = pct >= 95 ? ['Opérationnel', 'state-ok', '#35c08d'] : pct >= 80 ? ['Dégradé', 'state-warn', '#ffb454'] : ['Critique', 'state-bad', '#ff7a6b'];
+  const state = pct >= 95 ? ['Opérationnel', 'state-ok', '#35c08d'] : pct >= 80 ? ['Dégradé', 'state-warn', '#dcc9ab'] : ['Critique', 'state-bad', '#ff7a6b'];
   const offByType = types.map(t => [t, count([t]).filter(d => !d.online).length]).filter(x => x[1]);
   $('#healthPanel').innerHTML = `<div class="health">${donut([{ v: on, c: state[2] }, { v: inv.length - on, c: 'rgba(255,255,255,.1)' }], pct + '%', '', 'health-ring')}
     <div><div class="health-state ${state[1]}">${state[0]}</div><p class="muted small">Seuils : ≥ 95 % opérationnel, ≥ 80 % dégradé, sinon critique.</p>
@@ -4419,7 +4531,7 @@ function renderInventory() {
   const st = $('#invStatus').value;
   const list = buildInventory().filter(d => (invType === 'all' || d.type === invType) && (st === 'all' || (st === 'online') === d.online));
   $('#inventory').innerHTML = list.length ? list.map(d => `<div class="inv ${d.online ? '' : 'offline'}">${icon(DEVICE[d.type].ico)}<div class="inv-meta"><b>${d.name} · ${DEVICE[d.type].one}</b><small>${esc(d.project)}</small></div>
-    <button class="status-pill ${d.online ? 'on' : 'off'}" data-id="${d.id}" data-on="${d.online}" title="Basculer le statut"><i class="dot ${d.online ? 'on' : 'off'}"></i>${d.online ? 'Online' : 'Offline'}</button></div>`).join('')
+    <button class="status-pill ${d.online ? 'on' : 'off'}" data-id="${d.id}" data-on="${d.online}" title="Basculer le statut"><i class="dot ${d.online ? 'on' : 'off'}"></i>${d.online ? 'En ligne' : 'Hors ligne'}</button></div>`).join('')
     : `<div class="empty" style="grid-column:1/-1"><span class="big">+</span>Aucun équipement ne correspond à ce filtre.</div>`;
   $$('#inventory .status-pill').forEach(b => b.addEventListener('click', () => {
     statusMap[b.dataset.id] = b.dataset.on !== 'true'; store.set('status', statusMap); renderDashboard();
@@ -4465,7 +4577,7 @@ let topoKey = 'lan';
 function initTopology() {
   $('#topoTabs').innerHTML = Object.entries(TOPOLOGIES).map(([k, t]) => `<button class="tab" role="tab" data-k="${k}">${t.name}</button>`).join('');
   $$('#topoTabs .tab').forEach(b => b.addEventListener('click', () => renderTopology(b.dataset.k)));
-  $('#topoLegend').innerHTML = `<span><i></i>Ethernet</span><span><i style="border-color:#ffb454;border-top-style:dashed"></i>WAN / série</span><span><i style="border-color:#a9dcff;border-top-width:4px"></i>Fibre</span><span><i style="border-color:#ffb454;border-top-width:5px"></i>Trunk 802.1Q</span><span><i style="border-color:#a9dcff;border-top-style:dotted"></i>Wi-Fi</span>`;
+  $('#topoLegend').innerHTML = `<span><i></i>Ethernet</span><span><i style="border-color:#dcc9ab;border-top-style:dashed"></i>WAN / série</span><span><i style="border-color:#bfe3ee;border-top-width:4px"></i>Fibre</span><span><i style="border-color:#dcc9ab;border-top-width:5px"></i>Trunk 802.1Q</span><span><i style="border-color:#bfe3ee;border-top-style:dotted"></i>Wi-Fi</span>`;
   renderTopology('lan');
 }
 function renderTopology(k) {
@@ -4649,7 +4761,7 @@ function runCalc(flash) {
   }).join('');
   $('#calcBits').innerHTML = Array.from({ length: 32 }, (_, i) => `<i class="${i < cidr ? 'n' : 'h'}"></i>`).join('');
   const split = n => { const b = IP.bin(n).replace(/\./g, ''); let o = ''; for (let i = 0; i < 32; i++) { if (i && i % 8 === 0) o += '.'; o += `<span class="${i < cidr ? 'nb' : 'hb'}">${b[i]}</span>`; } return o; };
-  $('#calcBinary').innerHTML = `<div class="bits-legend"><span><i class="dot" style="background:#7fd4ff"></i>Partie réseau (${cidr} bits)</span><span><i class="dot" style="background:#ffb454"></i>Partie hôte (${32 - cidr} bits)</span></div>
+  $('#calcBinary').innerHTML = `<div class="bits-legend"><span><i class="dot" style="background:#63bcd2"></i>Partie réseau (${cidr} bits)</span><span><i class="dot" style="background:#dcc9ab"></i>Partie hôte (${32 - cidr} bits)</span></div>
     <div><span>Adresse</span><span>${split(ipN)}</span></div><div><span>Masque</span><span>${split(r.mask)}</span></div><div><span>Réseau</span><span>${split(r.net)}</span></div><div><span>Broadcast</span><span>${split(r.bc)}</span></div>`;
   if (flash) toast(`Réseau ${IP.str(r.net)}/${cidr} : ${fmt(r.usable)} hôtes utilisables`);
 }
@@ -5039,7 +5151,7 @@ function miniTopology(eq, H = 170) {
   for (let i = 1; i < pos[0].length; i++) link(pos[0][i - 1], pos[0][i]);
   pos[1].forEach((n, i) => pos[0].length && link(pos[0][i % pos[0].length], n));
   pos[2].forEach((n, i) => { const up = pos[1].length ? pos[1][i % pos[1].length] : pos[0][i % Math.max(1, pos[0].length)]; up && link(up, n); });
-  pos.flat().forEach(n => { s += `<rect class="mini-node" x="${n.x - 15}" y="${n.y - 13}" width="30" height="26" rx="8"/><use href="#${DEVICE[n.t].ico}" x="${n.x - 10}" y="${n.y - 10}" width="20" height="20" style="color:#9fb4dd"/>`; });
+  pos.flat().forEach(n => { s += `<rect class="mini-node" x="${n.x - 15}" y="${n.y - 13}" width="30" height="26" rx="8"/><use href="#${DEVICE[n.t].ico}" x="${n.x - 10}" y="${n.y - 10}" width="20" height="20" style="color:var(--label)"/>`; });
   const totalEnd = ['server', 'pc', 'laptop', 'ap'].reduce((a, t) => a + (eq[t] || 0), 0);
   if (totalEnd > tiers[2].length) s += `<text class="more" x="${W - 10}" y="${H - 8}" text-anchor="end">+${totalEnd - tiers[2].length} équipements</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`;
@@ -5047,10 +5159,10 @@ function miniTopology(eq, H = 170) {
 function projectCard(p) {
   const eq = Object.entries(p.equipment || {}).filter(([t, n]) => n && DEVICE[t]);
   return `<article class="proj reveal in">
-    <div class="proj-visual">${miniTopology(p.equipment || {})}<div class="proj-tags"><span class="badge" style="color:#fff">${esc(p.category)}</span><span class="badge lvl-${esc(p.level)}">${esc(p.level)}</span></div></div>
+    <div class="proj-visual">${miniTopology(p.equipment || {})}<div class="proj-tags"><span class="badge proj-cat">${esc(p.category)}</span><span class="badge lvl-${esc(p.level)}">${esc(levelFr(p.level))}</span></div></div>
     <div class="proj-body"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
       <div class="proj-eq">${eq.map(([t, n]) => `<span>${icon(DEVICE[t].ico)}${n}</span>`).join('')}</div>
-      <div class="proj-foot"><small>${p.demo ? '<span class="demo-tag">Exemple</span>' : '<span class="demo-tag" style="color:#8fe6c0;border-color:rgba(53,192,141,.5)">Mon projet</span>'} ${esc(p.date || '')}</small>
+      <div class="proj-foot"><small>${p.demo ? '<span class="demo-tag">Exemple</span>' : '<span class="demo-tag demo-mine">Mon projet</span>'} ${esc(p.date || '')}</small>
       <button class="btn btn-small btn-sunset" data-open="${esc(p.id)}">Détails ${icon('i-arrow')}</button></div></div></article>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openProject(b.dataset.open); });
@@ -5093,7 +5205,7 @@ function renderProjects() {
 function openProject(id) {
   const p = allProjects().find(x => x.id === id); if (!p) return;
   const eq = Object.entries(p.equipment || {}).filter(([t, n]) => n && DEVICE[t]);
-  openModal(`<div class="badge lvl-${esc(p.level)}">${esc(p.level)}</div> <span class="badge" style="color:var(--gold)">${esc(p.category)}</span> ${p.demo ? '<span class="demo-tag">Projet d’exemple</span>' : ''}
+  openModal(`<div class="badge lvl-${esc(p.level)}">${esc(levelFr(p.level))}</div> <span class="badge proj-cat">${esc(p.category)}</span> ${p.demo ? '<span class="demo-tag">Projet d’exemple</span>' : ''}
     <h2>${esc(p.title)}</h2><p class="muted">${esc(p.description)}</p>
     <div class="proj-visual modal-visual">${miniTopology(p.equipment || {}, 220)}</div>
     <div class="modal-cols"><div><h4>Objectifs</h4><ul>${(p.objectives || []).map(o => `<li>${esc(o)}</li>`).join('') || '<li>—</li>'}</ul></div>
@@ -5123,7 +5235,7 @@ function openProjectForm() {
     <label class="field"><span>Titre *</span><input name="title" required maxlength="60" placeholder="Ex : Réseau du lycée"></label>
     <div class="form-grid" style="gap:0 12px;grid-template-columns:1fr 1fr">
       <label class="field"><span>Catégorie</span><select class="select" name="category" style="width:100%">${['LAN', 'Entreprise', 'VLAN', 'Routage', 'Services', 'Multi-sites', 'Sécurité', 'Autre'].map(c => `<option>${c}</option>`).join('')}</select></label>
-      <label class="field"><span>Niveau</span><select class="select" name="level" style="width:100%">${LEVELS.map(c => `<option>${c}</option>`).join('')}</select></label></div>
+      <label class="field"><span>Niveau</span><select class="select" name="level" style="width:100%">${LEVELS.map(c => `<option value="${c}">${levelFr(c)}</option>`).join('')}</select></label></div>
     <label class="field full"><span>Description *</span><textarea name="description" required rows="2" style="font-family:var(--font)" placeholder="Que fait ce réseau ?"></textarea></label>
     <div class="field full"><span>Équipements utilisés</span><div class="eq-inputs">${eqTypes.map(t => `<label>${DEVICE[t].label}<input type="number" min="0" max="99" value="0" name="eq_${t}"></label>`).join('')}</div></div>
     <label class="field"><span>Objectifs (un par ligne)</span><textarea name="objectives" rows="3" style="font-family:var(--font)"></textarea></label>
@@ -5167,17 +5279,30 @@ function openModal(html) {
   // Un seul id="modalTitle" effectif : attribué ici au h2 injecté (les
   // modèles de contenu n'en portent plus aucun en dur, voir ci-dessous).
   const _mh = $('#modalBody h2');
-  if (_mh) _mh.id = 'modalTitle';
+  const panel=$('#modal .modal-panel');
+  if (_mh) { _mh.id = 'modalTitle'; panel.setAttribute('aria-labelledby','modalTitle'); panel.removeAttribute('aria-label'); }
+  else { panel.removeAttribute('aria-labelledby'); panel.setAttribute('aria-label','Fenêtre de détail'); }
   const m = $('#modal'); m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+  ['#main','.topbar','#sidebar'].forEach(sel=>{const el=$(sel); el&&el.setAttribute('inert','');});
   document.body.style.overflow = 'hidden';
   setTimeout(() => { const f = $('#modalBody input, #modalBody button, .modal-close'); f && f.focus(); }, 50);
 }
 function closeModal() {
   const m = $('#modal'); if (!m.classList.contains('open')) return;
   m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+  ['#main','.topbar'].forEach(sel=>{const el=$(sel); el&&el.removeAttribute('inert');});
+  if(typeof syncDrawer==='function') syncDrawer();
   lastFocus && lastFocus.focus && lastFocus.focus();
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+document.addEventListener('keydown', e => {
+  if(e.key!=='Tab'||!$('#modal').classList.contains('open')) return;
+  const items=$$('#modal button, #modal input, #modal select, #modal textarea, #modal a[href]').filter(el=>el.offsetParent!==null&&!el.disabled);
+  if(!items.length)return; const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  else if(!$('#modal').contains(document.activeElement)){e.preventDefault();first.focus();}
+});
 
 
 /* =========================================================
@@ -5295,8 +5420,8 @@ function currentRank(pts) { return [...RANKS].reverse().find(r => pts >= r.min);
 function renderLabProgress() {
   const pts = labPoints(), rank = currentRank(pts), next = RANKS[RANKS.indexOf(rank) + 1];
   const max = LAB.reduce((s, x) => s + LEVEL_PTS[x.level], 0);
-  $('#labProgress').innerHTML = `<div class="rank"><div class="rank-badge">${rank.emoji}</div><div><small>Rang actuel</small><h3>${rank.name}</h3><p>${pts} XP${next ? ` · ${next.min - pts} XP avant ${next.name}` : ' · rang maximal atteint'}</p></div></div>
-    <div class="lvl-bars">${LEVELS.map(l => { const all = LAB.filter(x => x.level === l), d = all.filter(x => labDone[x.id]).length; return `<div class="lvl-bar"><small><span class="lvl-${l}">${l}</span><span>${d}/${all.length}</span></small><div class="bar"><i style="width:${d / all.length * 100}%"></i></div></div>`; }).join('')}</div>
+  $('#labProgress').innerHTML = `<div class="rank"><div class="rank-badge">${rank.emoji}</div><div><small>Rang actuel</small><h3>${levelFr(rank.name)}</h3><p>${pts} XP${next ? ` · ${next.min - pts} XP avant ${levelFr(next.name)}` : ' · rang maximal atteint'}</p></div></div>
+    <div class="lvl-bars">${LEVELS.map(l => { const all = LAB.filter(x => x.level === l), d = all.filter(x => labDone[x.id]).length; return `<div class="lvl-bar"><small><span class="lvl-${l}">${levelFr(l)}</span><span>${d}/${all.length}</span></small><div class="bar"><i style="width:${d / all.length * 100}%"></i></div></div>`; }).join('')}</div>
     <button class="btn btn-small btn-ghost" id="labReset">${icon('i-refresh')}Réinitialiser</button>`;
   $('#labReset').addEventListener('click', e => {
     const b = e.currentTarget;
@@ -5307,7 +5432,7 @@ function renderLabProgress() {
 }
 function updateNavXp() {
   const pts = labPoints(), max = LAB.reduce((s, x) => s + LEVEL_PTS[x.level], 0);
-  $('#navXp').textContent = pts + ' XP'; $('#navXpBar').style.width = (pts / max * 100) + '%'; $('#navRank').textContent = currentRank(pts).name;
+  const pct=max?Math.round(pts/max*100):0; $('#navXp').textContent = pts + ' XP'; $('#navXpBar').style.width = pct + '%'; const np=$('#navXpProgress'); if(np)np.setAttribute('aria-valuenow',String(pct)); $('#navRank').textContent = levelFr(currentRank(pts).name);
 }
 
 /* ---------- MODE EXAMEN CHRONOMÉTRÉ (30 min) ---------- */
@@ -6117,7 +6242,7 @@ function protoSeqHtml(p) {
   const ax = i => n <= 1 ? 400 : 200 + i * (400 / (n - 1));
   const rowH = 46, top = 66, h = top + p.steps.length * rowH + 24;
   let s = `<svg id="protoSeq" class="proto-seq" viewBox="0 0 800 ${h}" role="img" aria-label="Diagramme de séquence ${esc(p.name)}">`;
-  s += `<defs><marker id="protoArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7fd4ff"/></marker><marker id="protoArrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb454"/></marker></defs>`;
+  s += `<defs><marker id="protoArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#63bcd2"/></marker><marker id="protoArrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dcc9ab"/></marker></defs>`;
   actors.forEach((a, i) => {
     s += `<line class="seq-life" x1="${ax(i)}" y1="46" x2="${ax(i)}" y2="${h - 8}"/>`;
     s += `<text class="seq-actor" x="${ax(i)}" y="20">${esc(a.l)}</text><text class="seq-actor-sub" x="${ax(i)}" y="36">${esc(a.s)}</text>`;
@@ -6262,8 +6387,8 @@ function selectProtocol(id, step = 0) {
 }
 
 function initLab() {
-  $('#labLevels').innerHTML = ['all', ...LEVELS].map(l => `<button class="tab ${l === 'all' ? 'active' : ''}" data-l="${l}">${l === 'all' ? 'Tous les niveaux' : l}</button>`).join('');
-  $$('#labLevels .tab').forEach(b => b.addEventListener('click', () => { labLevel = b.dataset.l; $$('#labLevels .tab').forEach(x => x.classList.toggle('active', x === b)); renderLab(); }));
+  $('#labLevels').innerHTML = ['all', ...LEVELS].map(l => `<button type="button" class="tab ${l === 'all' ? 'active' : ''}" role="tab" aria-selected="${l==='all'}" data-l="${l}">${l === 'all' ? 'Tous les niveaux' : levelFr(l)}</button>`).join('');
+  $$('#labLevels .tab').forEach(b => b.addEventListener('click', () => { labLevel = b.dataset.l; $$('#labLevels .tab').forEach(x => {x.classList.toggle('active', x === b); x.setAttribute('aria-selected',String(x===b));}); renderLab(); }));
   const cats = ['all', ...new Set(LAB.map(x => x.cat))];
   $('#labCats').innerHTML = cats.map(c => `<button class="chip ${c === 'all' ? 'active' : ''}" data-c="${c}">${c === 'all' ? 'Toutes catégories' : c}</button>`).join('');
   $$('#labCats .chip').forEach(b => b.addEventListener('click', () => { labCat = b.dataset.c; $$('#labCats .chip').forEach(x => x.classList.toggle('active', x === b)); renderLab(); }));
@@ -6279,7 +6404,7 @@ function renderLab() {
       ? `<div class="options">${x.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>`
       : `<input class="ex-input" placeholder="Votre réponse…" aria-label="Réponse" autocomplete="off" spellcheck="false">`;
     return `<article class="ex ${labDone[x.id] ? 'done' : ''}" data-id="${x.id}">
-      <div class="ex-top"><span class="badge lvl-${x.level}">${x.level}</span><span class="ex-cat">${esc(x.cat)}</span><span class="ex-pts">+${LEVEL_PTS[x.level]} XP</span></div>
+      <div class="ex-top"><span class="badge lvl-${x.level}">${levelFr(x.level)}</span><span class="ex-cat">${esc(x.cat)}</span><span class="ex-pts">+${LEVEL_PTS[x.level]} XP</span></div>
       <h3>${esc(x.title)}</h3><p class="scenario">${esc(g.q)}</p>${body}
       <div class="ex-actions"><button class="btn btn-small btn-sunset" data-act="check">${icon('i-check')}Vérifier</button>
       <button class="btn btn-small btn-ghost" data-act="hint">${icon('i-bulb')}Indice</button>
@@ -6410,7 +6535,7 @@ const RUNBOOKS = [
 let rbSel = 'all';
 function renderRunbooks() {
   $('#rbChips').innerHTML = ['all', ...RUNBOOKS.map(r => r.id)].map(id =>
-    `<button class="chip ${rbSel === id ? 'active' : ''}" data-r="${id}">${id === 'all' ? 'Tous les runbooks' : RUNBOOKS.find(r => r.id === id).title}</button>`).join('');
+    `<button class="chip ${rbSel === id ? 'active' : ''}" data-r="${id}">${id === 'all' ? 'Toutes les procédures' : RUNBOOKS.find(r => r.id === id).title}</button>`).join('');
   $$('#rbChips .chip').forEach(b => b.addEventListener('click', () => { rbSel = b.dataset.r; renderRunbooks(); }));
   const list = RUNBOOKS.filter(r => rbSel === 'all' || r.id === rbSel);
   $('#rbList').innerHTML = list.map(r => `<article class="config glass reveal in">
@@ -6657,7 +6782,7 @@ function buildSearchIndex() {
   GLOSSARY.forEach(g => items.push({ type: 'Glossaire', title: g.t + (g.f ? ' — ' + g.f : ''), desc: g.d, page: 'glossary', term: g.t }));
   allProjects().forEach(p => items.push({ type: 'Projet', title: p.title, desc: p.description, page: 'projects', open: p.id }));
   TROUBLESHOOT.forEach(t => items.push({ type: 'Dépannage', title: t.title, desc: t.symptom, page: 'troubleshoot' }));
-  RUNBOOKS.forEach(r => items.push({ type: 'Runbook', title: r.title, desc: r.symptom, page: 'runbooks' }));
+  RUNBOOKS.forEach(r => items.push({ type: 'Procédure', title: r.title, desc: r.symptom, page: 'runbooks' }));
   // Configs complètes (Routeur / Switch / Netadmin moderne) et fiches L3 : le code est cherchable (extra)
   [[ROUTER_CONFIGS, 'router', 'rc', 'Config routeur'], [SWITCH_CONFIGS, 'switch', 'sc', 'Config switch'], [MODERN_CONFIGS, 'modern', 'mc', 'Config moderne']]
     .forEach(([list, page, prefix, type]) => list.forEach((c, i) => items.push({ type, title: c.t, desc: c.s + ' — ' + c.d, page, anchor: prefix + '-' + i, extra: c.code + ' ' + c.verify })));
@@ -6698,16 +6823,19 @@ function palSearch(q) {
 }
 function palMark() {
   $$('#palResults .palette-item').forEach((b, i) => { b.classList.toggle('sel', i === palSel); b.setAttribute('aria-selected', String(i === palSel)); });
+  const inp=$('#palInput'); inp.setAttribute('aria-expanded', String(palRes.length>0));
+  if(palSel>=0) inp.setAttribute('aria-activedescendant','pal-opt-'+palSel); else inp.removeAttribute('aria-activedescendant');
 }
 function palRender() {
   const q = $('#palInput').value;
   palRes = palSearch(q);
   palSel = palRes.length ? 0 : -1;
   $('#palResults').innerHTML = !q.trim()
-    ? `<div class="palette-empty">Tape pour chercher dans les pages, les commandes IOS, les configs (routeur, switch, moderne), les fiches L3 / Terrain, le glossaire, les projets, le dépannage, les runbooks, les protocoles, le diagnostic guidé, les routines, les équivalences, les architectures, tes sites et le générateur de config.</div>`
-    : palRes.length ? palRes.map((r, i) => `<button class="palette-item${i === palSel ? ' sel' : ''}" data-i="${i}" role="option" aria-selected="${i === palSel}"><span class="p-type">${esc(r.type)}</span><span><b>${esc(r.title)}</b><small>${esc(r.desc)}</small></span></button>`).join('')
+    ? `<div class="palette-empty">Tape pour chercher dans les pages, les commandes IOS, les configs (routeur, switch, moderne), les fiches L3 / Terrain, le glossaire, les projets, le dépannage, les procédures, les protocoles, le diagnostic guidé, les routines, les équivalences, les architectures, tes sites et le générateur de config.</div>`
+    : palRes.length ? palRes.map((r, i) => `<button type="button" class="palette-item${i === palSel ? ' sel' : ''}" id="pal-opt-${i}" data-i="${i}" role="option" aria-selected="${i === palSel}" tabindex="-1"><span class="p-type">${esc(r.type)}</span><span><b>${esc(r.title)}</b><small>${esc(r.desc)}</small></span></button>`).join('')
     : `<div class="palette-empty">Aucun résultat pour « ${esc(q)} ».</div>`;
   $$('#palResults .palette-item').forEach(b => b.addEventListener('click', () => palGo(palRes[+b.dataset.i])));
+  palMark();
 }
 function palGo(r) {
   if (!r) return;
@@ -10677,6 +10805,8 @@ function setMotion(frozen, user){
   if (nbFrozen) { if (typeof protoStop === 'function') protoStop(); if (typeof pktStop === 'function') pktStop(); }
 }
 function initPasse21(){
+  // Hiérarchie titres : pas de saut H1 -> H3 (H2 sr-only si besoin)
+  $$('.page').forEach(pg=>{const hs=[...pg.querySelectorAll('h1,h2,h3')]; if(hs.length>1&&hs[0].tagName==='H1'&&hs[1].tagName==='H3'){const h=document.createElement('h2');h.className='sr-only';h.textContent=pg.dataset.title||'Contenu';hs[0].after(h);}});
   // Numérotation éditoriale 00, 01, 02… dans l'ordre de la sidebar
   $$('.nav-link').forEach((a, i) => {
     if (a.querySelector('.nav-num')) return;
@@ -10782,7 +10912,7 @@ function resize(){
   if(Math.abs(w-size)<1&&newDpr===dpr)return false;
   dpr=newDpr;
   size=w;canvas.width=Math.round(w*dpr);canvas.height=Math.round(w*dpr);
-  cx=cy=size/2;R=size*(size<200?0.355:0.37); /* cardinal N degage du bord des 180px */
+  cx=cy=size/2;R=size*0.44;
   return true;
 }
 var palCache=null,palTheme=null;
@@ -10925,22 +11055,7 @@ function draw(){
     ctx.fillStyle=pal.pulse;diamond(pulses[j],pulses[j+1],pr/2)}
   ctx.restore();
   ctx.globalAlpha=1;
-  /* cardinaux en dernier, contraste plein + halo fond : jamais voiles par
-     un arc, degages du clip 1.06R des 190px */
-  var rootPx=parseFloat(getComputedStyle(document.documentElement).fontSize)||16; var cardPx=Math.max(12,Math.min(Math.round(size*0.042*rootPx/16),Math.round(size*0.09)));
-  var cardOff=cardPx+Math.max(4,R*0.05);
-  /* repere pole nord projete, aligne sous le cardinal N */
-  var poleY=cy-R*COS_T;
-  ctx.strokeStyle=pal.pulseRing;ctx.lineWidth=Math.max(3,1.4*dotScale+2.5);
-  ctx.beginPath();ctx.moveTo(cx,poleY);ctx.lineTo(cx,cy-R-2);ctx.stroke(); /* halo fond */
-  ctx.strokeStyle=pal.label;ctx.lineWidth=Math.max(1,1.4*dotScale);
-  ctx.beginPath();ctx.moveTo(cx,poleY);ctx.lineTo(cx,cy-R-2);ctx.stroke(); /* repere depuis le pole projete */
-  ctx.font="600 "+cardPx+"px 'JetBrains Mono',monospace";
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.lineJoin="round";ctx.miterLimit=2;ctx.lineWidth=Math.max(2,cardPx*0.28);ctx.strokeStyle=pal.pulseRing;ctx.fillStyle=pal.label;
-  [["N",cx,cy-R-cardOff],["S",cx,cy+R+cardOff],
-   ["E",cx+R+cardOff,cy],["O",cx-R-cardOff,cy]].forEach(function(c){
-    ctx.strokeText(c[0],c[1],c[2]);ctx.fillText(c[0],c[1],c[2])});
+  /* cardinales retirées passe 2 : boussole sans rapport avec le routage */
 }
 
 var raf=null,visible=true,lastFrame=null,drawAcc=0,FRAME_MS=1000/30;
