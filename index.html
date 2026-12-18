@@ -2419,6 +2419,36 @@ html[data-theme="light"] #protoSvg .t-node .sub{fill:#1d3247}
 .sidebar-tools{grid-template-columns:minmax(0,.62fr) minmax(0,1.55fr)}
 .sidebar-tools .motion-state{margin-left:4px}
 @media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}}
+
+/* =========================================================
+   PASSE 14 2026-12-18 — cible 7,0 (Neon 6,0 / Antigravity 7,0 / AI 7,2)
+   ========================================================= */
+/* bouton Sombre/Clair : jamais hors de sa bordure, colonne élargie */
+.sidebar-tools{grid-template-columns:minmax(0,.92fr) minmax(0,1.28fr)}
+.sidebar-tools .theme-btn{justify-content:center;padding:6px 8px;font-size:.76rem;overflow:hidden}
+.sidebar-tools .theme-btn svg{flex:none}
+@media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,.92fr) minmax(0,1.28fr)}}
+/* filtre protocoles : une seule ligne, Sécurité jamais orphelin */
+#protoCats{display:flex;flex-wrap:nowrap;gap:6px}
+#protoCats .chip{flex:1 1 0;min-width:0;padding:7px 4px;font-size:.78rem;white-space:nowrap;text-align:center;justify-content:center}
+/* double loupe mobile : tiroir ouvert = recherche du tiroir seule */
+@media (max-width:1024px){body.menu-open #searchBtnTop{visibility:hidden}}
+/* schéma DHCP clair : icônes contrastées, textes avec marge dans les boîtes */
+html[data-theme="light"] #protoSvg .t-node{color:#14344d}
+html[data-theme="light"] #protoSvg .t-node use{stroke:#14344d;stroke-width:2.2}
+#protoSvg .t-node text{font-size:15.5px}
+#protoSvg .t-node .sub{font-size:12px}
+/* carte protocoles : bas non tronqué, étape en cours visible sans scroll */
+#protoDetail .pkt-wrap svg{max-height:38vh}
+.proto-detail-grid{gap:12px}
+/* passe 14 correctifs capture : Animations espacé, chip Application dans sa bordure */
+.sidebar-tools .motion-toggle{gap:8px;font-size:.72rem}
+.sidebar-tools .motion-state{margin-left:0;margin-right:2px}
+#protoCats .chip{font-size:.72rem;padding:7px 2px;overflow:hidden}
+@media (min-width:1100px){.proto-layout{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
+.sidebar-tools .motion-toggle{gap:5px;padding:6px 4px;font-size:.68rem}
+.sidebar-tools .motion-toggle .switch{width:24px}
+.sidebar-tools .motion-toggle[aria-pressed="true"] .switch::after{transform:translateX(8px)}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -5769,7 +5799,7 @@ function initProjects() {
         const data = JSON.parse(rd.result);
         if (!Array.isArray(data)) throw 0;
         const keyOf = p => [p.title, p.description || '', p.category || '', JSON.stringify(p.equipment || {})].join('|').toLowerCase();
-        const seen = new Set(customProjects.map(keyOf));
+        const seen = new Set(allProjects().map(keyOf)); // exemples inclus : réimporter une démo ne crée pas de copie
         const ok = [];
         let skipped = 0;
         data.filter(p => p && p.title && p.equipment).forEach(p => {
@@ -6759,7 +6789,7 @@ function protoSvgHtml(step) {
   m.nodes.forEach(n => {
     const dim = involved.has(n.l) ? '' : ' dim';
     const sub=(step.nodes.find(x=>x.l===n.l)||{}).s||n.s;
-    s += `<g class="t-node${dim}" transform="translate(${n.x} ${n.y})"><rect class="nbg" x="-74" y="-38" width="148" height="76" rx="14"/><use href="#${n.i}" x="-13" y="-35" width="26" height="26"/><text y="13" ${n.l.length>13?'textLength="138" lengthAdjust="spacingAndGlyphs"':''}>${esc(n.l)}</text><text class="sub" y="31" ${sub.length>17?'textLength="138" lengthAdjust="spacingAndGlyphs"':''}>${esc(sub)}</text></g>`;
+    s += `<g class="t-node${dim}" transform="translate(${n.x} ${n.y})"><rect class="nbg" x="-84" y="-40" width="168" height="80" rx="14"/><use href="#${n.i}" x="-15" y="-37" width="30" height="30"/><text y="13" ${n.l.length>13?'textLength="154" lengthAdjust="spacingAndGlyphs"':''}>${esc(n.l)}</text><text class="sub" y="31" ${sub.length>17?'textLength="154" lengthAdjust="spacingAndGlyphs"':''}>${esc(sub)}</text></g>`;
   });
   const pos = protoPointAt(pts, 0);
   const label = step.label || '';
@@ -6780,7 +6810,10 @@ function protoRenderDot() {
   const pts = protoStepPts(p, st);
   const f = protoMoveF();
   const pos = protoPointAt(pts, f);
-  grp.setAttribute('transform', `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`);
+  const kEnd = pts.length > 1 ? Math.max(0, 1 - Math.min(f, 1 - f) / 0.15) : 1;
+  grp.setAttribute('transform', `translate(${(pos.x + 66 * kEnd).toFixed(1)} ${(pos.y - 30 * kEnd).toFixed(1)})`);
+  const badgeEl = document.getElementById('protoBadge');
+  if (badgeEl) badgeEl.setAttribute('transform', `translate(${(-66 * kEnd).toFixed(1)} ${(30 * kEnd).toFixed(1)})`);
   const path = document.getElementById('protoPath');
   if (path) {
     if (!protoPlaying || f >= 1) { path.setAttribute('stroke-dasharray', '7 7'); path.setAttribute('stroke-dashoffset', '0'); }
@@ -7567,8 +7600,9 @@ function fcNext(known) {
   else if (!fcRequeued.has(fcOrder[fcIdx])) { fcRequeued.add(fcOrder[fcIdx]); fcOrder.push(fcOrder[fcIdx]); } // « À revoir » : la carte revient à la fin du paquet (une seule fois)
   fcIdx++;
   if (fcIdx >= fcOrder.length) {
-    toast(`Paquet terminé ! ${fcKnown} carte(s) maîtrisée(s) cette session.`);
-    fcIdx = 0;
+    toast(`Paquet terminé ! ${fcKnown}/${GLOSSARY.length} carte(s) maîtrisée(s).`);
+    fcShuffle(); // nouveau paquet : score et remises à revoir repartent de zéro
+    return;
   }
   fcRender();
 }
