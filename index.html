@@ -3172,6 +3172,75 @@ body{padding-bottom:0!important}
 *{text-shadow:none!important}
 @media(max-width:1100px){.hero-grid{grid-template-columns:minmax(0,1fr) 380px}.globe-wrap{width:min(380px,100%)}}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}.globe-wrap{order:-1;width:min(340px,92vw)}.hero h1{font-size:2.15rem}}
+
+/* =========================================================
+   V3 SECTION 9 (2026-12-18, validée) : cyan #5fd4ea
+   épuré, menu latéral, pas de sélecteur villes/hub/ticker,
+   pas d'anneau autour du globe. Surcouche finale.
+   ========================================================= */
+:root{
+ --bg:#060d16!important;--bg2:#07121d!important;--panel:#0a1826!important;--panel2:#0d1f33!important;
+ --sidebar-bg:#07121d!important;--deep:#0a1826!important;--deeper:#07121d!important;
+ --line:#17344d!important;--line2:#24506f!important;--line-soft:#122a40!important;
+ --text:#e6f2fa!important;--muted:#a9c0d2!important;--faint:#7d99ae!important;--label:#5fd4ea!important;
+ --cyan:#5fd4ea!important;--cyan-ink:#03222b!important;--accent:#5fd4ea!important;--accent-ink:#03222b!important;
+ --accent-strong:#8fe2f2!important;--accent-soft:#0d2b3a!important;--gold:#5fd4ea!important;
+ --hyb-y:#5fd4ea!important;--hyb-c:#5fd4ea!important;--hyb-bg:#060d16!important;
+ --globe-arc:#5fd4ea!important;--globe-dot:#7fb6c9!important;
+ --glass:#0a1826!important;--glass-2:#0d1f33!important;--glass-border:#17344d!important;
+ --grad-lagoon:#5fd4ea!important;--grad-sunset:#5fd4ea!important;--grad-text:#e6f2fa!important;
+ --glow-t:none!important;--alert:#ff6b6b!important;--danger:#ff6b6b!important;
+}
+html[data-theme="light"]{
+ --bg:#dcebf5!important;--bg2:#cfe2f0!important;--panel:#eef6fb!important;--panel2:#e2eff8!important;
+ --sidebar-bg:#cfe2f0!important;--deep:#eef6fb!important;--deeper:#cfe2f0!important;
+ --line:#a9c6da!important;--line2:#7fa8c4!important;--line-soft:#b8d2e2!important;
+ --text:#0a2438!important;--muted:#33566e!important;--faint:#4d6f88!important;--label:#0a6d88!important;
+ --cyan:#0a6d88!important;--cyan-ink:#eafcff!important;--accent:#0a6d88!important;--accent-ink:#eafcff!important;
+ --accent-strong:#084f63!important;--accent-soft:#cfe9f2!important;--gold:#0a6d88!important;
+ --hyb-y:#0a6d88!important;--hyb-c:#0a6d88!important;--hyb-bg:#dcebf5!important;
+ --globe-arc:#0a6d88!important;--globe-dot:#4d7d96!important;
+ --glass:#eef6fb!important;--glass-2:#e2eff8!important;--glass-border:#a9c6da!important;
+ --grad-lagoon:#0a6d88!important;--grad-sunset:#0a6d88!important;--grad-text:#0a2438!important;
+ --alert:#b3261e!important;--danger:#b3261e!important;
+}
+body{background:
+ linear-gradient(rgba(95,212,234,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(95,212,234,.035) 1px,transparent 1px),
+ linear-gradient(rgba(95,212,234,.016) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(95,212,234,.016) 1px,transparent 1px),var(--bg)!important;
+ background-size:160px 160px,160px 160px,32px 32px,32px 32px!important;color:var(--text)!important}
+html[data-theme="light"] body{background:var(--bg)!important}
+::selection{background:#5fd4ea;color:#03222b}
+:focus-visible{outline:2px solid var(--cyan)!important;outline-offset:3px}
+.sidebar{background:var(--bg2)!important;border-right:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important}
+.nav-link{border-radius:6px!important;color:var(--muted)!important;border:1px solid transparent}
+.nav-link:hover{background:var(--panel)!important;color:var(--text)!important;transform:none!important}
+.nav-link.active{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:none!important}
+.nav-link.active svg{color:var(--cyan)!important}
+.nav-link.active::before{background:var(--cyan)!important}
+.nav-label{font-family:var(--mono)!important;letter-spacing:.24em!important;color:var(--faint)!important;opacity:1!important}
+.nav-filter-btn{border-radius:6px!important;background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important}
+.nav-filter-btn.active{background:var(--cyan)!important;color:var(--cyan-ink)!important;border-color:var(--cyan)!important;font-weight:700}
+.glass,.card,.config,.hero-cli{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.btn,.chip{border-radius:0!important;box-shadow:none!important;
+ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn{background:var(--panel)!important;border:1px solid var(--line2)!important;color:var(--text)!important}
+.btn:hover{color:var(--cyan)!important;border-color:var(--cyan)!important}
+.hero-actions .btn:first-child,.btn-sunset,.btn-lagoon{background:var(--cyan)!important;color:var(--cyan-ink)!important;border-color:var(--cyan)!important;font-weight:700}
+.chip{background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--muted)!important}
+.chip.active{background:var(--cyan)!important;color:var(--cyan-ink)!important;border-color:var(--cyan)!important;font-weight:700}
+h1,h2,h3{letter-spacing:-.02em}
+.hero h1{font-weight:800!important}
+.hero-eyebrow,.hero-demo-lbl{font-family:var(--mono)!important;letter-spacing:.2em!important;color:var(--cyan)!important}
+a{color:var(--cyan)}
+pre,.hero-cli-body{background:#04090f!important;color:#cfe6f2!important}
+html[data-theme="light"] pre,html[data-theme="light"] .hero-cli-body{background:#0a1c2c!important}
+*{text-shadow:none!important;box-shadow:none!important}
+:root{--turquoise:#5fd4ea!important;--panel3:#0d1f33!important}
+.globe-wrap{padding:.4rem!important}
+.brand-logo,.hyb-splash-logo{background:var(--cyan)!important;color:var(--cyan-ink)!important;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f7f2e9');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -3330,17 +3399,8 @@ body{padding-bottom:0!important}
           </div>
         </div>
         <div class="globe-wrap">
-          <p class="hyb-ticker" id="hybTicker">● Monde holographique<br>Bruxelles → <b>São Paulo</b> · 9 660 km · paquet en transit</p>
-          <div class="hyb-ring" aria-hidden="true"></div>
           <canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
-          <div class="hyb-hub" aria-label="Hub mondial Bruxelles">
-            <p class="hyb-hub-k">■ Hub mondial</p><h2 id="hybHubCity">BRUXELLES</h2>
-            <dl><div><dt>Coordonnées</dt><dd>50.85°N · 4.35°E</dd></div>
-            <div><dt>Routes</dt><dd class="y">20 · 16 villes</dd></div>
-            <div><dt>R1 Gi0/0</dt><dd>192.168.1.1 · UP/UP</dd></div></dl>
-          </div>
-          <div class="hyb-cities" role="group" aria-label="Sélecteur de villes du hub"><button type="button" class="hyb-city" aria-pressed="false" data-city="Bruxelles" data-dist="0 km">Bruxelles</button><button type="button" class="hyb-city" aria-pressed="false" data-city="New York" data-dist="5 860 km">New York</button><button type="button" class="hyb-city" aria-pressed="false" data-city="Dubaï" data-dist="5 150 km">Dubaï</button><button type="button" class="hyb-city active" aria-pressed="true" data-city="São Paulo" data-dist="9 660 km">São Paulo</button><button type="button" class="hyb-city" aria-pressed="false" data-city="Lagos" data-dist="4 850 km">Lagos</button><button type="button" class="hyb-city" aria-pressed="false" data-city="Tokyo" data-dist="9 350 km">Tokyo</button><button type="button" class="hyb-city" aria-pressed="false" data-city="Singapour" data-dist="10 450 km">Singapour</button><button type="button" class="hyb-city" aria-pressed="false" data-city="Londres" data-dist="320 km">Londres</button><button type="button" class="hyb-city" aria-pressed="false" data-city="Sydney" data-dist="16 700 km">Sydney</button></div>
-      </div>
+        </div>
       <section class="hero-cli" aria-labelledby="heroCliTitle">
         <div class="hero-cli-head">
           <p class="hero-cli-title" id="heroCliTitle">Sur SW1 — vérifier le VLAN 10 (ADMIN)</p>
@@ -12873,17 +12933,13 @@ armDpr();
 resize();sync();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(active())draw()});
 })();
-// Hybride passe 21 : barre basse mobile + chips villes du hub.
+// Hybride passe 21 : barre basse mobile (masquée en v3, menu latéral).
+// Sélecteur de villes / hub / ticker retirés en v3 Section 9.
 (function(){
  function sync(){var p=document.body.dataset.page||'home';document.querySelectorAll('[data-hyb-page]').forEach(function(b){var on=b.dataset.hybPage===p;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
  document.querySelectorAll('[data-hyb-page]').forEach(function(b){b.addEventListener('click',function(){if(typeof go==='function')go(b.dataset.hybPage,{focus:true});sync();});});
  var plus=document.getElementById('hybPlus');if(plus)plus.addEventListener('click',function(){var m=document.getElementById('menuBtn');if(m)m.click();});
  document.addEventListener('pagechange',sync);sync();
- document.querySelectorAll('.hyb-city').forEach(function(b){b.addEventListener('click',function(){
-   document.querySelectorAll('.hyb-city').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});
-   var t=document.getElementById('hybTicker');if(t)t.innerHTML='● Monde holographique<br>Bruxelles → <b>'+b.dataset.city+'</b> · '+b.dataset.dist+' · paquet en transit';
-   var h=document.getElementById('hybHubCity');if(h)h.textContent=b.dataset.city.toUpperCase();
- });});
 })();
 document.addEventListener('DOMContentLoaded', () => {
   progSanitizeStored();
