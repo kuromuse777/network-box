@@ -2585,8 +2585,155 @@ html[data-theme="light"] .hero-cli-actions a{color:#63bcd2}
 .sw-txt span{white-space:nowrap;font-size:.82rem}
 @media (max-width:820px){.topo-node.sw-node{padding-top:12px;padding-bottom:12px}}
 html[data-theme="light"] .chip.active{background:var(--panel3);color:var(--text);border-color:var(--line-soft)}
+
+/* =========================================================
+   PASSE 17 2026-12-18 — cible 7,0 (Neon 6,4 / AI 7,2)
+   ========================================================= */
+/* palettes même famille chaude : clair crème, pétrole cohérent */
+:root{--accent-soft:color-mix(in srgb,var(--cyan) 24%,var(--panel));
+  --accent-strong:#8fd3e4;--radius:14px;--radius-s:10px}
+html[data-theme="light"]{
+  --bg:#f7f2e9;--sidebar-bg:#efe7d8;--panel:#fffdf8;--panel2:#f1e9da;--panel3:#e4d7bf;
+  --line:#8a755a;--line2:#6b563e;--line-soft:#b39f7f;
+  --text:#211a12;--muted:#4a3f30;--label:#5a4632;
+  --cyan:#0a5a6e;--cyan-ink:#ffffff;--alert:#8c2418;
+  --globe-dot:#3d2f1f;--globe-arc:#2f7d8c;
+  --accent-soft:#cfe6e1;--accent-strong:#0a4a5c;
+  --glass:var(--panel);--glass-2:var(--panel);--glass-border:var(--line-soft);
+}
+html[data-theme="light"] body{background:var(--bg)}
+html[data-theme="light"] .sidebar{background:var(--sidebar-bg);border-color:var(--line-soft)}
+html[data-theme="light"] .topbar{background:var(--sidebar-bg);border-bottom-color:var(--line-soft)}
+html[data-theme="light"] .glass,html[data-theme="light"] .glass-strong,
+html[data-theme="light"] .card,html[data-theme="light"] .gate,
+html[data-theme="light"] .module,html[data-theme="light"] .proj,
+html[data-theme="light"] .topo-hero,html[data-theme="light"] .stat{
+  background:var(--panel);border:1px solid var(--line-soft);
+  box-shadow:0 1px 2px rgba(90,70,50,.06),0 14px 30px -22px rgba(90,70,50,.35)}
+html[data-theme="light"] .proto-bar{background:var(--panel2);border-color:var(--line);color:var(--text)}
+html[data-theme="light"] .proto-bar .btn,html[data-theme="light"] .proto-bar .chip{
+  background:var(--panel);color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .proto-bar .proto-count{color:var(--muted)}
+html[data-theme="light"] .proto-stage,html[data-theme="light"] .pkt-wrap,
+html[data-theme="light"] .topo-stage{background:#fffdf8;border:1px solid var(--line-soft)}
+html[data-theme="light"] #protoDetail .pkt-wrap{background:#fffdf8}
+html[data-theme="light"] .proto-stage text,html[data-theme="light"] .pkt-wrap text{fill:#211a12}
+html[data-theme="light"] #protoSvg .t-node .nbg{fill:#f7f0e1;stroke:#8a755a;stroke-width:1.8}
+html[data-theme="light"] #protoSvg .t-node text{fill:#211a12;stroke:#fffdf8}
+html[data-theme="light"] #protoSvg .t-node .sub{fill:#4a3f30}
+html[data-theme="light"] #protoSvg .t-node{color:#5a4632}
+html[data-theme="light"] #protoSvg .t-node use{stroke:#5a4632}
+html[data-theme="light"] #protoSvg .t-link{stroke:#8a755a}
+html[data-theme="light"] .seq-actor{fill:#211a12}
+html[data-theme="light"] .seq-actor-sub{fill:#4a3f30}
+html[data-theme="light"] .seq-arrow.cur text{fill:#211a12}
+html[data-theme="light"] .nav{scrollbar-color:#8a755a var(--panel2)}
+html[data-theme="light"] .nav::-webkit-scrollbar-track{background:var(--panel2)}
+html[data-theme="light"] .nav::-webkit-scrollbar-thumb{background:#8a755a;border-color:var(--panel2)}
+/* rayons : règle unique — contrôles 10, cartes 14, pilules filtres */
+.btn,.tool-btn,.nav-link,.search,.field input,.field textarea,.select,.ex-input,
+.config-nav a,.proto-item,.topo-node,.pc-list li,.diag-opt,.res,.inv,.icon-btn,
+#menuBtn,#menuClose,.brand-logo,.module-ico,.stat-ico{border-radius:10px}
+.card,.glass,.glass-strong,.gate,.module,.proj,.topo-hero,.hero-cli,.stat,.cmd,
+.ex,.config,.code-block,.ios-term,.modal-panel,.palette-panel,.pkt-wrap,
+.proto-stage,.topo-stage,.table-wrap,.demo-banner,.tip,.empty{border-radius:14px}
+.chip,.nav-filter-btn,.proto-osi,.nav-more,.badge,.status-pill,.copy-btn{border-radius:999px}
+.proto-view-tabs{border-radius:999px;padding:3px}
+.proto-view-tabs .chip{border-radius:999px}
+/* chips actifs forts : fond accent doux + texte fort + point indicateur */
+.chip,.nav-filter-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.chip.active,.nav-filter-btn.active,.tab.active,
+.proto-bar .chip.active,.proto-view-tabs .chip.active,.proto-speed .chip.active,
+html[data-theme="light"] .chip.active,html[data-theme="light"] .nav-filter-btn.active,
+html[data-theme="light"] .tab.active,html[data-theme="light"] .proto-bar .chip.active,
+html[data-theme="light"] .proto-view-tabs .chip.active,
+html[data-theme="light"] .proto-speed .chip.active{
+  background:var(--accent-soft);color:var(--text);
+  border:1px solid var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan);font-weight:800}
+.chip.active::before,.nav-filter-btn.active::before{content:"";width:6px;height:6px;
+  flex:none;border-radius:50%;background:var(--cyan)}
+.chip.active .n,html[data-theme="light"] .chip.active .n{
+  background:var(--panel);color:var(--text)}
+.proto-osi-bar span{border-radius:8px}
+.proto-osi-bar span.on,html[data-theme="light"] .proto-osi-bar span.on{
+  background:var(--accent-soft);border:1px solid var(--cyan);
+  box-shadow:inset 0 0 0 1px var(--cyan);color:var(--text);font-weight:800}
+.config-nav a.active b,html[data-theme="light"] .config-nav a.active b{
+  background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+/* cyan réservé aux actions : liens soulignés, pas couleur seule */
+.link,.see-also a,.fig-note a,.hero-cli-actions a,.gate-go,.module .go,
+.hero-parcours,.proto-step-panel a,.card a:not(.btn){
+  text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.gate-go{color:var(--accent-strong)}
+html[data-theme="light"] .gate-go{color:var(--accent-strong)}
+/* CLI vrai terminal : colonnes fixes alignées */
+.hero-cli-body{font-family:var(--mono);font-size:.82rem;line-height:1.8}
+.hero-cli-body>p{margin:0;white-space:nowrap}
+.cli-grid{display:grid;min-width:600px;column-gap:2ch}
+.cli-vlan{grid-template-columns:4ch 20ch 10ch 1fr}
+.cli-if{grid-template-columns:14ch 16ch 5ch 8ch 10ch 1fr}
+.cli-grid>span{white-space:nowrap}
+.cli-head{color:var(--term-muted)}
+.cli-sep{border-top:1px dashed #4a4238;margin:2px 0;min-width:600px}
+.hero-cli .copy-btn{white-space:nowrap}
+/* globe volume : socle plein + ombre portée, ancrage hero */
+.globe-wrap{align-self:center}
+.globe-wrap::after{left:12%;right:12%;bottom:24px;height:24px;border:none;
+  background:radial-gradient(ellipse at center,var(--panel3) 0%,color-mix(in srgb,var(--panel3) 55%,transparent) 55%,transparent 75%);
+  box-shadow:0 12px 20px -6px rgba(0,0,0,.45)}
+.globe-cap{color:var(--muted);font-weight:600}
+/* nav : fondu fin, espace bas réservé, pilule jamais sur une entrée */
+.nav{padding-bottom:64px;scroll-padding-bottom:64px}
+.nav.can-scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 6px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 6px),transparent)}
+.nav-more{margin:12px 12px 4px;background:var(--accent-soft);color:var(--accent-strong);
+  border:1px solid var(--cyan);font-weight:800;min-height:40px}
+html[data-theme="light"] .nav-more{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--cyan)}
+.nav-more:hover{background:var(--panel3);color:var(--text)}
+/* pied sidebar propre : état thème + animations, même logique */
+.sidebar-foot{border-top:1px solid var(--line-soft);padding:12px 2px 4px}
+.sidebar-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px}
+.sidebar-tools .tool-btn{min-height:44px;padding:6px 8px;font-size:.74rem;gap:6px;
+  border:1px solid var(--line-soft);background:var(--panel);color:var(--text)}
+.sidebar-tools .tool-btn svg{width:16px;height:16px;flex:none}
+.sidebar-tools .theme-btn{justify-content:flex-start;white-space:nowrap;overflow:hidden}
+.sidebar-tools .motion-toggle{border:1px solid var(--line-soft);background:var(--panel)}
+.sidebar-tools .motion-state{margin-left:0;color:var(--accent-strong);font-weight:800}
+@media (max-width:1024px){
+  .sidebar-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .nav-more{margin:14px 12px 8px}
+}
+/* protocoles : badges Couche allégés, paddings/contrastes */
+.proto-osi{border:1px solid transparent;background:var(--panel2);color:var(--muted);
+  font-family:var(--read);font-size:.72rem;font-weight:600;padding:3px 9px}
+.proto-item{padding:12px 14px;gap:10px;min-height:48px}
+.proto-item b{color:var(--text)}
+.proto-item small{color:var(--muted)}
+.proto-item.active{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--cyan)}
+html[data-theme="light"] .proto-item{background:var(--panel2);color:var(--text)}
+html[data-theme="light"] .proto-item.active{background:var(--accent-soft)}
+#protoCats{gap:8px}
+#protoCats .chip{min-height:44px}
+.proto-detail .card-head{padding-bottom:4px}
+.proto-osi-label{color:var(--label)}
+/* micro-libellés contrastés */
+.nav-label,.hero-demo-lbl{color:var(--label)}
+/* passe 17 correctifs capture : entrée 13 entière, pas d'entrée étirée */
+.nav-link{flex-wrap:nowrap}
+.nav-link>span{flex:1;min-width:0}
+.nav-link>svg,.nav-link .nav-num{flex:none}
+@media (min-width:1025px){
+  .nav-link{min-height:34px;padding:4px 10px}
+  .nav-label{margin:7px 10px 3px}
+}
+/* passe 17 pied : deux lignes pleines, aucun libellé tronqué ni chevauché */
+.sidebar-tools{grid-template-columns:minmax(0,1fr);gap:6px}
+.sidebar-tools .tool-btn{font-size:.82rem;padding:6px 12px;gap:8px}
+.sidebar-tools .motion-toggle .switch{margin-left:auto}
+.sidebar-tools .motion-state{margin-left:0}
+@media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
+  <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f7f2e9');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main">Aller au contenu principal</a>
@@ -2687,7 +2834,7 @@ html[data-theme="light"] .chip.active{background:var(--panel3);color:var(--text)
   <button type="button" class="nav-more" id="navMore" aria-label="Faire défiler le menu vers la suite"></button>
   <div class="sidebar-foot">
     <div class="sidebar-tools" role="group" aria-label="Préférences">
-    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Clair</span></button>
+    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Thème sombre</span></button>
     <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span><span class="switch" aria-hidden="true"></span></button>
     </div>
   </div>
@@ -2728,25 +2875,26 @@ html[data-theme="light"] .chip.active{background:var(--panel3);color:var(--text)
           </div>
         </div>
         <div class="globe-wrap"><canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
-          <p class="globe-cap" aria-hidden="true">Liaisons WAN</p>
+          <p class="globe-cap" aria-hidden="true">Bruxelles ↔ grandes villes</p>
         </div>
       </div>
       <section class="hero-cli" aria-labelledby="heroCliTitle">
         <div class="hero-cli-head">
           <p class="hero-cli-title" id="heroCliTitle">Sur SW1 — vérifier le VLAN 10 (ADMIN)</p>
           <span class="hero-cli-actions">
-            <button type="button" class="copy-btn" aria-label="Copier les commandes de vérification du VLAN 10" data-copytext="show%20vlan%20brief%0Ashow%20ip%20interface%20brief%20%7C%20include%20Vlan10"><svg aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copier</button>
+            <button type="button" class="copy-btn" aria-label="Copier les commandes de vérification du VLAN 10" data-copytext="show%20vlan%20brief%0Ashow%20ip%20interface%20brief%20%7C%20include%20Vlan10"><svg aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copier les commandes</button>
             <a href="#switch">Config switch</a>
           </span>
         </div>
         <div class="hero-cli-body" role="img" aria-label="Sorties Cisco IOS : le VLAN 10 ADMIN est actif sur Fa0/1 à Fa0/4, et l'interface Vlan10 en 192.168.10.2 est up/up">
           <p><span class="cli-p">SW1#</span> <span class="cli-c">show vlan brief</span></p>
-          <p class="cli-o">VLAN Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;Ports</p>
-          <p class="cli-o">---- ------------------ --------- -------------------------------</p>
-          <p class="cli-o">1&nbsp;&nbsp;&nbsp;&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;active</p>
-          <p class="cli-o">10&nbsp;&nbsp;&nbsp;ADMIN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;active&nbsp;&nbsp;&nbsp;&nbsp;Fa0/1, Fa0/2, Fa0/3, Fa0/4</p>
+          <p class="cli-grid cli-vlan cli-head"><span>VLAN</span><span>Name</span><span>Status</span><span>Ports</span></p>
+          <div class="cli-sep" aria-hidden="true"></div>
+          <p class="cli-grid cli-vlan cli-o"><span>1</span><span>default</span><span>active</span><span></span></p>
+          <p class="cli-grid cli-vlan cli-o"><span>10</span><span>ADMIN</span><span>active</span><span>Fa0/1, Fa0/2, Fa0/3, Fa0/4</span></p>
           <p><span class="cli-p">SW1#</span> <span class="cli-c">show ip interface brief | include Vlan10</span></p>
-          <p class="cli-o">Vlan10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;192.168.10.2&nbsp;&nbsp;&nbsp;&nbsp;YES manual up&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;up</p>
+          <p class="cli-grid cli-if cli-head"><span>Interface</span><span>IP-Address</span><span>OK?</span><span>Method</span><span>Status</span><span>Protocol</span></p>
+          <p class="cli-grid cli-if cli-o"><span>Vlan10</span><span>192.168.10.2</span><span>YES</span><span>manual</span><span>up</span><span>up</span></p>
         </div>
         <p class="hero-cli-note">Même exemple maison que le schéma ci-dessous : mêmes ports Fa0/1–4, même VLAN 10, passerelle R1 en 192.168.10.1.</p>
       </section>
@@ -11692,13 +11840,13 @@ function applyTheme(t) {
   const light = t === 'light';
   document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', light ? '#f6f7f8' : '#141210');
+  if (meta) meta.setAttribute('content', light ? '#f7f2e9' : '#16130f');
   $$('.theme-btn').forEach(btn => {
-    btn.setAttribute('aria-label', light ? 'Mode sombre' : 'Mode clair / vidéoprojecteur');
+    btn.setAttribute('aria-label', light ? 'Thème clair — passer au mode sombre' : 'Thème sombre — passer au mode clair / vidéoprojecteur');
     const use = btn.querySelector('use');
     if (use) use.setAttribute('href', light ? '#i-moon' : '#i-sun');
     const lbl = btn.querySelector('.theme-btn-label');
-    if (lbl) lbl.textContent = light ? 'Sombre' : 'Clair';
+    if (lbl) lbl.textContent = light ? 'Thème clair' : 'Thème sombre';
   });
   store.set('theme', light ? 'light' : 'dark');
   document.dispatchEvent(new CustomEvent('themechange'));
@@ -11763,13 +11911,13 @@ function initPasse21(){
       const all=$$('.nav-link',nav);
       const links=all.filter(a=>a.offsetParent!==null);
       const navRect=nav.getBoundingClientRect();
-      const hidden=links.filter(a=>a.getBoundingClientRect().bottom>navRect.bottom+1);
+      const hidden=links.filter(a=>a.getBoundingClientRect().bottom>navRect.bottom-2);
       const can=hidden.length>0 && nav.scrollTop+nav.clientHeight<nav.scrollHeight-4;
       nav.classList.toggle('can-scroll',can);
       if(more){
         if(can){
-          const num=a=>a.dataset.num||''; const first=num(hidden[0]), last=num(links.filter(a=>num(a)).pop());
-          const grp=hidden[0].dataset.group;
+          const num=a=>a.dataset.num||''; const firstHidden=hidden.find(a=>num(a))||hidden[0]; const first=num(firstHidden), last=num(links.filter(a=>num(a)).pop());
+          const grp=firstHidden.dataset.group;
           const homo=hidden.every(a=>a.dataset.group===grp);
           const cat=homo&&grp==='terrain'?'Terrain · ':homo&&grp==='etude'?'Étude · ':'Suite · ';
           more.textContent='↓ '+cat+first+'–'+last;
@@ -11780,7 +11928,7 @@ function initPasse21(){
     nav.addEventListener('scroll',upd,{passive:true}); if(more)more.addEventListener('click',()=>{nav.scrollBy({top:nav.clientHeight*0.8,behavior:motionOff()?'auto':'smooth'});setTimeout(upd,350);});
     addEventListener('resize',upd);
     $$('.nav-filter-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(upd,60)));
-    setTimeout(upd,300); setTimeout(upd,900);
+    setTimeout(upd,300); setTimeout(upd,900); setTimeout(upd,1800); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(upd); addEventListener('load',upd);
     document.addEventListener('pagechange',()=>setTimeout(upd,60));
     if('ResizeObserver' in window) new ResizeObserver(upd).observe(nav);
   }
@@ -12116,8 +12264,14 @@ function draw(){
     var y2=p[1]*COS_T-z1*SIN_T,z2=p[1]*SIN_T+z1*COS_T;
     return [cx+x1*R,cy-y2*R,z2,x1,y2];
   }
+  /* volume : sphère en dégradé radial, lumière haut-gauche */
+  var light=document.documentElement.dataset.theme==="light";
+  var grad=ctx.createRadialGradient(cx-R*0.35,cy-R*0.4,R*0.1,cx,cy,R);
+  if(light){grad.addColorStop(0,"rgba(255,253,248,0.95)");grad.addColorStop(0.55,"rgba(241,233,218,0.75)");grad.addColorStop(1,"rgba(179,159,127,0.45)");}
+  else{grad.addColorStop(0,"rgba(61,54,44,0.9)");grad.addColorStop(0.55,"rgba(34,30,25,0.65)");grad.addColorStop(1,"rgba(12,11,9,0.4)");}
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
   /* contour + graticule discret, comme un schéma */
-  ctx.lineWidth=1.6;ctx.strokeStyle=pal.rim;
+  ctx.lineWidth=2;ctx.strokeStyle=pal.rim;
   ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
   var i,j,p,q;
   clearB(gratB);
