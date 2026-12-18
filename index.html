@@ -2263,6 +2263,43 @@ html[data-theme="light"] .proto-loop-link{stroke:#6f8499}
 html[data-theme="light"] #protoSvg .t-node.dim{opacity:.85}
 html[data-theme="light"] .t-node .nbg{fill:#dde4e9;stroke:#4f5f6d;stroke-width:1.5}
 html[data-theme="light"] .t-node text{font-weight:700}
+
+/* =========================================================
+   PASSE 10 2026-12-18 — cible 7,0 (Neon 6,5 / Antigravity 5,8 / AI 6,8)
+   ========================================================= */
+/* hero : CTA parcours seul, démos groupées sous leur étiquette */
+.hero-demos{margin-top:18px}
+.hero-demo-lbl{display:block;margin-bottom:8px}
+.hero-demo-row{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:820px){.hero-demo-row .btn{flex:1 1 100%;justify-content:center}}
+/* Bungalow : en-tête aéré, note sur sa propre ligne */
+.topo-hero figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-bottom:10px}
+.topo-hero .fig-note{flex-basis:100%}
+/* pilule suite : emphase réduite, jamais collée à l'item coupé */
+.nav{padding-bottom:14px;scroll-padding-bottom:14px}
+.nav-more{margin:10px 12px 2px;width:calc(100% - 24px);padding:7px 12px;font-size:.8rem;
+  background:transparent;border-color:var(--line);color:var(--cyan)}
+.nav-more:hover{color:var(--cyan);border-color:var(--cyan);background:var(--panel2)}
+html[data-theme="light"] .nav-more{background:transparent;color:#475569;border-color:#c3ccd4}
+@media (max-width:1024px){
+  .sidebar-tools .tool-btn{min-height:44px;font-size:.76rem;padding:6px 8px}
+  .nav-more{margin-top:8px}
+}
+/* code-head : titre jamais tronqué, même zoom texte 200 % */
+.code-head{flex-wrap:wrap;height:auto}
+.code-head .t{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;min-width:0}
+/* protocoles clair : labels du schéma grands et contrastés */
+#protoSvg .t-node text{font-size:17px;font-weight:700}
+#protoSvg .t-node .sub{font-size:13.5px;font-weight:600}
+html[data-theme="light"] #protoSvg .t-node text{fill:#0b1520}
+html[data-theme="light"] #protoSvg .t-node .sub{fill:#1d3247}
+html[data-theme="light"] #protoSvg .t-node .nbg{fill:#e8edf1;stroke:#3d4f61;stroke-width:1.8}
+html[data-theme="light"] #protoSvg .t-node.dim{opacity:.92}
+html[data-theme="light"] #protoSvg .t-link{stroke:#5a7186;stroke-width:1.6}
+/* tableaux sr-only des graphiques : pas de display block hérité */
+table.sr-only{display:table}
+/* passe 10 capture : item partiel fondu proprement au-dessus de la pilule */
+.nav.can-scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2366,7 +2403,7 @@ html[data-theme="light"] .t-node text{font-weight:700}
     <div class="sidebar-tools" role="group" aria-label="Préférences">
     <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Clair</span></button>
     <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span></button>
-    <button class="tool-btn" id="searchBtnSide" type="button" aria-label="Recherche globale (Ctrl+K)" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
+    <button class="tool-btn" id="searchBtnSide" type="button" aria-label="Rechercher Ctrl K — recherche globale" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
     </div>
   </div>
 </aside>
@@ -2395,10 +2432,14 @@ html[data-theme="light"] .t-node text{font-weight:700}
           <h1>Le réseau, commande par commande.</h1>
           <p class="hero-sub">Séquence DHCP, trunk 802.1Q et topologie LAN : le pourquoi, la commande, la vérification.</p>
           <div class="hero-actions">
-            <a class="btn btn-sunset" href="#topology">Parcours conseillé, étape 1 : Topologie réseau</a>
+            <a class="btn btn-sunset" href="#topology">Étape 1 : Topologie réseau</a>
+          </div>
+          <div class="hero-demos">
             <span class="hero-demo-lbl">Raccourcis démo</span>
-            <a class="btn" href="#protocols">Démo DHCP (DORA)</a>
-            <a class="btn" href="#switch">Démo trunk 802.1Q</a>
+            <div class="hero-demo-row">
+              <a class="btn" href="#protocols">Démo DHCP (DORA)</a>
+              <a class="btn" href="#switch">Démo trunk 802.1Q</a>
+            </div>
           </div>
         </div>
         <div class="globe-wrap"><canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
@@ -2435,7 +2476,7 @@ html[data-theme="light"] .t-node text{font-weight:700}
         </button>
       </div>
       <div class="glass card reveal" style="margin-top:20px">
-        <div class="card-head"><h2>Parcours conseillé</h2><a class="btn btn-small" href="#topology">Commencer l’étape 1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="card-head"><h2>Parcours conseillé</h2></div>
         <p class="muted" style="margin-bottom:12px">Cinq étapes, dans l'ordre, pour passer de zéro à un premier lab complet.</p>
         <div class="btn-row">
           <a class="btn btn-ghost" href="#topology"><span>1 · Topologie réseau</span></a>
@@ -3416,7 +3457,7 @@ html[data-theme="light"] .t-node text{font-weight:700}
       <div class="glass card reveal" id="flashCard" style="margin-bottom:18px">
         <div class="card-head"><h2>Flashcards</h2><span class="muted small" id="fcCount">Carte 1/39</span></div>
         <p class="muted" style="margin-bottom:12px">Révisez les termes en mode carte : cliquez sur la carte pour voir la définition, puis dites si vous la connaissez. Les cartes « À revoir » reviennent à la fin du paquet.</p>
-        <button class="fc-card" id="fcCard" aria-label="Carte flash — cliquer pour retourner">
+        <button class="fc-card" id="fcCard">
           <span class="fc-inner">
             <span class="fc-face fc-front"><b id="fcTerm">—</b><span id="fcFull"></span><small>Cliquer pour retourner la carte</small></span>
             <span class="fc-face fc-back"><span id="fcDef"></span><small id="fcEx"></small></span>
@@ -4908,13 +4949,13 @@ function renderDashboard() {
 
   // Sous-réseaux par projet
   const maxN = Math.max(1, ...projs.map(p => (p.addressing || []).length));
-  $('#chartSubnets').innerHTML = projs.map(p => `<div class="hbar" tabindex="0" role="button" aria-label="Voir le projet ${esc(p.title)}" data-pid="${esc(p.id)}" title="Voir le projet"><span>${esc(p.title)}</span><div class="track"><i style="width:${(p.addressing || []).length / maxN * 100}%"></i></div><b>${(p.addressing || []).length}</b></div>`).join('');
+  $('#chartSubnets').innerHTML = projs.map(p => `<div class="hbar" tabindex="0" role="button" aria-label="${esc(p.title)} ${(p.addressing || []).length} — voir le projet, ${(p.addressing || []).length} sous-réseaux" data-pid="${esc(p.id)}" title="Voir le projet"><span>${esc(p.title)}</span><div class="track"><i style="width:${(p.addressing || []).length / maxN * 100}%"></i></div><b>${(p.addressing || []).length}</b></div>`).join('');
   $$('#chartSubnets .hbar').forEach(h => { h.addEventListener('click', () => openProject(h.dataset.pid)); h.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(h.dataset.pid);}}); });
 
   // Santé
   const state = pct >= 95 ? ['Opérationnel', 'state-ok', '#35c08d'] : pct >= 80 ? ['Dégradé', 'state-warn', '#dcc9ab'] : ['Critique', 'state-bad', '#ff7a6b'];
   const offByType = types.map(t => [t, count([t]).filter(d => !d.online).length]).filter(x => x[1]);
-  $('#healthPanel').innerHTML = `<div class="health">${donut([{ v: on, c: state[2] }, { v: inv.length - on, c: 'rgba(255,255,255,.1)' }], pct + '%', '', 'health-ring')}
+  $('#healthPanel').innerHTML = `<div class="health">${donut([{ v: on, c: state[2], l: 'En ligne' }, { v: inv.length - on, c: 'rgba(255,255,255,.1)', l: 'Hors ligne' }], pct + '%', 'disponibilité', 'health-ring')}
     <div><div class="health-state ${state[1]}">${state[0]}</div><p class="muted small">Seuils : ≥ 95 % opérationnel, ≥ 80 % dégradé, sinon critique.</p>
     <ul>${offByType.length ? offByType.map(([t, n]) => `<li><i class="dot off"></i>${n} ${DEVICE[t].label.toLowerCase()} offline</li>`).join('') : '<li><i class="dot on"></i>Aucun équipement offline</li>'}</ul></div></div>`;
 
@@ -4965,12 +5006,13 @@ function barChart(box, data, onClick) {
       <text class="val" x="${x + w / 2}" y="${y - 7}" text-anchor="middle">${d.value}</text>
       <text x="${x + w / 2}" y="${H - pad.b + 20}" text-anchor="middle">${d.label}</text>`;
   });
-  box.innerHTML = s + '</svg>';
+  box.innerHTML = s + '</svg>' + `<table class="sr-only"><caption>Équipements par type</caption><thead><tr><th scope="col">Type</th><th scope="col">Nombre</th></tr></thead><tbody>${data.map(d => `<tr><th scope="row">${esc(d.label)}</th><td>${d.value}</td></tr>`).join('')}</tbody></table>`;
   $$('.bar-rect', box).forEach(r => { r.addEventListener('click', () => onClick(r.dataset.key)); r.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onClick(r.dataset.key);}}); });
 }
 function donut(parts, center, sub, cls = 'donut') {
   const total = parts.reduce((a, p) => a + p.v, 0) || 1, R = 70, C = 2 * Math.PI * R;
-  let off = 0, s = `<svg class="${cls}" viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" stroke="rgba(255,255,255,.08)"/>`;
+  const summary = parts.filter(p => p.l).map(p => `${p.l} : ${p.v}`).join(', ');
+  let off = 0, s = `<svg class="${cls}" viewBox="0 0 200 200" role="${parts.some(p => p.k) ? 'group' : 'img'}" aria-label="${esc(summary || (center + ' ' + sub))}"><circle cx="100" cy="100" r="${R}" stroke="rgba(255,255,255,.08)"/>`;
   parts.forEach(p => {
     const len = C * p.v / total;
     s += `<circle class="seg" ${p.k?`tabindex="0" role="button" aria-label="Filtrer l'inventaire : ${p.l}, ${p.v} équipements"`:''} data-k="${p.k || ''}" cx="100" cy="100" r="${R}" stroke="${p.c}" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)" stroke-linecap="${p.v ? 'butt' : 'butt'}"><title>${p.l || ''} ${p.v}</title></circle>`;
@@ -5994,8 +6036,15 @@ function pktStop() {
   clearInterval(pktTimerId); pktTimerId = null; pktPlaying = false;
   $('#pktPlay').disabled = false; $('#pktPause').disabled = true;
 }
+function pktGoStep(s) {
+  pktStop();
+  pktProgress = Math.min(3, Math.max(0, s)) / 3;
+  pktRender();
+}
 function initPacketJourney() {
   pktRender();
+  $$('#pktSteps li').forEach(li => li.addEventListener('click', () => pktGoStep(+li.dataset.step)));
+  $$('#pktSvg .t-node').forEach(g => g.addEventListener('click', () => pktGoStep(+g.dataset.step)));
   $('#pktPlay').addEventListener('click', () => {
     if (pktPlaying) return;
     if (pktProgress >= 1) { pktProgress = 0; pktRender(); }
@@ -6701,7 +6750,7 @@ function protoSeqHtml(p) {
   $$('#protoCats .chip').forEach(b => b.addEventListener('click', () => { protoCat = b.dataset.cat; renderProtoList(); const n=document.querySelector('#protoCats .chip.active'); n&&n.focus({preventScroll:true}); const live=$('#protoLive'); if(live)live.textContent='Catégorie '+(protoCat==='all'?'Tous':protoCat)+' : '+$('#protoList').children.length+' protocoles'; }));
   const list = PROTOCOLS.filter(p => protoCat === 'all' || p.cat === protoCat);
   $('#protoCount').textContent = list.length + ' / ' + PROTOCOLS.length;
-  $('#protoList').innerHTML = list.map(p => `<button class="proto-item ${p.id === protoId ? 'active' : ''}" data-proto="${p.id}" ${p.id===protoId?'aria-current="true"':''} aria-label="Protocole ${esc(p.name)}, couche ${p.layer}"><b>${esc(p.name)}</b><small>${esc(p.cat)}</small><span class="proto-osi">Couche ${p.layer}</span></button>`).join('');
+  $('#protoList').innerHTML = list.map(p => `<button class="proto-item ${p.id === protoId ? 'active' : ''}" data-proto="${p.id}" ${p.id===protoId?'aria-current="true"':''} aria-label="${esc(p.name)} ${esc(p.cat)} Couche ${p.layer}"><b>${esc(p.name)}</b><small>${esc(p.cat)}</small><span class="proto-osi">Couche ${p.layer}</span></button>`).join('');
   $$('#protoList .proto-item').forEach(b => b.addEventListener('click', () => selectProtocol(b.dataset.proto, 0)));
 }
 function renderProtoDetail() {
@@ -7377,6 +7426,7 @@ function fcRender() {
   $('#fcDef').textContent = g.d;
   $('#fcEx').textContent = g.e ? 'Exemple : ' + g.e : '';
   $('#fcCard').classList.remove('flipped');
+  $('#fcCard').setAttribute('aria-label', 'Carte flash : ' + g.t + (g.f ? ' (' + g.f + ')' : '') + ' — ' + g.d + ' Cliquer pour retourner la carte.');
   $('#fcCount').textContent = `Carte ${fcIdx + 1}/${fcOrder.length}`;
   $('#fcScore').textContent = `Maîtrisées cette session : ${fcKnown}`;
 }
@@ -11247,7 +11297,7 @@ let nbFrozen = document.documentElement.dataset.motion === 'frozen', nbMotionUse
 function motionOff(){ return nbFrozen; }
 function syncMotionBtn(){
   document.documentElement.dataset.motion = nbFrozen ? 'frozen' : 'live';
-  $$('.motion-toggle').forEach(b => { b.setAttribute('aria-pressed', nbFrozen ? 'false' : 'true'); const st=b.querySelector('.motion-state'); if(st) st.textContent=nbFrozen?'non':'oui'; });
+  $$('.motion-toggle').forEach(b => { b.setAttribute('aria-pressed', nbFrozen ? 'false' : 'true'); const st=b.querySelector('.motion-state'); if(st){ st.textContent=nbFrozen?'non':'oui'; b.setAttribute('aria-label','Animations '+(nbFrozen?'non':'oui')+' — globe et schémas'); } });
 }
 function setMotion(frozen, user){
   nbFrozen = !!frozen;
@@ -11281,7 +11331,7 @@ function initPasse21(){
           const homo=hidden.every(a=>a.dataset.group===grp);
           const cat=homo&&grp==='terrain'?'Terrain · ':homo&&grp==='etude'?'Étude · ':'Suite · ';
           more.textContent='↓ '+cat+first+'–'+last;
-          more.style.display='block';more.setAttribute('aria-label','Faire défiler le menu : suite '+first+' à '+last);
+          more.style.display='block';more.setAttribute('aria-label',more.textContent+' — faire défiler le menu');
         } else { more.textContent=''; more.style.display='none'; }
       }
     };
@@ -11300,48 +11350,56 @@ function initPasse21(){
       if(action){c.removeAttribute('aria-pressed');return;}
       c.setAttribute('aria-pressed', String(c.classList.contains('active')));
     });
-    // Noms accessibles uniques SANS suffixe synthétique : contexte réel
-    // (page, section, carte, ligne) + texte visible en tête (Label in Name).
+    // Noms accessibles : contexte réel court, jamais de CLI injectée,
+    // jamais de suffixe synthétique, déduplication limitée à la page
+    // active (+ sidebar/topbar). Formulaires exclus : leurs labels natifs
+    // ne sont jamais réécrits.
     const clean=t=>(t||'').trim().replace(/\s+/g,' ');
-    const ctxOf=(el,forCopy)=>{
+    const visibleText=el=>{const parts=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('[aria-hidden="true"]'))continue;const v=clean(n.textContent);if(v)parts.push(v);}return clean(parts.join(' '));};
+    const ctxOf=el=>{
       const card=el.closest('.device-card,.lab-card,.ex-card,article,.card,.inv,.gate,li,tr');
       const h=card?.querySelector('h2,h3,.inv-meta b,td,b');
       const sec=el.closest('section.page')?.dataset.title;
       const head=el.closest('.code-block')?.querySelector('.code-head .t');
-      const row=el.closest('label,li,tr,.check-row,.routine-row');
-      let rowTxt=row&&!forCopy?clean(row.textContent).slice(0,70):'';
-      const td=el.closest('td'); // colonne constructeur (équivalences)
-      if(td&&td.parentElement){const idx=[...td.parentElement.children].indexOf(td);
+      const heads=el.closest('.page')?[...el.closest('.page').querySelectorAll('h2,h3')].filter(x=>x.compareDocumentPosition(el)&4):[];
+      const prev=heads.pop();
+      const td=el.closest('td');
+      let col=''; if(td&&td.parentElement){const idx=[...td.parentElement.children].indexOf(td);
         const th=td.closest('table')?.querySelectorAll('thead th')[idx];
-        if(th)rowTxt=clean(th.textContent);}
+        if(th)col=clean(th.textContent);}
       const zone=el.closest('#sidebar')?'menu latéral':el.closest('.topbar')?'barre du haut':'';
-      if(zone&&!rowTxt)rowTxt=zone;
-      const parts=[rowTxt,clean(head?.textContent),clean(h?.textContent),clean(sec)].filter((v,i,a)=>v&&a.indexOf(v)===i);
-      return parts.join(' · ');
+      const parts=[col,clean(head?.textContent),clean(prev?.textContent),clean(h?.textContent),clean(sec),zone]
+        .filter((v,k,a)=>v&&a.indexOf(v)===k);
+      return parts.slice(0,2).map(v=>v.length>48?v.slice(0,48).trim()+'…':v).join(' · ');
     };
-    const seen={};
     document.querySelectorAll('[data-copytext]').forEach(b=>{
-      const visible=clean(b.textContent)||'Copier';
-      let txt=''; try{txt=decodeURIComponent(b.dataset.copytext||'').trim().replace(/\s+/g,' ').slice(0,170);}catch(e){}
-      const ctx=ctxOf(b,true);
-      let lbl=visible+(ctx?' — '+ctx:'')+(txt?' — '+txt:'');
-      if(seen[lbl]){ // même commande, même section : préciser par le titre précédent dans la page
-        const heads=[...b.closest('.page').querySelectorAll('h2,h3')].filter(h=>h.compareDocumentPosition(b)&4);
-        const prev=clean(heads.pop()?.textContent);
-        if(prev&&!lbl.includes(prev))lbl=visible+' — '+prev+(txt?' — '+txt:'');
-      }
-      seen[lbl]=1; b.setAttribute('aria-label',lbl); b.dataset.copyLabeled='1';
+      const visible=visibleText(b)||'Copier';
+      const ctx=ctxOf(b);
+      b.setAttribute('aria-label', visible+(ctx?' — '+ctx:''));
+      b.dataset.copyLabeled='1';
     });
-    // doublons génériques boutons/liens/champs : contexte réel, jamais (2)
+    const scope=[...document.querySelectorAll('.page.active button,.page.active a[href],.page.active [role="button"],#sidebar button,#sidebar a[href],.topbar button,.topbar a[href]')]
+      .filter(el=>!el.hasAttribute('data-copytext')&&el.id!=='navMore'&&!el.classList.contains('motion-toggle'));
     const counts={};
-    const els=[...document.querySelectorAll('button,a[href],input,select,textarea,[role="button"]')];
-    const baseName=el=>clean(el.getAttribute('aria-label')||el.textContent||el.getAttribute('placeholder')||el.value||'');
-    els.forEach(el=>{const n=baseName(el);if(n)counts[n]=(counts[n]||0)+1;});
-    els.forEach(el=>{
-      if(el.hasAttribute('data-copytext'))return;
+    const baseName=el=>visibleText(el)||clean(el.getAttribute('aria-label')||'');
+    scope.forEach(el=>{const n=baseName(el);if(n)counts[n]=(counts[n]||0)+1;});
+    scope.forEach(el=>{
+      if(el.dataset.nbLabeled)return;
       const name=baseName(el); if(!name||counts[name]<2)return;
       const ctx=ctxOf(el);
-      if(ctx&&!name.includes(ctx))el.setAttribute('aria-label',name+' — '+ctx);
+      if(ctx&&!name.includes(ctx)){el.setAttribute('aria-label',name+' — '+ctx);el.dataset.nbLabeled='1';}
+    });
+    // Tableaux : caption + scope, une seule fois par tableau
+    document.querySelectorAll('table').forEach(tb=>{
+      tb.querySelectorAll('thead th').forEach(th=>{if(!th.hasAttribute('scope'))th.setAttribute('scope','col');});
+      tb.querySelectorAll('tbody th').forEach(th=>{if(!th.hasAttribute('scope'))th.setAttribute('scope','row');});
+      if(!tb.querySelector('caption')){
+        const card=tb.closest('.card,section.page');
+        const h=card?.querySelector('h2,h3');
+        const cap=document.createElement('caption');cap.className='sr-only';
+        cap.textContent=clean(h?.textContent)||clean(tb.closest('section.page')?.dataset.title)||'Tableau de données';
+        tb.prepend(cap);
+      }
     });
     R.querySelectorAll('[role="tablist"]').forEach(list=>{
       const tabs=$$('[role="tab"]',list);
