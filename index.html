@@ -2732,6 +2732,74 @@ html[data-theme="light"] .proto-item.active{background:var(--accent-soft)}
 .sidebar-tools .motion-toggle .switch{margin-left:auto}
 .sidebar-tools .motion-state{margin-left:0}
 @media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,1fr)}}
+
+/* =========================================================
+   PASSE 18 2026-12-18 — cible 7,0 (Neon 6,4 / AI 6,8)
+   ========================================================= */
+/* pied sidebar symétrique : 2 lignes, même géométrie, icône = état */
+.sidebar-tools{gap:6px}
+.sidebar-tools .tool-btn{height:44px;min-height:44px;padding:0 12px;gap:9px;
+  font-size:.82rem;font-weight:600;border-radius:10px;justify-content:flex-start}
+.sidebar-tools .tool-btn svg{width:17px;height:17px;flex:none}
+.sidebar-tools .foot-swap{margin-left:auto;color:var(--muted);font-size:.95rem}
+.sidebar-tools .motion-toggle .switch{margin-left:auto}
+.sidebar-tools .motion-state{font-weight:800;color:var(--accent-strong)}
+/* pilule suite allégée, discrète, libellé unique desktop/mobile */
+.nav{padding-bottom:44px;scroll-padding-bottom:44px}
+.nav-more{display:block;width:fit-content;margin:8px auto 2px;padding:5px 14px;
+  min-height:32px;font-size:.8rem;font-weight:700;letter-spacing:.02em;
+  background:transparent;color:var(--muted);border:1px solid var(--line-soft);
+  border-radius:999px;box-shadow:none}
+html[data-theme="light"] .nav-more{background:transparent;color:var(--muted);border-color:var(--line-soft)}
+.nav-more:hover{background:var(--panel2);color:var(--text)}
+@media (max-width:1024px){.nav-more{margin:10px auto 4px;min-height:36px}}
+/* CLI : commandes séparées des sorties, moins tassé */
+.hero-cli-body{padding:18px 20px 10px;line-height:1.95}
+.cli-cmdrow{margin:14px -8px 4px;padding:4px 8px;border-radius:8px;
+  background:color-mix(in srgb,var(--cyan) 12%,transparent);
+  box-shadow:inset 3px 0 0 var(--cyan)}
+.cli-cmdrow:first-child{margin-top:0}
+.hero-cli .cli-c{font-weight:700}
+.hero-cli .cli-o,.hero-cli .cli-head{padding-left:8px}
+.hero-cli-note{padding:10px 20px 16px}
+/* CLI clair : terminal brun chaud, pas de rupture quasi noire */
+html[data-theme="light"] .hero-cli{background:#3d2f21;border:1px solid #6b563e;
+  box-shadow:0 14px 30px -22px rgba(90,70,50,.55)}
+html[data-theme="light"] .hero-cli-head{background:#4a3826;border-bottom:1px solid #6b563e}
+html[data-theme="light"] .hero-cli-title{color:#f7f2e9}
+html[data-theme="light"] .hero-cli .cli-p{color:#a8d8e6}
+html[data-theme="light"] .hero-cli .cli-c{color:#ffffff}
+html[data-theme="light"] .hero-cli .cli-o{color:#e3d3b8}
+html[data-theme="light"] .hero-cli .cli-head{color:#c9b48f}
+html[data-theme="light"] .hero-cli .cli-sep{border-top-color:#6b563e}
+html[data-theme="light"] .hero-cli-note{color:#e3d3b8}
+html[data-theme="light"] .hero-cli-actions a{color:#a8d8e6}
+html[data-theme="light"] .cli-cmdrow{background:rgba(168,216,230,.14);box-shadow:inset 3px 0 0 #a8d8e6}
+/* protocoles : moins de formes — contrôles rayon 10, badges texte discret */
+.chip,.nav-filter-btn{border-radius:10px}
+.proto-view-tabs{border-radius:12px}
+.proto-view-tabs .chip{border-radius:9px}
+.proto-osi{background:transparent;border:none;padding:0;font-size:.74rem;
+  color:var(--muted);font-weight:600}
+.proto-item small{font-size:.78rem}
+html[data-theme="light"]{--muted:#3f3428;--label:#4a3826}
+html[data-theme="light"] .proto-item{background:var(--panel);border:1px solid var(--line-soft)}
+html[data-theme="light"] .proto-item.active{background:var(--accent-soft);border-color:var(--cyan)}
+/* schémas : marges texte R1/SW1 */
+.topo-node{padding:14px 18px;line-height:1.5}
+.r1-sub{display:block;margin-top:4px;line-height:1.55}
+.sw-txt{gap:3px;line-height:1.45}
+#protoSvg .t-node .sub{font-size:12.5px}
+/* globe : ombre propre, vide légende réduit */
+.globe-wrap{padding-bottom:0}
+.globe-wrap::after{bottom:20px;height:18px;box-shadow:0 8px 14px -8px rgba(0,0,0,.4)}
+.globe-cap{margin:0;font-size:.74rem}
+/* indicateur actif nav fini */
+.nav-link.active{box-shadow:inset 0 0 0 1px var(--line-soft)}
+.nav-link.active::before{top:8px;bottom:8px;width:3px;border-radius:3px}
+.nav-link.active .nav-num{color:var(--accent-strong);font-weight:800}
+.hero-cli-note{white-space:normal;max-width:78ch}
+.hero-cli .hero-cli-note{white-space:normal}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f7f2e9');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2834,7 +2902,7 @@ html[data-theme="light"] .proto-item.active{background:var(--accent-soft)}
   <button type="button" class="nav-more" id="navMore" aria-label="Faire défiler le menu vers la suite"></button>
   <div class="sidebar-foot">
     <div class="sidebar-tools" role="group" aria-label="Préférences">
-    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Thème sombre</span></button>
+    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-btn-label">Thème sombre</span><span class="foot-swap" aria-hidden="true">⇄</span></button>
     <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span><span class="switch" aria-hidden="true"></span></button>
     </div>
   </div>
@@ -2887,16 +2955,16 @@ html[data-theme="light"] .proto-item.active{background:var(--accent-soft)}
           </span>
         </div>
         <div class="hero-cli-body" role="img" aria-label="Sorties Cisco IOS : le VLAN 10 ADMIN est actif sur Fa0/1 à Fa0/4, et l'interface Vlan10 en 192.168.10.2 est up/up">
-          <p><span class="cli-p">SW1#</span> <span class="cli-c">show vlan brief</span></p>
+          <p class="cli-cmdrow"><span class="cli-p">SW1#</span> <span class="cli-c">show vlan brief</span></p>
           <p class="cli-grid cli-vlan cli-head"><span>VLAN</span><span>Name</span><span>Status</span><span>Ports</span></p>
           <div class="cli-sep" aria-hidden="true"></div>
           <p class="cli-grid cli-vlan cli-o"><span>1</span><span>default</span><span>active</span><span></span></p>
           <p class="cli-grid cli-vlan cli-o"><span>10</span><span>ADMIN</span><span>active</span><span>Fa0/1, Fa0/2, Fa0/3, Fa0/4</span></p>
-          <p><span class="cli-p">SW1#</span> <span class="cli-c">show ip interface brief | include Vlan10</span></p>
+          <p class="cli-cmdrow"><span class="cli-p">SW1#</span> <span class="cli-c">show ip interface brief | include Vlan10</span></p>
           <p class="cli-grid cli-if cli-head"><span>Interface</span><span>IP-Address</span><span>OK?</span><span>Method</span><span>Status</span><span>Protocol</span></p>
           <p class="cli-grid cli-if cli-o"><span>Vlan10</span><span>192.168.10.2</span><span>YES</span><span>manual</span><span>up</span><span>up</span></p>
         </div>
-        <p class="hero-cli-note">Même exemple maison que le schéma ci-dessous : mêmes ports Fa0/1–4, même VLAN 10, passerelle R1 en 192.168.10.1.</p>
+        <p class="hero-cli-note">Même exemple maison que le schéma ci-dessous : mêmes ports Fa0/1–4, même VLAN 10, passerelle R1 en 192.168.10.1. « Copier les commandes » ne copie que les 2 commandes, pas les sorties.</p>
       </section>
       <figure class="topo-hero">
         <figcaption><span class="fig-t">Bungalow LAN — exemple maison : quatre postes, un switch, une passerelle</span> <span class="fig-note">Schéma illustratif · <a href="#topology">ouvrir la page Topologie réseau</a></span></figcaption>
@@ -7103,7 +7171,7 @@ function protoSvgHtml(step) {
   m.nodes.forEach(n => {
     const dim = involved.has(n.l) ? '' : ' dim';
     const sub=(step.nodes.find(x=>x.l===n.l)||{}).s||n.s;
-    s += `<g class="t-node${dim}" transform="translate(${n.x} ${n.y})"><rect class="nbg" x="-84" y="-40" width="168" height="80" rx="14"/><use href="#${n.i}" x="-15" y="-37" width="30" height="30"/><text y="13" ${n.l.length>13?'textLength="154" lengthAdjust="spacingAndGlyphs"':''}>${esc(n.l)}</text><text class="sub" y="31" ${sub.length>17?'textLength="154" lengthAdjust="spacingAndGlyphs"':''}>${esc(sub)}</text></g>`;
+    s += `<g class="t-node${dim}" transform="translate(${n.x} ${n.y})"><rect class="nbg" x="-88" y="-42" width="176" height="84" rx="14"/><use href="#${n.i}" x="-14" y="-39" width="28" height="28"/><text y="12" ${n.l.length>13?'textLength="160" lengthAdjust="spacingAndGlyphs"':''}>${esc(n.l)}</text><text class="sub" y="31" ${sub.length>17?'textLength="160" lengthAdjust="spacingAndGlyphs"':''}>${esc(sub)}</text></g>`;
   });
   const pos = protoPointAt(pts, 0);
   const label = step.label || '';
@@ -11844,7 +11912,7 @@ function applyTheme(t) {
   $$('.theme-btn').forEach(btn => {
     btn.setAttribute('aria-label', light ? 'Thème clair — passer au mode sombre' : 'Thème sombre — passer au mode clair / vidéoprojecteur');
     const use = btn.querySelector('use');
-    if (use) use.setAttribute('href', light ? '#i-moon' : '#i-sun');
+    if (use) use.setAttribute('href', light ? '#i-sun' : '#i-moon');
     const lbl = btn.querySelector('.theme-btn-label');
     if (lbl) lbl.textContent = light ? 'Thème clair' : 'Thème sombre';
   });
@@ -11917,10 +11985,7 @@ function initPasse21(){
       if(more){
         if(can){
           const num=a=>a.dataset.num||''; const firstHidden=hidden.find(a=>num(a))||hidden[0]; const first=num(firstHidden), last=num(links.filter(a=>num(a)).pop());
-          const grp=firstHidden.dataset.group;
-          const homo=hidden.every(a=>a.dataset.group===grp);
-          const cat=homo&&grp==='terrain'?'Terrain · ':homo&&grp==='etude'?'Étude · ':'Suite · ';
-          more.textContent='↓ '+cat+first+'–'+last;
+          more.textContent='↓ Suite · '+first+'–'+last;
           more.style.display='block';more.setAttribute('aria-label',more.textContent+' — faire défiler le menu');
         } else { more.textContent=''; more.style.display='none'; }
       }
@@ -12228,14 +12293,14 @@ function palette(){
   var ink=hexRgb(cs.getPropertyValue("--text")); /* pulses : encre du texte, distincte des arcs */
   var panel=hexRgb(cs.getPropertyValue("--bg"));
   var land=[],arc=[];
-  var landA=theme==="light"?0.85:0.78; /* points renforcés, intérieur >=3:1 dans les deux thèmes */
+  var landA=theme==="light"?0.82:0.95; /* points renforcés, intérieur >=3:1 dans les deux thèmes */
   for(var i=0;i<12;i++){var z=(i+0.5)/12; /* palette lineaire : fadeZ applique l'unique smoothstep */
     land.push("rgba("+dot+","+(landA*z).toFixed(3)+")")}
-  for(i=1;i<=10;i++)arc.push("rgba("+acc+","+(i/10).toFixed(3)+")"); /* buckets 1..10, aucun slot 0 */
+  for(i=1;i<=10;i++)arc.push("rgba("+acc+","+(0.25+0.75*i/10).toFixed(3)+")"); /* buckets 1..10, aucun slot 0 */
   var grat=[];
   for(i=0;i<6;i++)grat.push("rgba("+dot+","+(0.02+i*0.035).toFixed(3)+")"); /* meridiens en retrait */
   palCache={land:land,arc:arc,
-    rim:"rgba("+dot+",0.72)",grat:grat,
+    rim:"rgba("+dot+","+(theme==="light"?0.42:0.6)+")",grat:grat,
     label:"rgba("+dot+",1)",
     node:"rgba("+acc+",0.95)",pulse:"rgba("+ink+",1)",pulseRing:"rgba("+panel+",1)",halo:"rgba("+acc+",0.55)"};
   palTheme=theme;return palCache;
@@ -12271,7 +12336,7 @@ function draw(){
   else{grad.addColorStop(0,"rgba(61,54,44,0.9)");grad.addColorStop(0.55,"rgba(34,30,25,0.65)");grad.addColorStop(1,"rgba(12,11,9,0.4)");}
   ctx.fillStyle=grad;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
   /* contour + graticule discret, comme un schéma */
-  ctx.lineWidth=2;ctx.strokeStyle=pal.rim;
+  ctx.lineWidth=light?1.4:1.8;ctx.strokeStyle=pal.rim;
   ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
   var i,j,p,q;
   clearB(gratB);
