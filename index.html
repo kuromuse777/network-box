@@ -2392,6 +2392,33 @@ html[data-motion="frozen"] .sidebar-tools .motion-toggle .ic-alt{display:none}
 .sidebar-tools .motion-toggle .switch{width:28px}
 .sidebar-tools .motion-toggle[aria-pressed="true"] .switch::after{transform:translateX(10px)}
 @media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+
+/* =========================================================
+   PASSE 13 2026-12-18 — cible 7,0 (Neon 5,5 / Antigravity 6,8 / AI 6,9)
+   ========================================================= */
+/* recherche en haut de la navigation, desktop et tiroir mobile */
+.sidebar-search{padding:10px 12px 4px;flex:none}
+.sidebar-search #searchBtnSide{display:flex;width:100%;flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:1024px){.sidebar-search #searchBtnSide{display:flex}.sidebar-search kbd{display:none}}
+/* pilule : fondu court, il ne grise que l'item partiel compté dans la plage */
+.nav.can-scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 20px),transparent)}
+/* pied allégé : thème + animations, Animations sans cadre, Sombre une ligne */
+.sidebar-tools{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}
+.sidebar-tools .motion-toggle{border-color:transparent;background:transparent;box-shadow:none}
+.sidebar-tools .motion-toggle:hover{background:var(--panel2)}
+.sidebar-tools .theme-btn{flex-wrap:nowrap;white-space:nowrap}
+.sidebar-tools .theme-btn .theme-btn-label{white-space:nowrap}
+@media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}}
+/* schéma protocoles : textes dans les boîtes, halo, liens sous les nœuds */
+#protoSvg .t-node text{font-size:16px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+#protoSvg .t-node .sub{font-size:12.5px}
+html[data-theme="light"] #protoSvg .t-node text{fill:#0b1520;stroke:#ffffff}
+html[data-theme="light"] #protoSvg .t-node .sub{fill:#1d3247}
+.sidebar-tools .motion-toggle{gap:6px}
+.sidebar-tools .motion-state{margin-left:2px}
+.sidebar-tools{grid-template-columns:minmax(0,.62fr) minmax(0,1.55fr)}
+.sidebar-tools .motion-state{margin-left:4px}
+@media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2457,6 +2484,7 @@ html[data-motion="frozen"] .sidebar-tools .motion-toggle .ic-alt{display:none}
   <button class="icon-btn" id="menuClose" type="button" aria-label="Fermer le menu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
 
+  <div class="sidebar-search"><button class="tool-btn" id="searchBtnSide" type="button" aria-label="Rechercher Ctrl K — recherche globale" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div>
   <nav class="nav" aria-label="Pages du site">
     <div class="nav-filter" role="group" aria-label="Filtrer la navigation">
       <button type="button" class="nav-filter-btn active" data-f="all">Tout</button>
@@ -2493,7 +2521,6 @@ html[data-motion="frozen"] .sidebar-tools .motion-toggle .ic-alt{display:none}
   <button type="button" class="nav-more" id="navMore" aria-label="Faire défiler le menu vers la suite"></button>
   <div class="sidebar-foot">
     <div class="sidebar-tools" role="group" aria-label="Préférences">
-    <button class="tool-btn" id="searchBtnSide" type="button" aria-label="Rechercher Ctrl K — recherche globale" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
     <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Clair</span></button>
     <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span><span class="switch" aria-hidden="true"></span></button>
     </div>
@@ -2886,7 +2913,7 @@ html[data-motion="frozen"] .sidebar-tools .motion-toggle .ic-alt{display:none}
         </div>
         <form class="subnet-form" id="ipv6Form" autocomplete="off">
           <label class="field"><span>Adresse IPv6</span><input id="v6Addr" value="2001:db8::1" placeholder="2001:db8::1"></label>
-          <label class="field"><span>Préfixe /</span><input id="v6Prefix" type="number" min="0" max="128" value="64"></label>
+          <label class="field"><span>Préfixe IPv6 /</span><input id="v6Prefix" type="number" min="0" max="128" value="64"></label>
           <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-calc"/></svg><span>Calculer</span></button>
         </form>
         <p class="form-error" id="ipv6Error" role="alert"></p>
@@ -2906,7 +2933,7 @@ html[data-motion="frozen"] .sidebar-tools .motion-toggle .ic-alt{display:none}
           <p id="vlsmStep" style="margin-bottom:12px"></p>
           <form class="subnet-form" id="vlsmForm" autocomplete="off">
             <label class="field"><span>Adresse réseau</span><input id="vlsmAddr" placeholder="192.168.10.0"></label>
-            <label class="field"><span>Préfixe /</span><input id="vlsmPrefix" type="number" min="0" max="32" placeholder="25"></label>
+            <label class="field"><span>Préfixe VLSM /</span><input id="vlsmPrefix" type="number" min="0" max="32" placeholder="25"></label>
             <button class="btn btn-sunset" type="submit"><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Vérifier</span></button>
           </form>
           <p class="form-error" id="vlsmError" role="alert"></p>
@@ -5741,8 +5768,18 @@ function initProjects() {
       try {
         const data = JSON.parse(rd.result);
         if (!Array.isArray(data)) throw 0;
-        const ok = data.filter(p => p && p.title && p.equipment).map(p => ({ ...p, id: 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), demo: false }));
-        customProjects.push(...ok); saveProjects(); renderProjects(); toast(`${ok.length} projet(s) importé(s)`);
+        const keyOf = p => [p.title, p.description || '', p.category || '', JSON.stringify(p.equipment || {})].join('|').toLowerCase();
+        const seen = new Set(customProjects.map(keyOf));
+        const ok = [];
+        let skipped = 0;
+        data.filter(p => p && p.title && p.equipment).forEach(p => {
+          const k = keyOf(p);
+          if (seen.has(k)) { skipped++; return; }
+          seen.add(k);
+          ok.push({ ...p, id: 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), demo: false });
+        });
+        customProjects.push(...ok); saveProjects(); renderProjects();
+        toast(ok.length ? `${ok.length} projet(s) importé(s)${skipped ? `, ${skipped} doublon(s) ignoré(s)` : ''}` : 'Aucun nouveau projet : doublon(s) ignoré(s)');
       } catch (_) { toast('Fichier JSON invalide', 'err'); }
       e.target.value = '';
     };
@@ -6721,7 +6758,8 @@ function protoSvgHtml(step) {
   }
   m.nodes.forEach(n => {
     const dim = involved.has(n.l) ? '' : ' dim';
-    s += `<g class="t-node${dim}" transform="translate(${n.x} ${n.y})"><rect class="nbg" x="-56" y="-34" width="112" height="68" rx="14"/><use href="#${n.i}" x="-14" y="-32" width="28" height="28"/><text y="14" ${n.l.length>10?'textLength="104" lengthAdjust="spacingAndGlyphs"':''}>${esc(n.l)}</text><text class="sub" y="30">${esc((step.nodes.find(x=>x.l===n.l)||{}).s||n.s)}</text></g>`;
+    const sub=(step.nodes.find(x=>x.l===n.l)||{}).s||n.s;
+    s += `<g class="t-node${dim}" transform="translate(${n.x} ${n.y})"><rect class="nbg" x="-74" y="-38" width="148" height="76" rx="14"/><use href="#${n.i}" x="-13" y="-35" width="26" height="26"/><text y="13" ${n.l.length>13?'textLength="138" lengthAdjust="spacingAndGlyphs"':''}>${esc(n.l)}</text><text class="sub" y="31" ${sub.length>17?'textLength="138" lengthAdjust="spacingAndGlyphs"':''}>${esc(sub)}</text></g>`;
   });
   const pos = protoPointAt(pts, 0);
   const label = step.label || '';
@@ -7519,7 +7557,7 @@ function fcRender() {
   $('#fcDef').textContent = g.d;
   $('#fcEx').textContent = g.e ? 'Exemple : ' + g.e : '';
   $('#fcCard').classList.remove('flipped');
-  $('#fcCard').setAttribute('aria-label', 'Carte flash : ' + g.t + (g.f ? ' (' + g.f + ')' : '') + '. Cliquer pour retourner et révéler la définition.');
+  $('#fcCard').setAttribute('aria-label', g.t + (g.f ? ' ' + g.f : '') + ' Cliquer pour retourner la carte — carte flash, la définition sera révélée.');
   $('#fcCard').setAttribute('aria-expanded','false');
   $('#fcCount').textContent = `Carte ${fcIdx + 1}/${fcOrder.length}`;
   $('#fcScore').textContent = `Maîtrisées cette session : ${fcKnown}`;
@@ -7538,8 +7576,8 @@ function initFlashcards() {
   fcShuffle();
   $('#fcCard').addEventListener('click', () => { const c=$('#fcCard'), g=GLOSSARY[fcOrder[fcIdx]]; const flipped=c.classList.toggle('flipped');
     c.setAttribute('aria-expanded',String(flipped));
-    c.setAttribute('aria-label', flipped ? 'Carte flash : '+g.t+' — '+g.d+(g.e?' Exemple : '+g.e:'')+' Cliquer pour revenir au terme.'
-      : 'Carte flash : '+g.t+(g.f?' ('+g.f+')':'')+'. Cliquer pour retourner et révéler la définition.'); });
+    c.setAttribute('aria-label', flipped ? g.d+(g.e?' Exemple : '+g.e:'')+' — '+g.t+', cliquer pour revenir au terme.'
+      : g.t+(g.f?' '+g.f:'')+' Cliquer pour retourner la carte — carte flash, la définition sera révélée.'); });
   $('#fcKnow').addEventListener('click', () => fcNext(true));
   $('#fcReview').addEventListener('click', () => fcNext(false));
   $('#fcShuffle').addEventListener('click', () => { fcShuffle(); toast('Cartes mélangées'); });
@@ -10340,7 +10378,7 @@ function initSites() {
   $('#siteAdd').addEventListener('click', () => {
     const name = $('#siteName').value.trim(), lan = $('#siteLan').value.trim();
     if (!name) { toast('Le nom du site est obligatoire', 'err'); return; }
-    if (!isValidLan(lan)) { toast('LAN invalide : attendu 192.168.20.0/24', 'err'); $('#siteLan').classList.add('invalid'); return; }
+    if (!isValidLan(lan)) { toast('LAN invalide : format CIDR attendu, ex. 192.168.20.0/24', 'err'); $('#siteLan').classList.add('invalid'); return; }
     if (editSiteId) {
       const s = mySites.find(x => x.id === editSiteId);
       if (!s) { endSiteEdit(); return; }
@@ -10407,7 +10445,7 @@ function initSites() {
         const seen = new Set();
         const clean = data.sites.map(s => {
           if (!s || typeof s.name !== 'string' || !s.name.trim()) throw new Error('Un site sans nom valide.');
-          if (!isValidLan(s.lan)) throw new Error(`LAN invalide pour « ${s.name} » : attendu 192.168.20.0/24.`);
+          if (!isValidLan(s.lan)) throw new Error(`LAN invalide pour « ${s.name} » : format CIDR attendu, ex. 192.168.20.0/24.`);
           const str = v => typeof v === 'string' ? v : '';
           let id = typeof s.id === 'string' && s.id ? s.id : '';
           if (!id || seen.has(id)) id = 's' + Date.now() + Math.random().toString(36).slice(2, 7);
@@ -11418,7 +11456,7 @@ function initPasse21(){
       const all=$$('.nav-link',nav);
       const links=all.filter(a=>a.offsetParent!==null);
       const navRect=nav.getBoundingClientRect();
-      const hidden=links.filter(a=>a.getBoundingClientRect().bottom>navRect.bottom-32);
+      const hidden=links.filter(a=>a.getBoundingClientRect().bottom>navRect.bottom+1);
       const can=hidden.length>0 && nav.scrollTop+nav.clientHeight<nav.scrollHeight-4;
       nav.classList.toggle('can-scroll',can);
       if(more){
@@ -11490,22 +11528,39 @@ function initPasse21(){
       const ctx=ctxOf(el);
       if(ctx&&!name.includes(ctx)){el.setAttribute('aria-label',name+' — '+ctx);el.dataset.nbLabeled='1';}
     });
-    // Tableaux : caption + scope, une seule fois par tableau
+    // Tableaux : caption descriptive unique par page, région nommée d'après elle
+    const capSeen={};
     document.querySelectorAll('table:not(.sr-only)').forEach(tb=>{
       if(!tb.closest('.table-wrap,.proto-table-wrap')&&tb.parentElement){
         const w=document.createElement('div');w.className='table-wrap';tb.parentElement.insertBefore(w,tb);w.appendChild(tb);
       }
-      const wrap=tb.closest('.table-wrap,.proto-table-wrap');
-      if(wrap&&!wrap.dataset.nbScroll){wrap.dataset.nbScroll='1';wrap.setAttribute('tabindex','0');wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Tableau défilant : '+(clean(tb.querySelector('caption')?.textContent)||clean(tb.closest('section.page')?.dataset.title)||'données')); }
       tb.querySelectorAll('thead th').forEach(th=>{if(!th.hasAttribute('scope'))th.setAttribute('scope','col');});
       tb.querySelectorAll('tbody th').forEach(th=>{if(!th.hasAttribute('scope'))th.setAttribute('scope','row');});
-      if(!tb.querySelector('caption')){
-        const card=tb.closest('.card,section.page');
-        const h=card?.querySelector('h2,h3');
-        const cap=document.createElement('caption');cap.className='sr-only';
-        cap.textContent=clean(h?.textContent)||clean(tb.closest('section.page')?.dataset.title)||'Tableau de données';
-        tb.prepend(cap);
+      const page=tb.closest('section.page');
+      const heads=page?[...page.querySelectorAll('h2,h3')].filter(x=>x.compareDocumentPosition(tb)&4):[];
+      const prevH=clean(heads.pop()?.textContent);
+      const cardH=clean(tb.closest('.card')?.querySelector('h2,h3')?.textContent);
+      const cols=[...tb.querySelectorAll('thead th')].map(th=>clean(th.textContent)).filter(Boolean).slice(0,3).join(', ');
+      let cap=tb.querySelector('caption');
+      if(!cap){cap=document.createElement('caption');cap.className='sr-only';tb.prepend(cap);}
+      if(!tb.dataset.nbCaption){
+        let base=clean(cap.textContent);
+        if(!base||base===clean(page?.dataset.title)) base=prevH||cardH||base||'Tableau de données';
+        tb.dataset.nbCaption=base;
       }
+      let label=tb.dataset.nbCaption;
+      const key=(page?.id||'')+'|'+label;
+      capSeen[key]=(capSeen[key]||0)+1;
+      if(capSeen[key]>1){
+        const extra=[prevH!==label?prevH:'',cols].filter(Boolean).join(' — ');
+        if(extra) label=label+' — '+extra;
+        const key2=(page?.id||'')+'|'+label;
+        capSeen[key2]=(capSeen[key2]||0)+1;
+        if(capSeen[key2]>1) label=label+' ('+capSeen[key2]+')';
+      }
+      if(cap.classList.contains('sr-only')) cap.textContent=label;
+      const wrap=tb.closest('.table-wrap,.proto-table-wrap');
+      if(wrap){wrap.dataset.nbScroll='1';wrap.setAttribute('tabindex','0');wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Tableau défilant : '+label); }
     });
     R.querySelectorAll('[role="tablist"]').forEach(list=>{
       const tabs=$$('[role="tab"]',list);
