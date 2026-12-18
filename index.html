@@ -3241,6 +3241,9 @@ html[data-theme="light"] pre,html[data-theme="light"] .hero-cli-body{background:
 .globe-wrap{padding:.4rem!important}
 .brand-logo,.hyb-splash-logo{background:var(--cyan)!important;color:var(--cyan-ink)!important;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 
+#page-firewall .table caption{text-align:left;padding:.4rem 0}
+#page-firewall .table th{white-space:nowrap}
+#page-firewall .table td{font-family:inherit}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f7f2e9');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -3345,6 +3348,7 @@ html[data-theme="light"] pre,html[data-theme="light"] .hero-cli-body{background:
     <a href="#glossary" class="nav-link" data-page="glossary" data-group="etude"><svg aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span>Glossaire</span></a>
     <p class="nav-label" data-group="terrain">Terrain</p>
     <a href="#l3" class="nav-link" data-page="l3" data-group="terrain" title="Raccourci : Alt + L"><svg aria-hidden="true" focusable="false"><use href="#d-firewall"/></svg><span>Fiches L3 terrain</span></a>
+    <a href="#firewall" class="nav-link" data-page="firewall" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#d-firewall"/></svg><span>Firewalling</span></a>
     <a href="#diag" class="nav-link" data-page="diag" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg><span>Diagnostic guidé</span></a>
     <a href="#runbooks" class="nav-link" data-page="runbooks" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Procédures d’incident</span></a>
     <a href="#genconfig" class="nav-link" data-page="genconfig" data-group="terrain"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span>Générateur de config</span></a>
@@ -4464,6 +4468,161 @@ html[data-theme="light"] pre,html[data-theme="light"] .hero-cli-body{background:
       <div class="toolbar-actions reveal"><p class="muted small l3-count" id="l3Count" aria-live="polite"></p>
         <button class="btn btn-ghost btn-small" id="l3Print" style="margin-left:auto">Imprimer les fiches affichées</button></div>
       <div class="l3-list" id="l3List"></div>
+    </div>
+  </section>
+
+
+  <!-- ========== FIREWALLING ========== -->
+  <section class="page" id="page-firewall" data-title="Firewalling">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Terrain · sécurité réseau</p>
+        <h1>Firewalling : <span class="grad">orchestrer les flux</span></h1>
+        <p>Un pare-feu ne se configure pas règle par règle au hasard : on dessine les zones, on écrit la matrice de flux, puis seulement on traduit en configuration. Tout est interdit par défaut, on autorise uniquement ce qui est nommé.</p>
+      </div>
+      <div class="demo-banner reveal"><svg aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>À valider en maquette</strong> : les configurations ci-dessous sont des exemples d’apprentissage, pas testés sur matériel réel. Adresses de documentation : 203.0.113.0/24 côté WAN. Rien n’est marqué validé sans test Packet Tracer.</span></div>
+
+      <div class="glass card reveal">
+        <div class="card-head"><h2>1. Les zones et la confiance</h2></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Zones du pare-feu"><table class="table"><caption>Zones, confiance et contenu</caption><thead><tr><th scope="col">Zone</th><th scope="col">Confiance</th><th scope="col">Contenu</th><th scope="col">Règle d’or</th></tr></thead><tbody>
+        <tr><td><strong>LAN</strong></td><td>Haute</td><td>Postes, imprimantes, utilisateurs</td><td>Sort vers Internet et la DMZ, jamais exposé</td></tr>
+        <tr><td><strong>DMZ</strong></td><td>Moyenne</td><td>Serveurs exposés : web, mail, reverse proxy</td><td>Accessible depuis Internet sur les ports publiés seulement ; ne parle jamais au LAN</td></tr>
+        <tr><td><strong>WAN</strong></td><td>Zéro</td><td>Internet, FAI</td><td>N’entre que vers la DMZ, sur le service publié</td></tr>
+        </tbody></table></div>
+        <p>La DMZ est un sas : si le serveur web est compromis, l’attaquant reste coincé dans la DMZ, sans chemin vers les postes du LAN.</p>
+      </div>
+
+      <div class="glass card reveal">
+        <div class="card-head"><h2>2. La matrice de flux, avant toute règle</h2></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Matrice de flux"><table class="table"><caption>Flux autorisés entre zones</caption><thead><tr><th scope="col">Source → Destination</th><th scope="col">Décision</th><th scope="col">Détail</th></tr></thead><tbody>
+        <tr><td>LAN → WAN</td><td><strong>Oui</strong></td><td>HTTP, HTTPS, DNS inspectés ; réponses suivies automatiquement</td></tr>
+        <tr><td>LAN → DMZ</td><td><strong>Oui, admin</strong></td><td>Administration des serveurs, depuis les postes désignés</td></tr>
+        <tr><td>WAN → DMZ</td><td><strong>Oui, publié</strong></td><td>TCP 443 vers le serveur web 192.168.40.20 uniquement</td></tr>
+        <tr><td>WAN → LAN</td><td><strong>Jamais</strong></td><td>Aucune règle, donc bloqué par défaut</td></tr>
+        <tr><td>DMZ → LAN</td><td><strong>Jamais</strong></td><td>Le point clé : un serveur compromis ne rebondit pas</td></tr>
+        <tr><td>DMZ → WAN</td><td><strong>Limité</strong></td><td>Mises à jour et services nommés seulement</td></tr>
+        </tbody></table></div>
+        <p><strong>Default deny</strong> : tout flux absent de la matrice est refusé. On n’écrit pas « bloquer le méchant », on autorise le nécessaire, le reste tombe.</p>
+      </div>
+
+      <div class="glass card reveal">
+        <div class="card-head"><h2>3. Ordre, stateful, NAT, journalisation</h2></div>
+        <ul>
+          <li><strong>Première correspondance gagne</strong> : les règles se lisent de haut en bas, on s’arrête à la première qui correspond. Règles précises en haut, larges en bas, refus final tout en bas. Une règle large trop haut rend les suivantes invisibles : piège classique.</li>
+          <li><strong>Stateful contre ACL</strong> : le pare-feu suit les connexions. Si le LAN ouvre une page web, la réponse rentre sans règle retour. Une ACL ne comprend rien aux sessions : il faut autoriser les retours à la main, et c’est là que les trous naissent.</li>
+          <li><strong>NAT</strong> : il se décide avec les flux, pas après. Sortie LAN traduite vers l’adresse WAN ; publication DMZ traduite vers le serveur. Tester le flux et la traduction ensemble.</li>
+          <li><strong>Journalisation</strong> : chaque refus important est journalisé (<code>drop log</code>), sinon on dépanne à l’aveugle. Journaliser aussi les autorisations sensibles, pas tout le trafic banal.</li>
+          <li><strong>Moindre privilège</strong> : une règle = une source, une destination, un service. « Any any permit » n’est jamais une règle, c’est un aveu.</li>
+        </ul>
+      </div>
+
+      <div class="glass card reveal">
+        <div class="card-head"><h2>4. Configuration complète — Cisco Zone-Based Firewall</h2></div>
+        <p>La matrice traduite en IOS : zones, interfaces, classes, politiques, paires de zones. <code>inspect</code> autorise et suit la session ; sans zone-pair, le flux n’existe pas.</p>
+        <div class="code-wrap"><pre><code>! 1. Les zones
+zone security LAN
+zone security WAN
+zone security DMZ
+!
+! 2. Interfaces dans leurs zones
+interface GigabitEthernet0/0
+ description LAN
+ ip address 192.168.10.1 255.255.255.0
+ zone-member security LAN
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description WAN
+ ip address 203.0.113.2 255.255.255.252
+ zone-member security WAN
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description DMZ
+ ip address 192.168.40.1 255.255.255.0
+ zone-member security DMZ
+ no shutdown
+!
+! 3. Sortie LAN : web et DNS inspectés
+class-map type inspect match-any LAN-SORTIE
+ match protocol http
+ match protocol https
+ match protocol dns
+!
+policy-map type inspect LAN-VERS-WAN
+ class type inspect LAN-SORTIE
+  inspect
+ class class-default
+  drop log
+!
+zone-pair security LAN-WAN source LAN destination WAN
+ service-policy type inspect LAN-VERS-WAN
+!
+! 4. Internet vers le serveur web DMZ, 443 seulement
+ip access-list extended ACL-WEB
+ permit tcp any host 192.168.40.20 eq 443
+!
+class-map type inspect match-all WEB-DMZ
+ match access-group name ACL-WEB
+!
+policy-map type inspect WAN-VERS-DMZ
+ class type inspect WEB-DMZ
+  inspect
+ class class-default
+  drop log
+!
+zone-pair security WAN-DMZ source WAN destination DMZ
+ service-policy type inspect WAN-VERS-DMZ</code></pre></div>
+        <p>Lecture : DMZ → LAN et WAN → LAN n’ont aucune zone-pair, donc bloqués par défaut. C’est l’orchestration devenue configuration.</p>
+        <h3>Vérification</h3>
+        <div class="code-wrap"><pre><code>show zone security
+show zone-pair security
+show policy-map type inspect zone-pair
+show ip inspect sessions</code></pre></div>
+      </div>
+
+      <div class="glass card reveal">
+        <div class="card-head"><h2>5. Bases ASA : les niveaux de sécurité</h2></div>
+        <p>Même logique, autre écriture : chaque interface reçoit un <code>security-level</code>. Le trafic descend librement du niveau haut vers le bas ; il ne remonte que par règle explicite.</p>
+        <div class="code-wrap"><pre><code>interface GigabitEthernet0/0
+ nameif inside
+ security-level 100
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/1
+ nameif outside
+ security-level 0
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/2
+ nameif dmz
+ security-level 50
+ ip address 192.168.40.1 255.255.255.0
+ no shutdown
+!
+! Internet vers le serveur web DMZ, 443 seulement
+access-list OUTSIDE-IN extended permit tcp any host 192.168.40.20 eq 443
+access-group OUTSIDE-IN in interface outside
+!
+show nameif
+show access-list
+show conn</code></pre></div>
+        <p>LAN 100, DMZ 50, WAN 0 : la DMZ ne peut pas initier vers le LAN, Internet ne peut initier que vers le service publié.</p>
+      </div>
+
+      <div class="glass card reveal">
+        <div class="card-head"><h2>6. Pièges et lab Packet Tracer</h2></div>
+        <ul>
+          <li>Règle large placée trop haut : tout passe, les règles fines en dessous ne servent plus.</li>
+          <li>Autoriser DMZ → LAN « pour dépanner », puis oublier de retirer : la DMZ ne sert plus à rien.</li>
+          <li>Publier un port vers le LAN au lieu de la DMZ.</li>
+          <li>Oublier le DNS dans la sortie LAN : « Internet ne marche pas » alors que seul le nom échoue.</li>
+          <li>Tester seulement que ça passe, jamais que ça bloque.</li>
+        </ul>
+        <p><strong>Lab</strong> : routeur 3 interfaces, PC LAN 192.168.10.10, serveur DMZ 192.168.40.20, PC WAN 203.0.113.1. Appliquer la config ZBF, puis prouver quatre résultats : LAN → web OK, WAN → serveur 443 OK, WAN → LAN bloqué, DMZ → LAN bloqué. Noter les compteurs <code>show policy-map type inspect zone-pair</code> avant/après. À valider en maquette, rien n’est validé tant que les quatre tests ne sont pas observés.</p>
+      </div>
     </div>
   </section>
 
@@ -5709,7 +5868,7 @@ const IP = {
 /* =========================================================
    NAVIGATION
    ========================================================= */
-const PAGES = ['home', 'dashboard', 'topology', 'protocols', 'commands', 'calculator', 'router', 'switch', 'projects', 'lab', 'troubleshoot', 'diag', 'runbooks', 'windows', 'routines', 'modern', 'glossary', 'l3', 'equiv', 'archi', 'sites', 'genconfig'];
+const PAGES = ['home', 'dashboard', 'topology', 'protocols', 'commands', 'calculator', 'router', 'switch', 'projects', 'lab', 'troubleshoot', 'diag', 'runbooks', 'windows', 'routines', 'modern', 'glossary', 'l3', 'firewall', 'equiv', 'archi', 'sites', 'genconfig'];
 const onShow = {};
 let revealObs;
 
@@ -5850,6 +6009,7 @@ function initHome() {
     ['diag', 'i-bulb', 'Diagnostic guidé', 'Symptôme → questions → commandes exactes, sans impasse.', '#63bcd2', 'terrain'],
     ['routines', 'i-sun', 'Routines', 'Checklists quotidienne, hebdomadaire et mensuelle de l’admin fiable.', '#63bcd2', 'terrain'],
     ['l3', 'd-firewall', 'L3 / Terrain', '74 fiches de dépannage terrain : diagnostic, cas réalistes et commandes exactes.', '#63bcd2', 'terrain'],
+    ['firewall', 'd-firewall', 'Firewalling', 'Zones LAN/DMZ/WAN, matrice de flux, ZBF Cisco et bases ASA.', '#63bcd2', 'terrain'],
     ['equiv', 'd-switch', 'Équivalences multi-constructeur', '20 tâches courantes en Cisco, Aruba, FortiOS et UniFi / EdgeOS.', '#63bcd2', 'terrain'],
     ['archi', 'i-grid', 'Architectures', 'Petit site, multi-sites, campus + calculateur de budget PoE.', '#63bcd2', 'terrain'],
     ['sites', 'i-home', 'Mes sites', 'Tes sites, tes valeurs : les fiches se remplissent toutes seules.', '#63bcd2', 'terrain'],
@@ -8312,6 +8472,7 @@ function buildSearchIndex() {
   items.push({ type: 'Architecture', title: 'Calculateur de budget PoE', desc: 'Points d’accès, caméras IP, téléphones : consommation totale, marge de 20 % et switch recommandé.', page: 'archi', anchor: 'poeCalc' });
   [['Nom du site', 'siteName', 'Nom du site (obligatoire)'], ['LAN', 'siteLan', 'Sous-réseau du site, ex. 192.168.20.0/24 (obligatoire)'], ['Passerelle', 'siteGw', 'Passerelle du site'], ['DNS', 'siteDns', 'Serveur DNS du site'], ['FAI', 'siteIsp', 'Fournisseur d’accès du site'], ['Vendeur firewall', 'siteFw', 'Constructeur du pare-feu du site'], ['Vendeur switch', 'siteSw', 'Constructeur des switchs du site'], ['Contact', 'siteContact', 'Contact du site']].forEach(([t, a, dsc]) => items.push({ type: 'Mes sites', title: t, desc: dsc, page: 'sites', anchor: a }));
   items.push({ type: 'Mes sites', title: 'Exporter / importer mes sites', desc: 'Sauvegarder les sites en JSON ou en restaurer depuis un fichier. Aucun mot de passe n’est jamais exporté.', page: 'sites', anchor: 'siteExportCard' });
+  [['Firewalling — zones LAN DMZ WAN','zones confiance default deny matrice flux'],['Zone-Based Firewall Cisco ZBF','zone security zone-pair inspect class-map policy-map'],['ASA security-level','inside 100 dmz 50 outside 0 access-list'],['Stateful contre ACL','session inspect retour automatique']].forEach(([title,desc])=>items.push({type:'Firewalling',title,desc,page:'firewall',extra:desc}));
   GEN_TYPES.forEach(t => items.push({ type: 'Générateur de config', title: t.label, desc: 'Champs : ' + t.fields.map(f => f.label).join(', '), page: 'genconfig', genType: t.id }));
   GEN_VENDORS.forEach(v => items.push({ type: 'Générateur de config', title: v.label, desc: 'Générer la config pour ' + v.label, page: 'genconfig' }));
   return items;
