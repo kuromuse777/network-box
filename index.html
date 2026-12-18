@@ -2209,6 +2209,60 @@ html{font-size:100%}
 
 .sidebar-tools #searchBtnSide{grid-column:1/-1;width:100%}
 @media (max-width:1024px){.sidebar-tools #searchBtnSide{grid-column:auto}}
+
+/* =========================================================
+   PASSE 9 2026-12-18 — cible 7,0 (Neon 6,4 / Antigravity 6,5 / AI 6,9)
+   ========================================================= */
+/* hero : parcours primaire, démos étiquetées */
+.hero-demo-lbl{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+/* sidebar : item bas jamais coupé — pas de fondu, coupure franche au bord */
+.nav.can-scroll{-webkit-mask-image:none;mask-image:none}
+.nav{scroll-padding-bottom:8px}
+/* bouton suite Terrain : vraie pilule */
+.nav-more{margin:8px 10px 4px;width:calc(100% - 20px);padding:8px 14px;border:1px solid var(--cyan);
+  border-radius:999px;background:var(--panel2);color:var(--cyan);font-weight:700;text-align:center;cursor:pointer}
+.nav-more:hover{background:var(--panel3)}
+html[data-theme="light"] .nav-more{background:#e3f2f7;color:#085268;border-color:#085268}
+/* onglet Tout actif renforcé */
+.nav-filter-btn.active{background:var(--cyan);color:var(--cyan-ink);border-color:var(--cyan);font-weight:800}
+html[data-theme="light"] .nav-filter-btn.active{background:#085268;color:#fff;border-color:#085268}
+/* pied mobile : 2 lignes aérées, doublon Rechercher supprimé (loupe topbar) */
+@media (max-width:1024px){
+  .sidebar-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+  .sidebar-tools #searchBtnSide{display:none}
+  .sidebar-tools .tool-btn{min-height:48px;font-size:.8rem;padding:8px 10px}
+}
+/* protocoles clair : scène claire lisible, pas de canvas sombre */
+html[data-theme="light"] .proto-stage,html[data-theme="light"] .pkt-wrap,html[data-theme="light"] .topo-stage{background:#ffffff;border:1px solid var(--line-soft)}
+html[data-theme="light"] .proto-stage text,html[data-theme="light"] .pkt-wrap text{fill:#141b24}
+html[data-theme="light"] .seq-actor{fill:#141b24}
+html[data-theme="light"] .seq-actor-sub{fill:#2c3f52}
+/* donut dashboard clavier */
+#chartStatus .seg{cursor:pointer}
+#chartStatus .seg:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+/* zoom texte 200 % : rien de coupé, tout passe à la ligne ou défile en interne */
+*{min-width:0}
+.btn,.chip,.tool-btn,.nav-link,.gate,.card{overflow-wrap:anywhere}
+.btn,.chip{height:auto;white-space:normal}
+pre,table{display:block;max-width:100%;overflow-x:auto}
+img,svg,canvas{max-width:100%}
+.container,.hero{overflow-wrap:anywhere}
+.proto-layout,.proto-detail-grid,.gates,.module-grid,.stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+#page-calculator .container{overflow-x:hidden}
+#page-calculator input,#page-calculator select{max-width:100%;box-sizing:border-box}
+@media (max-width:480px){
+  #page-calculator .btn[type="submit"]{white-space:normal;min-width:0}
+  .container{padding-left:16px;padding-right:16px}
+}
+
+html[data-theme="light"] #protoDetail .pkt-wrap{background:#ffffff}
+html[data-theme="light"] .t-node .nbg{fill:#eef1f3;stroke:#6f8499}
+html[data-theme="light"] .t-node text{fill:#141b24}
+html[data-theme="light"] .t-node .sub{fill:#2c3f52}
+html[data-theme="light"] .proto-loop-link{stroke:#6f8499}
+html[data-theme="light"] #protoSvg .t-node.dim{opacity:.85}
+html[data-theme="light"] .t-node .nbg{fill:#dde4e9;stroke:#4f5f6d;stroke-width:1.5}
+html[data-theme="light"] .t-node text{font-weight:700}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2341,9 +2395,10 @@ html{font-size:100%}
           <h1>Le réseau, commande par commande.</h1>
           <p class="hero-sub">Séquence DHCP, trunk 802.1Q et topologie LAN : le pourquoi, la commande, la vérification.</p>
           <div class="hero-actions">
-            <a class="btn btn-sunset" href="#protocols">Lancer la séquence DHCP (DORA)</a>
-            <a class="btn" href="#switch">Configurer un trunk 802.1Q</a>
-            <a class="hero-parcours" href="#topology">Parcours conseillé, étape 1 : Topologies →</a>
+            <a class="btn btn-sunset" href="#topology">Parcours conseillé, étape 1 : Topologie réseau</a>
+            <span class="hero-demo-lbl">Raccourcis démo</span>
+            <a class="btn" href="#protocols">Démo DHCP (DORA)</a>
+            <a class="btn" href="#switch">Démo trunk 802.1Q</a>
           </div>
         </div>
         <div class="globe-wrap"><canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
@@ -2370,12 +2425,12 @@ html{font-size:100%}
       <div class="gates reveal">
         <button type="button" class="gate" data-gate="etude">
           <h2>Étude — comprendre</h2>
-          <p>Topologie, protocoles, config routeur et switch, projets, labo, tableau de bord, netadmin moderne et glossaire : on apprend avant de toucher au réseau. Calculateur IP, commandes IOS et arbres de dépannage sont dans Outils rapides.</p>
+          <p>Pars de la topologie, suis un paquet, puis configure routeur et switch en labo : chaque notion se termine par une commande à vérifier.</p>
           <span class="gate-go">Voir les modules d’étude <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="gate" data-gate="terrain">
           <h2>Terrain — agir</h2>
-          <p>Fiches L3, diagnostic guidé, procédures d’incident, générateur de config et équivalences multi-constructeur : la commande exacte, sans théorie, pendant l'incident.</p>
+          <p>En incident, va droit à la fiche, au diagnostic ou à la procédure : copie la commande exacte, vérifie, puis note ce qui a marché.</p>
           <span class="gate-go">Voir les modules terrain <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
       </div>
@@ -2383,7 +2438,7 @@ html{font-size:100%}
         <div class="card-head"><h2>Parcours conseillé</h2><a class="btn btn-small" href="#topology">Commencer l’étape 1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         <p class="muted" style="margin-bottom:12px">Cinq étapes, dans l'ordre, pour passer de zéro à un premier lab complet.</p>
         <div class="btn-row">
-          <a class="btn btn-ghost" href="#topology"><span>1 · Topologies</span></a>
+          <a class="btn btn-ghost" href="#topology"><span>1 · Topologie réseau</span></a>
           <span class="muted">→</span>
           <a class="btn btn-ghost" href="#protocols"><span>2 · Protocoles</span></a>
           <span class="muted">→</span>
@@ -2471,7 +2526,7 @@ html{font-size:100%}
         <p>Sept architectures de référence. Survolez un équipement pour voir ses liens et son adressage d'exemple.</p>
       </div>
       <div class="tabs reveal" id="topoTabs" role="tablist" aria-label="Types de topologie"></div>
-      <div class="topo-layout" id="topoDetail" role="tabpanel" aria-labelledby="topoTabs-tab-0">
+      <div class="topo-layout" id="topoDetail" role="tabpanel">
         <div class="glass topo-stage reveal">
           <svg id="topoSvg" viewBox="0 0 800 420" role="group" aria-label="Schéma de topologie"></svg>
           <div class="topo-legend" id="topoLegend"></div>
@@ -4848,7 +4903,8 @@ function renderDashboard() {
   const pct = inv.length ? Math.round(on / inv.length * 100) : 0;
   $('#chartStatus').innerHTML = donut([{ v: on, c: '#35c08d', l: 'En ligne', k: 'online' }, { v: inv.length - on, c: '#ff7a6b', l: 'Hors ligne', k: 'offline' }], pct + '%', 'disponibilité') +
     `<div class="legend"><div><i style="background:#35c08d"></i>En ligne : <b>${on}</b></div><div><i style="background:#ff7a6b"></i>Hors ligne : <b>${inv.length - on}</b></div><div class="muted small">Total : ${inv.length} équipements</div></div>`;
-  $$('#chartStatus .seg').forEach(s => s.addEventListener('click', () => { $('#invStatus').value = s.dataset.k; renderInventory(); toast('Inventaire filtré : ' + s.dataset.k); }));
+  $$('#chartStatus .seg').forEach(sg => { const go=()=>{ $('#invStatus').value = sg.dataset.k; renderInventory(); toast('Inventaire filtré : ' + (sg.dataset.k==='online'?'en ligne':'hors ligne')); };
+    sg.addEventListener('click', go); sg.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}}); });
 
   // Sous-réseaux par projet
   const maxN = Math.max(1, ...projs.map(p => (p.addressing || []).length));
@@ -4882,10 +4938,12 @@ function renderInventory() {
   const st = $('#invStatus').value;
   const list = buildInventory().filter(d => (invType === 'all' || d.type === invType) && (st === 'all' || (st === 'online') === d.online));
   $('#inventory').innerHTML = list.length ? list.map(d => `<div class="inv ${d.online ? '' : 'offline'}">${icon(DEVICE[d.type].ico)}<div class="inv-meta"><b>${d.name} · ${DEVICE[d.type].one}</b><small>${esc(d.project)}</small></div>
-    <button class="status-pill ${d.online ? 'on' : 'off'}" data-id="${d.id}" data-on="${d.online}" title="Basculer le statut"><i class="dot ${d.online ? 'on' : 'off'}"></i>${d.online ? 'En ligne' : 'Hors ligne'}</button></div>`).join('')
+    <button class="status-pill ${d.online ? 'on' : 'off'}" data-id="${d.id}" data-on="${d.online}" title="Basculer le statut" aria-label="${d.online ? 'En ligne' : 'Hors ligne'} — ${esc(d.name)} · ${esc(d.project)} : basculer le statut"><i class="dot ${d.online ? 'on' : 'off'}"></i>${d.online ? 'En ligne' : 'Hors ligne'}</button></div>`).join('')
     : `<div class="empty" style="grid-column:1/-1"><span class="big">+</span>Aucun équipement ne correspond à ce filtre.</div>`;
   $$('#inventory .status-pill').forEach(b => b.addEventListener('click', () => {
-    statusMap[b.dataset.id] = b.dataset.on !== 'true'; store.set('status', statusMap); renderDashboard();
+    const id=b.dataset.id;
+    statusMap[id] = b.dataset.on !== 'true'; store.set('status', statusMap); renderDashboard();
+    const nb=document.querySelector(`#inventory .status-pill[data-id="${id}"]`); if(nb)nb.focus({preventScroll:true});
   }));
 }
 /* ---------- Graphiques SVG ---------- */
@@ -4895,7 +4953,7 @@ function barChart(box, data, onClick) {
   const step = Math.ceil(max / 4);
   const top = step * 4;
   const bw = (W - pad.l - pad.r) / data.length;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Équipements par type">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Équipements par type : barres filtrables au clavier">`;
   for (let i = 0; i <= 4; i++) {
     const y = pad.t + (H - pad.t - pad.b) * (1 - i / 4);
     s += `<line class="grid-line" x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}"/><text x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${step * i}</text>`;
@@ -4915,7 +4973,7 @@ function donut(parts, center, sub, cls = 'donut') {
   let off = 0, s = `<svg class="${cls}" viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" stroke="rgba(255,255,255,.08)"/>`;
   parts.forEach(p => {
     const len = C * p.v / total;
-    s += `<circle class="seg" data-k="${p.k || ''}" cx="100" cy="100" r="${R}" stroke="${p.c}" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)" stroke-linecap="${p.v ? 'butt' : 'butt'}"><title>${p.l || ''} ${p.v}</title></circle>`;
+    s += `<circle class="seg" ${p.k?`tabindex="0" role="button" aria-label="Filtrer l'inventaire : ${p.l}, ${p.v} équipements"`:''} data-k="${p.k || ''}" cx="100" cy="100" r="${R}" stroke="${p.c}" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)" stroke-linecap="${p.v ? 'butt' : 'butt'}"><title>${p.l || ''} ${p.v}</title></circle>`;
     off += len;
   });
   return s + `<text class="donut-center" x="100" y="${sub ? 106 : 112}">${center}</text>${sub ? `<text class="donut-sub" x="100" y="128">${sub}</text>` : ''}</svg>`;
@@ -11218,11 +11276,12 @@ function initPasse21(){
       nav.classList.toggle('can-scroll',can);
       if(more){
         if(can){
-          const first=all.indexOf(hidden[0]), last=all.indexOf(links[links.length-1]);
+          const num=a=>a.dataset.num||''; const first=num(hidden[0]), last=num(links.filter(a=>num(a)).pop());
           const grp=hidden[0].dataset.group;
-          const cat=grp==='terrain'?'Terrain · ':grp==='etude'?'Étude · ':'';
-          more.textContent='↓ '+cat+String(first).padStart(2,'0')+'–'+String(last).padStart(2,'0');
-          more.style.display='block';more.setAttribute('aria-label','Faire défiler le menu : suite '+String(first).padStart(2,'0')+' à '+String(last).padStart(2,'0'));
+          const homo=hidden.every(a=>a.dataset.group===grp);
+          const cat=homo&&grp==='terrain'?'Terrain · ':homo&&grp==='etude'?'Étude · ':'Suite · ';
+          more.textContent='↓ '+cat+first+'–'+last;
+          more.style.display='block';more.setAttribute('aria-label','Faire défiler le menu : suite '+first+' à '+last);
         } else { more.textContent=''; more.style.display='none'; }
       }
     };
@@ -11241,27 +11300,48 @@ function initPasse21(){
       if(action){c.removeAttribute('aria-pressed');return;}
       c.setAttribute('aria-pressed', String(c.classList.contains('active')));
     });
+    // Noms accessibles uniques SANS suffixe synthétique : contexte réel
+    // (page, section, carte, ligne) + texte visible en tête (Label in Name).
+    const clean=t=>(t||'').trim().replace(/\s+/g,' ');
+    const ctxOf=(el,forCopy)=>{
+      const card=el.closest('.device-card,.lab-card,.ex-card,article,.card,.inv,.gate,li,tr');
+      const h=card?.querySelector('h2,h3,.inv-meta b,td,b');
+      const sec=el.closest('section.page')?.dataset.title;
+      const head=el.closest('.code-block')?.querySelector('.code-head .t');
+      const row=el.closest('label,li,tr,.check-row,.routine-row');
+      let rowTxt=row&&!forCopy?clean(row.textContent).slice(0,70):'';
+      const td=el.closest('td'); // colonne constructeur (équivalences)
+      if(td&&td.parentElement){const idx=[...td.parentElement.children].indexOf(td);
+        const th=td.closest('table')?.querySelectorAll('thead th')[idx];
+        if(th)rowTxt=clean(th.textContent);}
+      const zone=el.closest('#sidebar')?'menu latéral':el.closest('.topbar')?'barre du haut':'';
+      if(zone&&!rowTxt)rowTxt=zone;
+      const parts=[rowTxt,clean(head?.textContent),clean(h?.textContent),clean(sec)].filter((v,i,a)=>v&&a.indexOf(v)===i);
+      return parts.join(' · ');
+    };
     const seen={};
     document.querySelectorAll('[data-copytext]').forEach(b=>{
-      const head=b.closest('.code-block')?.querySelector('.code-head .t')?.textContent?.trim();
-      const row=b.closest('tr')?.querySelector('td,th')?.textContent?.trim();
-      const sec=b.closest('article,.card,.lab-card,.ex-card')?.querySelector('h1,h2,h3')?.textContent?.trim();
-      const page=b.closest('.page')?.dataset.title;
-      let txt=''; try{txt=decodeURIComponent(b.dataset.copytext||'').trim().split('\n')[0].slice(0,42);}catch(e){}
-      let lbl='Copier'+(head?' : '+head:row?' : '+row:sec?' : '+sec:page?' le code — '+page:' le code')+(txt&&!lbl0(head,row,sec,txt)?' — '+txt:'');
-      function lbl0(h,r,se,tx){return (h&&tx.startsWith(h))||(r&&tx.startsWith(r));}
-      if(seen[lbl]){let i=2;while(seen[lbl+' ('+i+')'])i++;lbl=lbl+' ('+i+')';}
+      const visible=clean(b.textContent)||'Copier';
+      let txt=''; try{txt=decodeURIComponent(b.dataset.copytext||'').trim().replace(/\s+/g,' ').slice(0,170);}catch(e){}
+      const ctx=ctxOf(b,true);
+      let lbl=visible+(ctx?' — '+ctx:'')+(txt?' — '+txt:'');
+      if(seen[lbl]){ // même commande, même section : préciser par le titre précédent dans la page
+        const heads=[...b.closest('.page').querySelectorAll('h2,h3')].filter(h=>h.compareDocumentPosition(b)&4);
+        const prev=clean(heads.pop()?.textContent);
+        if(prev&&!lbl.includes(prev))lbl=visible+' — '+prev+(txt?' — '+txt:'');
+      }
       seen[lbl]=1; b.setAttribute('aria-label',lbl); b.dataset.copyLabeled='1';
     });
-    // noms uniques doublons génériques
-    const seen2={};
-    document.querySelectorAll('button').forEach(b=>{
-      const name=(b.getAttribute('aria-label')||b.textContent||'').trim().replace(/\s+/g,' ');
-      if(name.length<2)return;
-      const ctx=b.closest('.device-card,.lab-card,.ex-card,article,.card,tr,li')?.querySelector('h2,h3,h4,b,td')?.textContent?.trim();
-      let lbl=ctx&&!name.includes(ctx)?name+' — '+ctx:name;
-      if(seen2[lbl]){let i=2;while(seen2[lbl+' ('+i+')'])i++;lbl=lbl+' ('+i+')';}
-      seen2[lbl]=1; if(lbl!==name)b.setAttribute('aria-label',lbl);
+    // doublons génériques boutons/liens/champs : contexte réel, jamais (2)
+    const counts={};
+    const els=[...document.querySelectorAll('button,a[href],input,select,textarea,[role="button"]')];
+    const baseName=el=>clean(el.getAttribute('aria-label')||el.textContent||el.getAttribute('placeholder')||el.value||'');
+    els.forEach(el=>{const n=baseName(el);if(n)counts[n]=(counts[n]||0)+1;});
+    els.forEach(el=>{
+      if(el.hasAttribute('data-copytext'))return;
+      const name=baseName(el); if(!name||counts[name]<2)return;
+      const ctx=ctxOf(el);
+      if(ctx&&!name.includes(ctx))el.setAttribute('aria-label',name+' — '+ctx);
     });
     R.querySelectorAll('[role="tablist"]').forEach(list=>{
       const tabs=$$('[role="tab"]',list);
@@ -11291,11 +11371,13 @@ function initPasse21(){
   // Hiérarchie titres : pas de saut H1 -> H3 (H2 sr-only si besoin)
   $$('.page').forEach(pg=>{const hs=[...pg.querySelectorAll('h1,h2,h3')]; if(hs.length>1&&hs[0].tagName==='H1'&&hs[1].tagName==='H3'){const h=document.createElement('h2');h.className='sr-only';h.textContent=pg.dataset.title||'Contenu';hs[0].after(h);}});
   // Numérotation éditoriale 00, 01, 02… dans l'ordre de la sidebar
-  $$('.nav-link').forEach((a, i) => {
+  let navN=0;
+  $$('.nav-link').forEach(a => {
     if (a.querySelector('.nav-num')) return;
+    if (!a.dataset.group && a.dataset.page!=='home') return; // Outils rapides : sans numéro
     const n = document.createElement('span');
     n.className = 'nav-num'; n.setAttribute('aria-hidden', 'true');
-    n.textContent = String(i).padStart(2, '0');
+    n.textContent = String(navN).padStart(2, '0'); a.dataset.num=n.textContent; navN++;
     a.appendChild(n);
   });
   // Focus jamais perdu sur BODY après re-rendu (chips, protocole, palette, liens)
