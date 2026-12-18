@@ -2336,6 +2336,62 @@ html[data-theme="light"] #protoSvg .t-node{color:#334155}
 html[data-theme="light"] #protoSvg .t-node use,html[data-theme="light"] #protoSvg .t-node path{stroke:#334155}
 html[data-theme="light"] #protoSvg .t-node text{fill:#0b1520;font-size:17px}
 html[data-theme="light"] #protoSvg .pkt-dot,html[data-theme="light"] #protoSvg .hl .nbg{stroke:#085268;stroke-width:2.4}
+
+/* =========================================================
+   PASSE 12 2026-12-18 — cible 7,0 (Neon 6,5 / Antigravity 6,6 / AI 6,9)
+   ========================================================= */
+/* pilule : fondu opaque 32px, plage calculee sur item entierement lisible */
+.nav.can-scroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
+.nav{padding-bottom:36px;scroll-padding-bottom:36px}
+html[data-theme="light"] .nav-more{background:#e3f2f7;color:#085268;border-color:#085268;font-weight:800}
+.theme-btn svg{stroke-width:2.4}
+/* recherche remontee en tete du pied, Animations mini-switch avec air */
+.sidebar-tools #searchBtnSide{order:-1}
+.sidebar-tools .motion-toggle{gap:7px;padding-right:10px}
+.sidebar-tools .motion-toggle .switch{display:block;margin-left:auto;width:32px;height:18px;flex:none;position:relative;border:1px solid var(--line);border-radius:999px;background:var(--panel3)}
+.sidebar-tools .motion-toggle .switch::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--muted);transition:transform .18s ease}
+.sidebar-tools .motion-toggle[aria-pressed="true"] .switch{background:var(--cyan);border-color:var(--cyan)}
+.sidebar-tools .motion-toggle[aria-pressed="true"] .switch::after{transform:translateX(14px);background:var(--cyan-ink)}
+@media (max-width:1024px){.sidebar-tools .motion-toggle .switch{width:28px}.sidebar-tools .motion-toggle[aria-pressed="true"] .switch::after{transform:translateX(10px)}}
+/* protocoles : barre sans troncature, tout tient ou passe proprement */
+.proto-bar{flex-wrap:wrap;overflow-x:visible}
+.proto-bar .btn,.proto-bar .chip{flex:none;white-space:nowrap}
+.proto-bar [data-act="reset"]{margin-left:auto}
+.proto-bar .spacer{display:none}
+.proto-bar .proto-count{flex-basis:100%;text-align:right}
+@media (min-width:1100px){.proto-bar .proto-count{flex-basis:auto;margin-left:4px}}
+/* schema DHCP : labels halo, aucune diagonale ne barre le texte */
+#protoSvg .t-node text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+html[data-theme="light"] #protoSvg .t-node text{stroke:#ffffff}
+#protoSvg .t-node .sub{font-size:12.5px}
+/* tableaux : vraie table pleine largeur, scroll clavier dans le wrap */
+pre{display:block;max-width:100%;overflow-x:auto}
+table{display:table;width:100%;border-collapse:collapse}
+.table-wrap,.proto-table-wrap{overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.table-wrap table,.proto-table-wrap table{min-width:560px}
+@media (max-width:640px){.table-wrap table,.proto-table-wrap table{min-width:520px}}
+.nav-link{min-height:34px}
+.nav-label{margin:8px 10px 3px}
+/* passe 12 correctifs capture */
+.sidebar-tools .motion-toggle{flex-wrap:nowrap;white-space:nowrap}
+.sidebar-tools .motion-toggle>span{white-space:nowrap;overflow-wrap:normal}
+.sidebar-tools .motion-toggle .ic-state,.sidebar-tools .motion-toggle .ic-alt{display:none}
+html[data-motion="frozen"] .sidebar-tools .motion-toggle .ic-alt{display:none}
+.sidebar-tools .tool-btn{font-size:.72rem}
+.proto-bar .proto-count{display:none}
+#protoSvg .t-node text{font-size:15px;stroke:none}
+#protoSvg .t-node .sub{font-size:11.5px}
+@media (max-width:1024px){.sidebar-tools .motion-toggle{font-size:.7rem;gap:5px;padding:6px 8px}}
+@media (min-width:901px){.proto-layout{grid-template-columns:minmax(0,320px) minmax(0,1fr)}}
+.sidebar-tools .motion-state{margin-left:4px}
+#protoSvg .t-node text{font-size:17px}
+#protoSvg .t-node .sub{font-size:13px}
+@media (min-width:901px){.proto-detail-grid{grid-template-columns:minmax(0,1fr)}}
+.sidebar-tools .motion-state{margin-left:6px}
+.sidebar-tools{grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr)}
+.sidebar-tools .motion-toggle .switch{width:28px}
+.sidebar-tools .motion-toggle[aria-pressed="true"] .switch::after{transform:translateX(10px)}
+@media (max-width:1024px){.sidebar-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2437,9 +2493,9 @@ html[data-theme="light"] #protoSvg .pkt-dot,html[data-theme="light"] #protoSvg .
   <button type="button" class="nav-more" id="navMore" aria-label="Faire défiler le menu vers la suite"></button>
   <div class="sidebar-foot">
     <div class="sidebar-tools" role="group" aria-label="Préférences">
-    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Clair</span></button>
-    <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span></button>
     <button class="tool-btn" id="searchBtnSide" type="button" aria-label="Rechercher Ctrl K — recherche globale" title="Rechercher (Ctrl+K)"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
+    <button class="tool-btn theme-btn" id="themeBtnSide" type="button" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-btn-label">Clair</span></button>
+    <button class="tool-btn motion-toggle" type="button" aria-pressed="true" aria-label="Animations du globe et des schémas" title="Animations"><svg class="ic-state" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg><svg class="ic-alt" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M4 20L20 4"/></svg><span>Animations</span><span class="motion-state">oui</span><span class="switch" aria-hidden="true"></span></button>
     </div>
   </div>
 </aside>
@@ -2636,10 +2692,10 @@ html[data-theme="light"] #protoSvg .pkt-dot,html[data-theme="light"] #protoSvg .
             <line class="t-link" x1="90" y1="100" x2="300" y2="100"/>
             <line class="t-link" x1="300" y1="100" x2="510" y2="100"/>
             <line class="t-link" x1="510" y1="100" x2="710" y2="100"/>
-            <g class="t-node" tabindex="0" role="button" aria-label="Étape 1 du voyage : PC1, 192.168.1.10" data-step="0" transform="translate(90 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-pc" x="-18" y="-18" width="36" height="36"/><text y="44">PC1</text><text class="sub" y="58">192.168.1.10</text></g>
-            <g class="t-node" tabindex="0" role="button" aria-label="Étape 2 du voyage : SW1, VLAN 10" data-step="1" transform="translate(300 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-switch" x="-18" y="-18" width="36" height="36"/><text y="44">SW1</text><text class="sub" y="58">VLAN 10</text></g>
-            <g class="t-node" tabindex="0" role="button" aria-label="Étape 3 du voyage : R1, passerelle 192.168.1.1" data-step="2" transform="translate(510 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-router" x="-18" y="-18" width="36" height="36"/><text y="44">R1</text><text class="sub" y="58">192.168.1.1</text></g>
-            <g class="t-node" tabindex="0" role="button" aria-label="Étape 4 du voyage : Internet, 8.8.8.8" data-step="3" transform="translate(710 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-cloud" x="-18" y="-18" width="36" height="36"/><text y="44">Internet</text><text class="sub" y="58">8.8.8.8</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="PC1 192.168.1.10 — étape 1 du voyage" data-step="0" transform="translate(90 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-pc" x="-18" y="-18" width="36" height="36"/><text y="44">PC1</text><text class="sub" y="58">192.168.1.10</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="SW1 VLAN 10 — étape 2 du voyage" data-step="1" transform="translate(300 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-switch" x="-18" y="-18" width="36" height="36"/><text y="44">SW1</text><text class="sub" y="58">VLAN 10</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="R1 192.168.1.1 — étape 3 du voyage" data-step="2" transform="translate(510 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-router" x="-18" y="-18" width="36" height="36"/><text y="44">R1</text><text class="sub" y="58">192.168.1.1</text></g>
+            <g class="t-node" tabindex="0" role="button" aria-label="Internet 8.8.8.8 — étape 4 du voyage" data-step="3" transform="translate(710 100)"><rect class="nbg" x="-30" y="-26" width="60" height="52" rx="14"/><use href="#d-cloud" x="-18" y="-18" width="36" height="36"/><text y="44">Internet</text><text class="sub" y="58">8.8.8.8</text></g>
             <circle id="pktDot" class="pkt-dot" r="10" cx="90" cy="100"/>
           </svg>
         </div>
@@ -5035,7 +5091,7 @@ function barChart(box, data, onClick) {
   data.forEach((d, i) => {
     const h = (H - pad.t - pad.b) * d.value / top;
     const x = pad.l + i * bw + bw * .18, w = bw * .64, y = H - pad.b - h;
-    s += `<rect class="bar-rect" tabindex="0" role="button" aria-pressed="false" aria-label="Filtrer : ${d.label}, ${d.value}" data-key="${d.key}" x="${x}" y="${y}" width="${w}" height="${Math.max(h, 1)}" rx="8" fill="${d.color}" style="animation-delay:${i * 70}ms"><title>${d.label} : ${d.value}</title></rect>
+    s += `<rect class="bar-rect" tabindex="0" role="button" aria-pressed="false" aria-label="${d.label} : ${d.value} — filtrer l'inventaire" data-key="${d.key}" x="${x}" y="${y}" width="${w}" height="${Math.max(h, 1)}" rx="8" fill="${d.color}" style="animation-delay:${i * 70}ms"><title>${d.label} : ${d.value}</title></rect>
       <text class="val" x="${x + w / 2}" y="${y - 7}" text-anchor="middle">${d.value}</text>
       <text x="${x + w / 2}" y="${H - pad.b + 20}" text-anchor="middle">${d.label}</text>`;
   });
@@ -5048,7 +5104,7 @@ function donut(parts, center, sub, cls = 'donut') {
   let off = 0, s = `<svg class="${cls}" viewBox="0 0 200 200" role="${parts.some(p => p.k) ? 'group' : 'img'}" aria-label="${esc(summary || (center + ' ' + sub))}"><circle cx="100" cy="100" r="${R}" stroke="rgba(255,255,255,.08)"/>`;
   parts.forEach(p => {
     const len = C * p.v / total;
-    s += `<circle class="seg" ${p.k?`tabindex="0" role="button" aria-label="Filtrer l'inventaire : ${p.l}, ${p.v} équipements"`:''} data-k="${p.k || ''}" cx="100" cy="100" r="${R}" stroke="${p.c}" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)" stroke-linecap="${p.v ? 'butt' : 'butt'}"><title>${p.l || ''} ${p.v}</title></circle>`;
+    s += `<circle class="seg" ${p.k?`tabindex="0" role="button" aria-label="${p.l} ${p.v} — filtrer l'inventaire, ${p.v} équipements"`:''} data-k="${p.k || ''}" cx="100" cy="100" r="${R}" stroke="${p.c}" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)" stroke-linecap="${p.v ? 'butt' : 'butt'}"><title>${p.l || ''} ${p.v}</title></circle>`;
     off += len;
   });
   return s + `<text class="donut-center" x="100" y="${sub ? 106 : 112}">${center}</text>${sub ? `<text class="donut-sub" x="100" y="128">${sub}</text>` : ''}</svg>`;
@@ -5679,7 +5735,7 @@ function initProjects() {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Export téléchargé');
   });
   $('#importProjects').addEventListener('change', e => {
-    const f = e.target.files[0]; if (!f) return;
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const rd = new FileReader();
     rd.onload = () => {
       try {
@@ -6665,7 +6721,7 @@ function protoSvgHtml(step) {
   }
   m.nodes.forEach(n => {
     const dim = involved.has(n.l) ? '' : ' dim';
-    s += `<g class="t-node${dim}" transform="translate(${n.x} ${n.y})"><rect class="nbg" x="-56" y="-26" width="112" height="52" rx="14"/><use href="#${n.i}" x="-18" y="-18" width="36" height="36"/><text y="44">${esc(n.l)}</text><text class="sub" y="58">${esc((step.nodes.find(x=>x.l===n.l)||{}).s||n.s)}</text></g>`;
+    s += `<g class="t-node${dim}" transform="translate(${n.x} ${n.y})"><rect class="nbg" x="-56" y="-34" width="112" height="68" rx="14"/><use href="#${n.i}" x="-14" y="-32" width="28" height="28"/><text y="14" ${n.l.length>10?'textLength="104" lengthAdjust="spacingAndGlyphs"':''}>${esc(n.l)}</text><text class="sub" y="30">${esc((step.nodes.find(x=>x.l===n.l)||{}).s||n.s)}</text></g>`;
   });
   const pos = protoPointAt(pts, 0);
   const label = step.label || '';
@@ -6825,7 +6881,7 @@ function renderProtoDetail() {
       </div>
     </div>
     ${protoTableHtml(p)}
-    <ol class="pkt-steps" id="protoSteps">${p.steps.map((s, i) => `<li data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><button type="button" class="proto-step-btn proto-li-btn" data-step="${i}" aria-label="Aller à l'étape ${i + 1} : ${esc(s.t)}"><b>${i + 1} · ${esc(s.t)}</b><span class="muted">${esc(s.d)}</span></button></li>`).join('')}</ol>`;
+    <ol class="pkt-steps" id="protoSteps">${p.steps.map((s, i) => `<li data-step="${i}" class="${i === protoStep ? 'active' : ''} ${i < protoStep ? 'done' : ''}"><button type="button" class="proto-step-btn proto-li-btn" data-step="${i}"><b>${i + 1} · ${esc(s.t)}</b><span class="muted">${esc(s.d)}</span></button></li>`).join('')}</ol>`;
   if (protoView === 'net') protoRenderDot();
   const _live=$('#protoLive'); if(_live)_live.textContent=p.name+' — étape '+(protoStep+1)+' sur '+p.steps.length+' : '+st.t;
   if (focusKey) {
@@ -7898,7 +7954,7 @@ function initProgExport() {
     toast('Progression exportée');
   });
   $('#progImport').addEventListener('change', e => {
-    const f = e.target.files[0]; if (!f) return;
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const rd = new FileReader();
     rd.onload = () => {
       try {
@@ -10341,7 +10397,7 @@ function initSites() {
     toast('Sites exportés');
   });
   $('#siteImport').addEventListener('change', e => {
-    const f = e.target.files[0]; if (!f) return;
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const rd = new FileReader();
     rd.onload = () => {
       try {
@@ -11353,7 +11409,7 @@ function initPasse21(){
   if('MutationObserver' in window){new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='BUTTON'&&!n.getAttribute('type'))n.type='button';if(n.tagName==='H4')nbH4(n);n.querySelectorAll&&n.querySelectorAll('h4').forEach(nbH4);n.querySelectorAll&&n.querySelectorAll('button:not([type])').forEach(b=>b.type='button');}))).observe(document.body,{childList:true,subtree:true});}
   $$('h4').forEach(nbH4);
   // Étapes voyage du paquet au clavier
-  $$('#pktSteps li').forEach(li=>{const b=document.createElement('button');b.type='button';b.className='proto-li-btn';b.setAttribute('aria-label','Aller à l\'étape '+(+li.dataset.step+1));b.innerHTML=li.innerHTML;li.innerHTML='';li.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();if(typeof pktGoStep==='function')pktGoStep(+li.dataset.step);});});
+  $$('#pktSteps li').forEach(li=>{const b=document.createElement('button');b.type='button';b.className='proto-li-btn';b.innerHTML=li.innerHTML;li.innerHTML='';li.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();if(typeof pktGoStep==='function')pktGoStep(+li.dataset.step);});});
   $$('#pktSvg .t-node').forEach(g=>{g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const li=document.querySelector('#pktSteps li[data-step="'+g.dataset.step+'"]');li&&li.click();}});});
   const nav=$('.nav');
   if(nav){
@@ -11362,7 +11418,7 @@ function initPasse21(){
       const all=$$('.nav-link',nav);
       const links=all.filter(a=>a.offsetParent!==null);
       const navRect=nav.getBoundingClientRect();
-      const hidden=links.filter(a=>a.getBoundingClientRect().top>=navRect.bottom-2);
+      const hidden=links.filter(a=>a.getBoundingClientRect().bottom>navRect.bottom-32);
       const can=hidden.length>0 && nav.scrollTop+nav.clientHeight<nav.scrollHeight-4;
       nav.classList.toggle('can-scroll',can);
       if(more){
@@ -11409,17 +11465,17 @@ function initPasse21(){
         const th=td.closest('table')?.querySelectorAll('thead th')[idx];
         if(th)col=clean(th.textContent);}
       const zone=el.closest('#sidebar')?'menu latéral':el.closest('.topbar')?'barre du haut':'';
-      const parts=[col,clean(head?.textContent),clean(prev?.textContent),clean(h?.textContent),clean(sec),zone]
+      const parts=[col,clean(prev?.textContent),clean(h?.textContent),clean(head?.textContent),clean(sec),zone]
         .filter((v,k,a)=>v&&a.indexOf(v)===k);
       return parts.slice(0,2).map(v=>v.length>48?v.slice(0,48).trim()+'…':v).join(' · ');
     };
     document.querySelectorAll('[data-copytext]').forEach(b=>{
       const existing=clean(b.getAttribute('aria-label')||'');
-      const generic=!existing||existing==='Copier'||existing==='Copier cette commande';
-      if(!generic&&!b.dataset.copyLabeled)return; // libellé auteur distinct : jamais écrasé
+      if(b.dataset.copyLabeled)return;
       const visible=visibleText(b)||'Copier';
       const ctx=ctxOf(b);
-      b.setAttribute('aria-label', visible+(ctx?' — '+ctx:''));
+      const base=existing||visible;
+      b.setAttribute('aria-label', base+(ctx&&!base.includes(ctx)?' — '+ctx:''));
       b.dataset.copyLabeled='1';
     });
     const scope=[...document.querySelectorAll('.page.active button,.page.active a[href],.page.active [role="button"],#sidebar button,#sidebar a[href],.topbar button,.topbar a[href]')]
@@ -11435,7 +11491,10 @@ function initPasse21(){
       if(ctx&&!name.includes(ctx)){el.setAttribute('aria-label',name+' — '+ctx);el.dataset.nbLabeled='1';}
     });
     // Tableaux : caption + scope, une seule fois par tableau
-    document.querySelectorAll('table').forEach(tb=>{
+    document.querySelectorAll('table:not(.sr-only)').forEach(tb=>{
+      if(!tb.closest('.table-wrap,.proto-table-wrap')&&tb.parentElement){
+        const w=document.createElement('div');w.className='table-wrap';tb.parentElement.insertBefore(w,tb);w.appendChild(tb);
+      }
       const wrap=tb.closest('.table-wrap,.proto-table-wrap');
       if(wrap&&!wrap.dataset.nbScroll){wrap.dataset.nbScroll='1';wrap.setAttribute('tabindex','0');wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Tableau défilant : '+(clean(tb.querySelector('caption')?.textContent)||clean(tb.closest('section.page')?.dataset.title)||'données')); }
       tb.querySelectorAll('thead th').forEach(th=>{if(!th.hasAttribute('scope'))th.setAttribute('scope','col');});
@@ -11514,7 +11573,7 @@ function initPasse21(){
     if(!links||!more)return;
     const allItems=$$('a',links);const items=allItems.filter(a=>a.offsetParent!==null);
     const r=links.getBoundingClientRect();
-    const hidden=items.filter(a=>a.getBoundingClientRect().top>r.bottom-8);
+    const hidden=items.filter(a=>a.getBoundingClientRect().bottom>r.bottom-4);
     const can=nav.classList.contains('open')&&hidden.length&&links.scrollTop+links.clientHeight<links.scrollHeight-4;
     more.textContent=can?'↓ Suite du sommaire · '+String(allItems.indexOf(hidden[0])+1).padStart(2,'0')+'–'+String(allItems.length).padStart(2,'0'):'';
     more.style.display=can?'block':'none';
