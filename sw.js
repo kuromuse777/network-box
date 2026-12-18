@@ -11,7 +11,7 @@
    à l'activation. Nouvelle version = activation immédiate
    (skipWaiting + clients.claim).
    ========================================================= */
-const CACHE_NAME = 'network-box-4eee4c2d';
+const CACHE_NAME = 'network-box-50be3f67';
 const PRECACHE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
