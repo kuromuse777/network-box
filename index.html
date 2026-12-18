@@ -2449,6 +2449,58 @@ html[data-theme="light"] #protoSvg .t-node use{stroke:#14344d;stroke-width:2.2}
 .sidebar-tools .motion-toggle{gap:5px;padding:6px 4px;font-size:.68rem}
 .sidebar-tools .motion-toggle .switch{width:24px}
 .sidebar-tools .motion-toggle[aria-pressed="true"] .switch::after{transform:translateX(8px)}
+
+/* =========================================================
+   PASSE 15 2026-12-18 — cible 7,0 (Neon 6,2 / Antigravity 7,1 / AI 7,3)
+   ========================================================= */
+/* surfaces sombres : fond / cartes / encarts nettement hiérarchisés */
+:root{--bg:#16130f;--sidebar-bg:#0c0b09;--panel:#221e19;--panel2:#2e2921;--panel3:#3d362c}
+.glass,.glass-strong,.card,.module,.gate,.proj,.ex,.cmd,.stat{background:var(--panel)}
+.res,.inv,.proto-item,.demo-banner,.module-ico,.stat-ico,.pt-note-ico{background:var(--panel2)}
+/* cadres imbriqués allégés : l'espace sépare, pas un second cadre */
+.card .card,.card .glass,.glass .glass,.modal-panel .card{border-color:transparent;background:var(--panel2)}
+.card .table-wrap,.card .proto-table-wrap{border-color:transparent}
+.proto-detail .pkt-wrap{border-color:var(--line-soft)}
+.config .code-block{border-color:transparent}
+/* accueil : extrait CLI IOS réel sous la promesse */
+.hero-cli{margin-top:20px;max-width:560px;background:var(--term);border:1px solid #2a2723;
+  border-left:3px solid var(--cyan);border-radius:6px;padding:12px 16px;
+  font-family:var(--mono);font-size:.82rem;line-height:1.75;overflow-x:auto}
+.hero-cli p{margin:0;white-space:nowrap;color:var(--term-text)}
+.hero-cli .cli-p{color:var(--cyan);font-weight:700}
+.hero-cli .cli-c{color:#ffffff}
+.hero-cli .cli-o{color:var(--term-muted)}
+html[data-theme="light"] .hero-cli .cli-p{color:#63bcd2}
+/* Bungalow : PC bordures légères, 4 ports distincts sur SW1 */
+.pc-list li{background:var(--panel);border-color:var(--line-soft)}
+.topo-node.sw-node{flex-direction:row;align-items:center;gap:12px}
+.sw-ports{display:flex;flex-direction:column;gap:7px;flex:none}
+.sw-ports i{width:8px;height:8px;border-radius:50%;background:var(--panel);
+  border:2px solid var(--cyan);box-sizing:border-box}
+.sw-txt{display:flex;flex-direction:column;min-width:0}
+.sw-port-lbl{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+/* point animé : plus petit, sans halo qui touche les bordures */
+#protoDot{r:7px;filter:none!important}
+.bus .dot,.link-line .dot{width:6px;height:6px}
+/* chips protocoles : air autour de Sécurité / Application */
+#protoCats{gap:8px}
+#protoCats .chip{min-height:44px;padding:8px 3px;font-size:.74rem;letter-spacing:0}
+/* tiroir mobile : écart sous Tout/Étude/Terrain, cibles 44, pilule aérée, voile */
+.nav-filter{margin:2px 0 14px}
+@media (max-width:1024px){
+  .nav-link{min-height:44px;padding:9px 10px}
+  .nav-label{margin:12px 10px 5px}
+  .nav-more{margin:14px 12px 8px;padding:10px 14px}
+  .scrim{background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
+  .sidebar-search{padding-bottom:8px}
+}
+@media (min-width:1025px){.nav-link{min-height:36px}}
+/* régions défilantes : focus visible net */
+pre:focus-visible,.config-links:focus-visible,.proto-bar:focus-visible,
+.palette-results:focus-visible,.binary:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:2px}
+#protoCats .chip:nth-child(3){flex:1.45 1 0}
+#protoCats .chip{padding:8px 6px}
 </style>
   <script>try{var _t=JSON.parse(localStorage.getItem('np_theme')||'null');if(_t==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f6f7f8');}var _m=JSON.parse(localStorage.getItem('np_motion')||'null');document.documentElement.dataset.motion=_m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live');}catch(e){document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'frozen':'live';}</script>
 </head>
@@ -2590,6 +2642,11 @@ html[data-theme="light"] #protoSvg .t-node use{stroke:#14344d;stroke-width:2.2}
               <a class="btn" href="#switch">Démo trunk 802.1Q</a>
             </div>
           </div>
+          <div class="hero-cli" role="img" aria-label="Exemple de commandes Cisco IOS : show vlan brief, puis show ip interface brief">
+            <p><span class="cli-p">SW1#</span> <span class="cli-c">show vlan brief</span></p>
+            <p class="cli-o">10&nbsp;&nbsp;ADMIN&nbsp;&nbsp;&nbsp;active&nbsp;&nbsp;&nbsp;Fa0/1, Fa0/2, Fa0/3, Fa0/4</p>
+            <p><span class="cli-p">SW1#</span> <span class="cli-c">show ip interface brief | include Vlan10</span></p>
+          </div>
         </div>
         <div class="globe-wrap"><canvas class="globe" id="globe" role="img" aria-label="Globe technique : continents en points carrés, liaisons entre grandes villes"></canvas>
         </div>
@@ -2601,7 +2658,7 @@ html[data-theme="light"] #protoSvg .t-node use{stroke:#14344d;stroke-width:2.2}
             <li>PC-10</li><li>PC-11</li><li>PC-12</li><li>PC-13</li>
           </ul>
           <div class="bus" aria-hidden="true"><span class="dot"></span></div>
-          <div class="topo-node"><b>SW1</b><span><span class="tk">2960 · VLAN 1</span></span></div>
+          <div class="topo-node sw-node"><span class="sw-ports" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sw-txt"><b>SW1</b><span><span class="tk">2960 · VLAN 1</span></span><span class="sw-port-lbl">Fa0/1–4</span></span></div>
           <div class="link-wrap"><p class="lbl">Uplink</p>
             <div class="link-line dash" aria-hidden="true"><span class="dot"></span></div>
             <p class="sub"><span class="tk">VLAN 1</span></p></div>
@@ -3193,12 +3250,12 @@ html[data-theme="light"] #protoSvg .t-node use{stroke:#14344d;stroke-width:2.2}
 
       <div class="glass card reveal" id="progCard" style="margin-bottom:18px">
         <div class="card-head"><h2>Ma progression</h2><span class="muted small">Sauvegarde locale</span></div>
-        <p class="muted" style="margin-bottom:12px">Exportez vos XP du Lab, les statuts d’équipements du tableau de bord, vos projets personnels, le durcissement Windows, le journal des changements et le record du drill dans un fichier JSON. Importez-le plus tard pour tout retrouver, même dans un autre navigateur. L’import remplace vos données actuelles : une confirmation est demandée avant.</p>
+        <p class="muted" style="margin-bottom:12px">Sauvegarde unique : XP du Lab, statuts du tableau de bord, projets personnels, durcissement Windows, journal des changements, record du drill et vos sites, dans un seul fichier JSON versionné. Importez-le plus tard pour tout retrouver, même dans un autre navigateur — les anciens fichiers (progression seule ou sites seuls) restent acceptés. L’import est validé en entier avant écriture : un fichier malformé est refusé sans toucher vos données. Confirmation demandée avant remplacement.</p>
         <div class="btn-row">
-          <button class="btn btn-sunset" id="progExport"><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Exporter ma progression</span></button>
+          <button class="btn btn-sunset" id="progExport"><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Exporter ma sauvegarde</span></button>
           <input type="file" class="file-input" id="progImport" accept="application/json,.json"><label class="btn btn-ghost" for="progImport"><svg aria-hidden="true" focusable="false"><use href="#i-upload"/></svg><span>Importer (JSON)</span></label>
         </div>
-        <p class="muted small" id="progStatus" style="margin-top:10px"></p>
+        <p class="muted small" id="progStatus" role="status" style="margin-top:10px"></p>
       </div>
 
       <div class="toolbar reveal">
@@ -4895,10 +4952,12 @@ function go(id, opts = {}) {
   $$('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
   $$('.nav-link').forEach(a => { const on=a.dataset.page===id; a.classList.toggle('active', on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   document.body.dataset.page = id;
+  if (location.hash !== '#' + id) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
   document.title = ($('#page-' + id).dataset.title || 'Accueil') + ' — Network Box';
   if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   closeMenu();
   onShow[id] && onShow[id]();
+  if (opts.focus) { const h = $('#page-' + id + ' h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   document.dispatchEvent(new CustomEvent('pagechange'));
   observeReveals();
 }
@@ -4957,7 +5016,7 @@ function initNav() {
   $('#menuBtn').addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
     syncDrawer();
-    if(open){ const first=$('#sidebar .nav-link.active')||$('#sidebar .nav-link'); first && first.focus(); }
+    if(open){ const first=$('#menuClose')||$('#searchBtnSide'); first && first.focus(); }
   });
   $('#scrim').addEventListener('click', () => closeMenu(true));
   const mc=$('#menuClose'); if(mc) mc.addEventListener('click',()=>closeMenu(true));
@@ -5796,13 +5855,17 @@ function initProjects() {
     const rd = new FileReader();
     rd.onload = () => {
       try {
-        const data = JSON.parse(rd.result);
-        if (!Array.isArray(data)) throw 0;
+        let data;
+        try { data = JSON.parse(rd.result); } catch (_) { throw new Error('fichier JSON illisible, rien n’a été importé.'); }
+        if (data && !Array.isArray(data) && Array.isArray(data.projects)) data = data.projects;
+        if (data && !Array.isArray(data) && data.data && Array.isArray(data.data.projects)) data = data.data.projects;
+        if (!Array.isArray(data)) throw new Error('liste de projets attendue, rien n’a été importé.');
+        data = data.map(cleanProject);
         const keyOf = p => [p.title, p.description || '', p.category || '', JSON.stringify(p.equipment || {})].join('|').toLowerCase();
         const seen = new Set(allProjects().map(keyOf)); // exemples inclus : réimporter une démo ne crée pas de copie
         const ok = [];
         let skipped = 0;
-        data.filter(p => p && p.title && p.equipment).forEach(p => {
+        data.forEach(p => {
           const k = keyOf(p);
           if (seen.has(k)) { skipped++; return; }
           seen.add(k);
@@ -5810,7 +5873,7 @@ function initProjects() {
         });
         customProjects.push(...ok); saveProjects(); renderProjects();
         toast(ok.length ? `${ok.length} projet(s) importé(s)${skipped ? `, ${skipped} doublon(s) ignoré(s)` : ''}` : 'Aucun nouveau projet : doublon(s) ignoré(s)');
-      } catch (_) { toast('Fichier JSON invalide', 'err'); }
+      } catch (err) { $('#importProjects').setAttribute('aria-invalid', 'true'); toast('Import refusé : ' + (err.message || 'fichier invalide'), 'err'); }
       e.target.value = '';
     };
     rd.readAsText(f);
@@ -5867,20 +5930,24 @@ function openProjectForm() {
     <label class="field"><span>Résultats obtenus (un par ligne)</span><textarea name="results" rows="3" style="font-family:var(--font)"></textarea></label>
     <label class="field full"><span>Plan d’adressage : une ligne par réseau « réseau/cidr ; usage ; passerelle »</span><textarea name="addressing" rows="3" placeholder="192.168.1.0/24 ; LAN ; 192.168.1.1"></textarea><small class="hint-text">Chaque réseau est vérifié par le calculateur IP.</small></label>
     <label class="field full"><span>Configurations réalisées (séparez les blocs par une ligne vide)</span><textarea name="configs" rows="5" placeholder="interface g0/0&#10; ip address 192.168.1.1 255.255.255.0&#10; no shutdown"></textarea></label>
-    <p class="form-error full" id="projErr"></p>
+    <p class="form-error full" id="projErr" role="alert"></p>
     <div class="btn-row full"><button class="btn btn-sunset" type="submit">${icon('i-check')}Enregistrer</button><button class="btn btn-ghost" type="button" data-close>Annuler</button></div>
   </form>`);
   $('#projForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target), err = $('#projErr');
     const title = f.get('title').trim(), description = f.get('description').trim();
-    if (!title || !description) { err.textContent = 'Le titre et la description sont obligatoires.'; return; }
+    $$('#projForm [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+    if (!title || !description) { err.textContent = 'Le titre et la description sont obligatoires.';
+      const bad = !title ? $('#projForm [name="title"]') : $('#projForm [name="description"]');
+      bad.setAttribute('aria-invalid', 'true'); bad.setAttribute('aria-describedby', 'projErr'); bad.focus(); return; }
     const lines = s => String(s).split('\n').map(x => x.trim()).filter(Boolean);
     const addressing = [];
     for (const l of lines(f.get('addressing'))) {
       const [net, use = '', gw = ''] = l.split(';').map(x => x.trim());
       const pc = IP.parseCidr(net);
-      if (!pc) { err.textContent = `Réseau invalide dans le plan d’adressage : « ${net} ». Format attendu : 192.168.1.0/24`; return; }
+      if (!pc) { err.textContent = `Réseau invalide dans le plan d’adressage : « ${net} ». Format attendu : 192.168.1.0/24`;
+        const bad = $('#projForm [name="addressing"]'); bad.setAttribute('aria-invalid', 'true'); bad.setAttribute('aria-describedby', 'projErr'); bad.focus(); return; }
       const r = IP.calc(pc.ip, pc.cidr);
       addressing.push({ net: `${IP.str(r.net)}/${pc.cidr}`, use, gw });
     }
@@ -6811,9 +6878,9 @@ function protoRenderDot() {
   const f = protoMoveF();
   const pos = protoPointAt(pts, f);
   const kEnd = pts.length > 1 ? Math.max(0, 1 - Math.min(f, 1 - f) / 0.15) : 1;
-  grp.setAttribute('transform', `translate(${(pos.x + 66 * kEnd).toFixed(1)} ${(pos.y - 30 * kEnd).toFixed(1)})`);
+  grp.setAttribute('transform', `translate(${(pos.x + 92 * kEnd).toFixed(1)} ${(pos.y - 46 * kEnd).toFixed(1)})`);
   const badgeEl = document.getElementById('protoBadge');
-  if (badgeEl) badgeEl.setAttribute('transform', `translate(${(-66 * kEnd).toFixed(1)} ${(30 * kEnd).toFixed(1)})`);
+  if (badgeEl) badgeEl.setAttribute('transform', `translate(${(-92 * kEnd).toFixed(1)} ${(46 * kEnd).toFixed(1)})`);
   const path = document.getElementById('protoPath');
   if (path) {
     if (!protoPlaying || f >= 1) { path.setAttribute('stroke-dasharray', '7 7'); path.setAttribute('stroke-dashoffset', '0'); }
@@ -7504,7 +7571,7 @@ function palRender() {
 function palGo(r) {
   if (!r) return;
   closePalette();
-  go(r.page);
+  go(r.page, { focus: !(r.open || r.anchor || r.term || r.diag || r.proto || r.l3) });
   // Équivalences : lever tout filtre avant de scroller vers la tâche cherchée
   if (r.page === 'equiv') { eqVendor = 'all'; eqQuery = ''; const s = $('#eqSearch'); if (s) s.value = ''; $$('#eqChips .chip').forEach((x, i) => x.classList.toggle('active', i === 0)); renderEquiv(); }
   if (r.open) setTimeout(() => openProject(r.open), 60);
@@ -7990,64 +8057,178 @@ function initLabGen() {
 /* =========================================================
    EXPORT / IMPORT DE LA PROGRESSION
    ========================================================= */
-const PROG_KEYS = ['lab', 'status', 'projects', 'hardening', 'changelog', 'drillBest', 'l3check'];
+const PROG_KEYS = ['lab', 'status', 'projects', 'hardening', 'changelog', 'drillBest', 'l3check', 'sites', 'sitesel'];
+const isPlainObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const progErr = msg => { throw new Error(msg); };
+function cleanStrList(v, label) {
+  if (v === undefined) return [];
+  if (!Array.isArray(v) || v.some(x => typeof x !== 'string')) progErr(label + ' : liste de textes attendue.');
+  return v.slice();
+}
+function cleanProject(p, i) {
+  const at = 'Projet n°' + (i + 1);
+  if (!isPlainObj(p)) progErr(at + ' invalide : un objet projet est attendu, rien n’a été importé.');
+  if (typeof p.title !== 'string' || !p.title.trim()) progErr(at + ' invalide : titre manquant ou non textuel, rien n’a été importé.');
+  if (!isPlainObj(p.equipment)) progErr(at + ' « ' + p.title.trim() + ' » invalide : équipements (objet) manquants, rien n’a été importé.');
+  const equipment = {};
+  Object.entries(p.equipment).forEach(([t, n]) => {
+    if (typeof n !== 'number' || !Number.isFinite(n) || n < 0 || n > 999) progErr(at + ' : quantité d’équipement « ' + t + ' » invalide.');
+    if (n) equipment[t] = Math.round(n);
+  });
+  const str = (v, f) => { if (v === undefined) return ''; if (typeof v !== 'string') progErr(at + ' : champ « ' + f + ' » non textuel.'); return v; };
+  let addressing = [];
+  if (p.addressing !== undefined) {
+    if (!Array.isArray(p.addressing)) progErr(at + ' : plan d’adressage non valide (liste attendue).');
+    addressing = p.addressing.map((a, j) => {
+      if (!isPlainObj(a) || typeof a.net !== 'string' || !a.net.trim()) progErr(at + ', adressage n°' + (j + 1) + ' invalide : réseau manquant.');
+      return { net: a.net.trim(), use: str(a.use, 'use'), gw: str(a.gw, 'gw') };
+    });
+  }
+  let bridge;
+  if (p.bridge !== undefined) {
+    if (!isPlainObj(p.bridge)) progErr(at + ' : pont Packet Tracer invalide.');
+    bridge = { note: str(p.bridge.note, 'note'), material: str(p.bridge.material, 'material'),
+      cabling: str(p.bridge.cabling, 'cabling'), addressing: str(p.bridge.addressing, 'addressing'),
+      configs: (p.bridge.configs === undefined ? [] : (Array.isArray(p.bridge.configs) ? p.bridge.configs.map((c, j) => {
+        if (!isPlainObj(c) || typeof c.code !== 'string') progErr(at + ', config pont n°' + (j + 1) + ' invalide.');
+        return { dev: str(c.dev, 'dev'), code: c.code };
+      }) : progErr(at + ' : configs du pont invalides.'))),
+      tests: cleanStrList(p.bridge.tests, at + ' tests') };
+  }
+  return { id: typeof p.id === 'string' && p.id ? p.id : 'u-import-' + i + '-' + Date.now().toString(36),
+    title: p.title.trim(), description: str(p.description, 'description'),
+    category: str(p.category, 'category') || 'Autre', level: str(p.level, 'level') || 'Beginner',
+    date: str(p.date, 'date'), equipment, addressing,
+    objectives: cleanStrList(p.objectives, at + ' objectifs'),
+    results: cleanStrList(p.results, at + ' résultats'),
+    configs: cleanStrList(p.configs, at + ' configs'),
+    ...(bridge ? { bridge } : {}), demo: false };
+}
+function cleanSites(list) {
+  if (!Array.isArray(list)) progErr('Clé « sites » invalide : liste attendue, rien n’a été importé.');
+  if (list.length > 20) progErr('Sites : maximum 20, rien n’a été importé.');
+  const seen = new Set();
+  return list.map((s, i) => {
+    const at = 'Site n°' + (i + 1);
+    if (!isPlainObj(s)) progErr(at + ' invalide : un objet site est attendu, rien n’a été importé.');
+    if (typeof s.name !== 'string' || !s.name.trim()) progErr(at + ' invalide : nom manquant, rien n’a été importé.');
+    if (typeof isValidLan === 'function' ? !isValidLan(s.lan) : typeof s.lan !== 'string')
+      progErr(at + ' « ' + s.name.trim() + ' » : LAN invalide, format CIDR attendu (ex. 192.168.20.0/24), rien n’a été importé.');
+    const str = v => typeof v === 'string' ? v : '';
+    let id = typeof s.id === 'string' && s.id ? s.id : '';
+    if (!id || seen.has(id)) id = 's' + Date.now() + Math.random().toString(36).slice(2, 7);
+    seen.add(id);
+    return { id, name: s.name.trim(), lan: s.lan.trim(), gw: str(s.gw), dns: str(s.dns),
+      isp: str(s.isp), fw: str(s.fw), sw: str(s.sw), contact: str(s.contact) };
+  });
+}
+function cleanBoolMap(v, k) {
+  if (!isPlainObj(v)) progErr('Clé « ' + k + ' » invalide : objet attendu, rien n’a été importé.');
+  const out = {};
+  Object.entries(v).forEach(([key, val]) => {
+    if (typeof val !== 'boolean') progErr('Clé « ' + k + ' » invalide : valeur « ' + key + ' » non booléenne, rien n’a été importé.');
+    out[key] = val;
+  });
+  return out;
+}
 function progCollect() {
   const data = {};
   PROG_KEYS.forEach(k => { const v = store.get(k, undefined); if (v !== undefined) data[k] = v; });
-  return { app: 'network-box', version: 1, exportedAt: new Date().toISOString(), data };
+  if (!('sites' in data) && typeof mySites !== 'undefined') data.sites = mySites;
+  if (!('sitesel' in data) && typeof activeSiteId !== 'undefined' && activeSiteId) data.sitesel = activeSiteId;
+  return { app: 'network-box', kind: 'sauvegarde', version: 2, exportedAt: new Date().toISOString(), data };
 }
+/* Validation profonde AVANT toute écriture : un fichier malformé
+   (ex. projects:[1,null,"x"]) est rejeté en bloc, le stockage
+   existant n'est jamais touché. Compat : anciens exports v1,
+   objet brut, et fichier sites seul. */
 function progValidate(obj) {
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
-  const data = obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data) ? obj.data : obj;
+  if (!isPlainObj(obj)) return null;
+  let data = isPlainObj(obj.data) ? obj.data : obj;
+  if (obj.kind === 'sites' && Array.isArray(obj.sites)) data = { sites: obj.sites, sitesel: obj.activeSiteId };
   const out = {};
   let found = 0;
   PROG_KEYS.forEach(k => {
-    if (!(k in data)) return;
+    if (!(k in data) || data[k] === undefined) return;
     const v = data[k];
-    const okType = (k === 'projects' || k === 'changelog' || k === 'hardening') ? Array.isArray(v)
-      : k === 'drillBest' ? typeof v === 'number'
-      : (v && typeof v === 'object' && !Array.isArray(v));
-    if (!okType) throw new Error('Clé « ' + k + ' » invalide');
-    out[k] = v; found++;
+    if (k === 'projects') { if (!Array.isArray(v)) progErr('Clé « projects » invalide : liste attendue, rien n’a été importé.'); out[k] = v.map(cleanProject); }
+    else if (k === 'sites') out[k] = cleanSites(v);
+    else if (k === 'sitesel') { if (v !== null && typeof v !== 'string') progErr('Clé « sitesel » invalide.'); out[k] = v; }
+    else if (k === 'hardening') out[k] = cleanStrList(v, 'Durcissement Windows');
+    else if (k === 'changelog') {
+      if (!Array.isArray(v)) progErr('Clé « changelog » invalide : liste attendue, rien n’a été importé.');
+      out[k] = v.map((e, i) => {
+        if (!isPlainObj(e)) progErr('Journal, entrée n°' + (i + 1) + ' invalide : objet attendu, rien n’a été importé.');
+        const str = f => { if (e[f] === undefined) return ''; if (typeof e[f] !== 'string') progErr('Journal, entrée n°' + (i + 1) + ' : champ « ' + f + ' » non textuel.'); return e[f]; };
+        return { id: typeof e.id === 'number' ? e.id : i + 1, date: str('date'), device: str('device'), change: str('change'), rollback: str('rollback') };
+      });
+    }
+    else if (k === 'drillBest') { if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) progErr('Clé « drillBest » invalide : nombre positif attendu.'); out[k] = v; }
+    else out[k] = cleanBoolMap(v, k);
+    found++;
   });
+  if ('sitesel' in out && 'sites' in out && out.sitesel && !out.sites.some(s => s.id === out.sitesel))
+    out.sitesel = out.sites[0] ? out.sites[0].id : null;
   return found ? out : null;
 }
+/* Chargement protégé : si le stockage contient déjà des données
+   corrompues (ancien import), on repart propre au lieu de pages vides. */
+function progSanitizeStored() {
+  try {
+    const raw = {};
+    PROG_KEYS.forEach(k => { const v = store.get(k, undefined); if (v !== undefined) raw[k] = v; });
+    if (!Object.keys(raw).length) return;
+    const clean = progValidate(raw);
+    if (clean) Object.entries(clean).forEach(([k, v]) => {
+      if (JSON.stringify(raw[k]) !== JSON.stringify(v)) store.set(k, v);
+    });
+  } catch (e) {
+    PROG_KEYS.forEach(k => { try { progValidate({ [k]: store.get(k, undefined) }); } catch (_) { store.set(k, k === 'drillBest' ? 0 : (k === 'projects' || k === 'hardening' || k === 'changelog' || k === 'sites') ? [] : k === 'sitesel' ? null : {}); } });
+  }
+}
 function initProgExport() {
+  const status = $('#progStatus'), input = $('#progImport');
+  const setStatus = (msg, bad) => {
+    status.textContent = msg;
+    status.setAttribute('role', bad ? 'alert' : 'status');
+    if (input) { if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+  };
   $('#progExport').addEventListener('click', () => {
     const payload = progCollect();
     const stamp = new Date().toISOString().slice(0, 10);
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `network-box-progression-${stamp}.json`;
+    a.download = `network-box-sauvegarde-${stamp}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    $('#progStatus').textContent = `Export téléchargé : network-box-progression-${stamp}.json`;
-    toast('Progression exportée');
+    setStatus(`Export téléchargé : network-box-sauvegarde-${stamp}.json (progression, projets et sites).`);
+    toast('Sauvegarde exportée');
   });
-  $('#progImport').addEventListener('change', e => {
+  input.addEventListener('change', e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const rd = new FileReader();
     rd.onload = () => {
       try {
-        const data = progValidate(JSON.parse(rd.result));
-        if (!data) throw new Error('Aucune donnée de progression reconnue dans ce fichier.');
+        let parsed;
+        try { parsed = JSON.parse(rd.result); } catch (_) { progErr('fichier JSON illisible (syntaxe invalide), rien n’a été importé.'); }
+        const data = progValidate(parsed);
+        if (!data) progErr('Aucune donnée Network Box reconnue dans ce fichier, rien n’a été importé.');
         const keys = Object.keys(data).join(', ');
-        if (!confirm(`Importer cette progression (${keys}) ? Vos données actuelles seront remplacées.`)) {
-          $('#progStatus').textContent = 'Import annulé.';
-          e.target.value = '';
-          return;
+        if (!confirm(`Importer cette sauvegarde (${keys}) ? Vos données actuelles seront remplacées.`)) {
+          setStatus('Import annulé.'); return;
         }
         Object.entries(data).forEach(([k, v]) => store.set(k, v));
         if ('lab' in data) labDone = store.get('lab', {});
         if ('status' in data) statusMap = store.get('status', {});
         if ('projects' in data) customProjects = store.get('projects', []);
         if ('l3check' in data) l3Checks = store.get('l3check', {});
+        if ('sites' in data) { mySites = store.get('sites', []); if (typeof renderSites === 'function') renderSites(); }
+        if ('sitesel' in data) activeSiteId = store.get('sitesel', null);
         renderLab(); renderProjects(); renderDashboard(); renderL3(); renderChangeLog(); drillMeta(); updateNavXp();
-        $('#progStatus').textContent = `Import réussi : ${keys}.`;
-        toast('Progression importée');
-      } catch (err) { $('#progStatus').textContent = 'Import impossible : ' + (err.message || 'fichier JSON invalide.'); toast('Fichier JSON invalide', 'err'); }
-      e.target.value = '';
+        setStatus(`Import réussi : ${keys}.`);
+        toast('Sauvegarde importée');
+      } catch (err) { setStatus('Import impossible : ' + (err.message || 'fichier JSON invalide.'), true); toast('Import refusé, données intactes', 'err'); }
     };
     rd.readAsText(f);
   });
@@ -10411,8 +10592,8 @@ function initSites() {
   renderSites();
   $('#siteAdd').addEventListener('click', () => {
     const name = $('#siteName').value.trim(), lan = $('#siteLan').value.trim();
-    if (!name) { toast('Le nom du site est obligatoire', 'err'); return; }
-    if (!isValidLan(lan)) { toast('LAN invalide : format CIDR attendu, ex. 192.168.20.0/24', 'err'); $('#siteLan').classList.add('invalid'); return; }
+    if (!name) { toast('Le nom du site est obligatoire', 'err'); $('#siteName').setAttribute('aria-invalid', 'true'); $('#siteName').focus(); return; } $('#siteName').removeAttribute('aria-invalid');
+    if (!isValidLan(lan)) { toast('LAN invalide : format CIDR attendu, ex. 192.168.20.0/24', 'err'); $('#siteLan').classList.add('invalid'); $('#siteLan').setAttribute('aria-invalid', 'true'); $('#siteLan').focus(); return; } $('#siteLan').removeAttribute('aria-invalid');
     if (editSiteId) {
       const s = mySites.find(x => x.id === editSiteId);
       if (!s) { endSiteEdit(); return; }
@@ -10473,27 +10654,20 @@ function initSites() {
     const rd = new FileReader();
     rd.onload = () => {
       try {
-        const data = JSON.parse(rd.result);
-        if (!data || data.app !== 'network-box' || data.kind !== 'sites' || !Array.isArray(data.sites)) throw new Error('Fichier de sites Network Box non reconnu.');
-        if (data.sites.length > 20) throw new Error('Maximum 20 sites.');
-        const seen = new Set();
-        const clean = data.sites.map(s => {
-          if (!s || typeof s.name !== 'string' || !s.name.trim()) throw new Error('Un site sans nom valide.');
-          if (!isValidLan(s.lan)) throw new Error(`LAN invalide pour « ${s.name} » : format CIDR attendu, ex. 192.168.20.0/24.`);
-          const str = v => typeof v === 'string' ? v : '';
-          let id = typeof s.id === 'string' && s.id ? s.id : '';
-          if (!id || seen.has(id)) id = 's' + Date.now() + Math.random().toString(36).slice(2, 7);
-          seen.add(id);
-          return { id, name: s.name.trim(), lan: s.lan.trim(), gw: str(s.gw), dns: str(s.dns), isp: str(s.isp), fw: str(s.fw), sw: str(s.sw), contact: str(s.contact) };
-        });
+        let data;
+        try { data = JSON.parse(rd.result); } catch (_) { throw new Error('fichier JSON illisible, rien n’a été importé.'); }
+        const rawSites = data && Array.isArray(data.sites) ? data.sites
+          : data && data.data && Array.isArray(data.data.sites) ? data.data.sites : null;
+        if (!rawSites) throw new Error('Fichier de sites Network Box non reconnu, rien n’a été importé.');
+        const clean = cleanSites(rawSites);
         if (!confirm(`Importer ${clean.length} site(s) ? Vos sites actuels seront remplacés.`)) { $('#siteStatus').textContent = 'Import annulé.'; return; }
         mySites = clean;
-        activeSiteId = clean.some(s => s.id === data.activeSiteId) ? data.activeSiteId : (clean[0] ? clean[0].id : null);
+        const wanted = data.activeSiteId || (data.data && data.data.sitesel); activeSiteId = clean.some(s => s.id === wanted) ? wanted : (clean[0] ? clean[0].id : null);
         store.set('sites', mySites); store.set('sitesel', activeSiteId);
         renderSites();
         $('#siteStatus').textContent = `Import réussi : ${clean.length} site(s).`;
         toast('Sites importés');
-      } catch (err) { $('#siteStatus').textContent = 'Import impossible : ' + (err.message || 'fichier JSON invalide.'); toast('Fichier JSON invalide', 'err'); }
+      } catch (err) { $('#siteStatus').setAttribute('role', 'alert'); $('#siteImport').setAttribute('aria-invalid', 'true'); $('#siteStatus').textContent = 'Import impossible : ' + (err.message || 'fichier JSON invalide.'); toast('Import refusé, sites intacts', 'err'); }
       e.target.value = '';
     };
     rd.readAsText(f);
@@ -11562,6 +11736,31 @@ function initPasse21(){
       const ctx=ctxOf(el);
       if(ctx&&!name.includes(ctx)){el.setAttribute('aria-label',name+' — '+ctx);el.dataset.nbLabeled='1';}
     });
+    // Label in Name : le texte visible commence toujours le nom accessible
+    document.querySelectorAll('.page.active button,.page.active a[href],.page.active [role="button"],#sidebar button,#sidebar a[href],.topbar button,.topbar a[href]').forEach(el=>{
+      const label=clean(el.getAttribute('aria-label')||''); if(!label)return;
+      const vis=visibleText(el); if(!vis||vis.length>80)return;
+      const nl=norm(label), nv=norm(vis);
+      if(nv&&!nl.startsWith(nv)&&!nl.includes(nv)) el.setAttribute('aria-label',vis+' — '+label);
+    });
+    // aria-invalid suit la classe .invalid des formulaires
+    document.querySelectorAll('input,select,textarea').forEach(el=>{
+      if(el.classList.contains('invalid')) el.setAttribute('aria-invalid','true');
+      else if(el.getAttribute('aria-invalid')==='true'&&!el.closest('form')) el.removeAttribute('aria-invalid');
+    });
+    // Régions défilantes focalisables au clavier (code, barres, sommaires…)
+    document.querySelectorAll('pre,.config-links,.proto-bar,.palette-results,.binary,.table-wrap,.proto-table-wrap').forEach(el=>{
+      const scrollable=el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2;
+      if(!scrollable&&!el.classList.contains('table-wrap')&&!el.classList.contains('proto-table-wrap'))return;
+      if(el.getAttribute('tabindex')===null) el.setAttribute('tabindex','0');
+      if(!el.getAttribute('role')) el.setAttribute('role','region');
+      if(!el.getAttribute('aria-label')){
+        const head=clean(el.closest('.code-block')?.querySelector('.code-head .t')?.textContent);
+        const page=clean(el.closest('section.page')?.dataset.title);
+        const kind=el.tagName==='PRE'?'Code défilant':el.classList.contains('config-links')?'Sommaire défilant':el.classList.contains('proto-bar')?'Contrôles du protocole défilants':el.classList.contains('palette-results')?'Résultats défilants':'Zone défilante';
+        el.setAttribute('aria-label',kind+(head?' : '+head:page?' — '+page:''));
+      }
+    });
     // Tableaux : caption descriptive unique par page, région nommée d'après elle
     const capSeen={};
     document.querySelectorAll('table:not(.sr-only)').forEach(tb=>{
@@ -11789,7 +11988,7 @@ function palette(){
   var grat=[];
   for(i=0;i<6;i++)grat.push("rgba("+dot+","+(0.02+i*0.035).toFixed(3)+")"); /* meridiens en retrait */
   palCache={land:land,arc:arc,
-    rim:"rgba("+dot+",0.85)",grat:grat,
+    rim:"rgba("+dot+",0.45)",grat:grat,
     label:"rgba("+dot+",1)",
     node:"rgba("+acc+",0.95)",pulse:"rgba("+ink+",1)",pulseRing:"rgba("+panel+",1)",halo:"rgba("+acc+",0.55)"};
   palTheme=theme;return palCache;
@@ -11842,7 +12041,7 @@ function draw(){
   clearB(landB);
   for(i=0;i<landPts.length;i++){q=proj(landPts[i]);
     if(q[2]>0.02)landB[Math.min(11,(fadeZ(q[2])*12)|0)] /* pas de double attenuation */
-      .push(q[0],q[1],(0.8+q[2]*1.15)*dotScale)}
+      .push(q[0],q[1],(0.62+q[2]*0.85)*dotScale)}
   for(i=0;i<12;i++){var lb=landB[i];if(!lb.length)continue;
     ctx.fillStyle=pal.land[i];ctx.beginPath();
     for(j=0;j<lb.length;j+=3){
@@ -11885,7 +12084,7 @@ function draw(){
   }
   ctx.save();
   ctx.beginPath();ctx.arc(cx,cy,R*1.06,0,Math.PI*2);ctx.clip(); /* clip aligne sur clipFade 1.06R, au-dela du lift 1.042R */
-  ctx.lineWidth=Math.max(1.6,2*dotScale);
+  ctx.lineWidth=Math.max(1,1.3*dotScale);
   for(i=0;i<10;i++){var ab=arcB[i];if(!ab.length)continue;
     ctx.strokeStyle=pal.arc[i];ctx.beginPath();
     for(j=0;j<ab.length;j+=4){ctx.moveTo(ab[j],ab[j+1]);ctx.lineTo(ab[j+2],ab[j+3])}
@@ -11897,7 +12096,7 @@ function draw(){
     var nodeAlpha=occFade(q);
     if(nodeAlpha<=0.02)continue;
     ctx.globalAlpha=nodeAlpha;
-    var ns=(5+q[2]*2.8)*dotScale;
+    var ns=(4+q[2]*2.2)*dotScale;
     ctx.fillStyle=pal.pulseRing;
     ctx.beginPath();ctx.arc(q[0],q[1],ns/2+1.4*dotScale,0,Math.PI*2);ctx.fill();
     ctx.fillStyle=pal.node;
@@ -11956,6 +12155,10 @@ resize();sync();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(active())draw()});
 })();
 document.addEventListener('DOMContentLoaded', () => {
+  progSanitizeStored();
+  customProjects = store.get('projects', []); statusMap = store.get('status', {});
+  labDone = store.get('lab', {}); l3Checks = store.get('l3check', {});
+  mySites = store.get('sites', []); activeSiteId = store.get('sitesel', null);
   initTheme();
   initPasse21();
   initPwa();
