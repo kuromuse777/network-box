@@ -53,7 +53,7 @@ a{color:var(--cyan)}
 #sidebar{width:284px;flex:0 0 284px;background:linear-gradient(180deg,#132a3c,#0e2030);border-right:1px solid #1d3a4f;color:#d5e5ef;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:60}
 .side-head{padding:20px 18px 12px;border-bottom:1px solid rgba(127,211,232,.16)}
 .logo{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:.05em;display:flex;align-items:center;gap:10px}
-.logo{color:#eaf6fb}.logo span{color:#54cfe8}
+.logo{color:#eaf6fb;text-decoration:none;cursor:pointer}.logo span{color:#54cfe8}
 .logo-mark{width:38px;height:38px;flex:0 0 38px}
 .logo-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8fb2c4;margin-top:3px}
 .search-btn{width:100%;margin-top:14px;display:flex;align-items:center;gap:9px;background:rgba(84,207,232,.07);border:1px solid rgba(127,211,232,.35);border-radius:4px 13px 4px 13px;padding:10px 12px;color:#cfe6f1;font-size:14.5px;text-align:left;min-height:46px}
@@ -810,10 +810,10 @@ details.acc>summary:hover{background:var(--card2)}
   <div id="scrim"></div>
   <aside id="sidebar" aria-label="Menu principal">
     <div class="side-head">
-      <div class="logo">
+      <a class="logo" href="#/accueil" aria-label="Accueil — Network Box">
         <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4h30l10 10v30H4z" fill="#5fd4ee"/><g stroke="#0b2436" stroke-width="2.6" fill="none"><path d="M24 15 14 32M24 15l10 17M14 32h20"/></g><g fill="#0b2436"><circle cx="24" cy="14" r="4"/><circle cx="13" cy="33" r="4"/><circle cx="35" cy="33" r="4"/></g></svg>
         <div>NETWORK <span>BOX</span><div class="logo-sub">Étude réseau</div></div>
-      </div>
+      </a>
       <button class="search-btn" id="openSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg> Rechercher <kbd>Ctrl K</kbd></button>
       <div class="seg" id="menuFilter" role="group" aria-label="Filtrer le menu">
         <button data-f="tout" class="on">Tout</button><button data-f="etude">Étude</button><button data-f="terrain">Terrain</button>
@@ -836,7 +836,7 @@ details.acc>summary:hover{background:var(--card2)}
   <div id="main">
     <div id="topbar">
       <button class="icon-btn" id="burger" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-      <div class="logo">NETWORK <span>BOX</span></div>
+      <a class="logo" href="#/accueil" aria-label="Accueil — Network Box">NETWORK <span>BOX</span></a>
       <div class="sp"></div>
       <select id="langSelM" aria-label="Choisir la langue"><option value="fr">Français</option><option value="en">English</option><option value="nl">Nederlands</option></select>
       <button class="icon-btn" id="openSearchM" aria-label="Recherche globale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
